@@ -2,20 +2,13 @@ import pygame
 import random
 import time
 import math
+from config import LARGURA, ALTURA
+from config import PRETO, BRANCO, VERMELHO, AZUL, AMARELO, VERDE, CIANO, ROXO, LARANJA, ROSA
 
 # --- Configurações Iniciais ---
 pygame.init()
-LARGURA, ALTURA = 800, 600
 tela = pygame.display.set_mode((LARGURA, ALTURA))
 pygame.display.set_caption("Galaxy's Guardian: Full Version")
-
-# --- Cores ---
-PRETO, BRANCO = (0, 0, 0), (255, 255, 255)
-VERMELHO, AZUL, AMARELO, VERDE, CIANO, ROXO = (255, 50, 50), (0, 150, 255), (255, 255, 0), (0, 255, 100), (
-0, 255, 255), (150, 0, 255)
-LARANJA = (255, 165, 0)
-ROSA = (255, 182, 193)
-
 # --- Fontes ---
 fonte_p = pygame.font.SysFont("arial", 22, bold=True)
 fonte_m = pygame.font.SysFont("arial", 35, bold=True)
