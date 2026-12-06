@@ -6,7 +6,7 @@ from config import LARGURA, ALTURA
 from config import PRETO, BRANCO, VERMELHO, AZUL, AMARELO, VERDE, CIANO, ROXO, LARANJA, ROSA
 from efeitos import desenhar_triangulo
 from itens import criar_item, atualizar_itens, desenhar_itens
-from jogador import levar_dano, mover_jogador, atirar
+from jogador import levar_dano, mover_jogador, atirar, atualizar_zona
 
 # --- Configurações Iniciais ---
 pygame.init()
@@ -240,28 +240,7 @@ while True:
         # Lógica da Zona de Conforto
         dt = relogio.get_time() / 1000
 
-        if dados["nave_y"] > dados["zona_y_limite"]:
-            dados["zona_timer"] += dt
-            dados["fora_zona_timer"] = 0
-
-            if dados["zona_timer"] >= 6:
-                dados["estado"] = "PENALIZADO"
-                dados["pontos"] = max(0, dados["pontos"] - 0.2)
-
-        else:
-            if dados["zona_timer"] > 0:
-                dados["fora_zona_timer"] += dt
-
-                # Caso 1: saiu antes da penalidade
-                if dados["estado"] == "NORMAL" and dados["fora_zona_timer"] >= 1:
-                    dados["zona_timer"] = 0
-                    dados["fora_zona_timer"] = 0
-
-                # Caso 2: estava penalizado → reativação correta
-                elif dados["estado"] == "PENALIZADO" and dados["fora_zona_timer"] >= 3:
-                    dados["estado"] = "NORMAL"
-                    dados["zona_timer"] = 0
-                    dados["fora_zona_timer"] = 0
+        atualizar_zona(dados, dt)
 
         # Progressão por Pontos
         if dados["nivel"] < 10 and dados["pontos"] >= dados["nivel"] * 50:
