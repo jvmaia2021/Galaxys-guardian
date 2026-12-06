@@ -4,6 +4,7 @@ import time
 import math
 from config import LARGURA, ALTURA
 from config import PRETO, BRANCO, VERMELHO, AZUL, AMARELO, VERDE, CIANO, ROXO, LARANJA, ROSA
+from efeitos import desenhar_triangulo
 
 # --- Configurações Iniciais ---
 pygame.init()
@@ -43,19 +44,6 @@ DICAS = [
     "De quem foi essa maldita ideia?",
     "A Zona de Conforto não faz sentido!"
 ]
-
-
-# --- Funções de Desenho ---
-def desenhar_triangulo(surface, cor, centro, tamanho, direcao="CIMA"):
-    x, y = centro
-    if direcao == "CIMA":
-        pts = [(x, y - tamanho), (x - tamanho, y + tamanho), (x + tamanho, y + tamanho)]
-    elif direcao == "DIREITA":
-        pts = [(x + tamanho, y), (x - tamanho, y - tamanho), (x - tamanho, y + tamanho)]
-    elif direcao == "ESQUERDA":
-        pts = [(x - tamanho, y), (x + tamanho, y - tamanho), (x + tamanho, y + tamanho)]
-    pygame.draw.polygon(surface, cor, pts)
-
 
 def criar_asteroide(nivel=1):
     vel_ajustada = 4 + (nivel * 0.8)
