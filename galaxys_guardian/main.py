@@ -6,6 +6,7 @@ from config import LARGURA, ALTURA
 from config import PRETO, BRANCO, VERMELHO, AZUL, AMARELO, VERDE, CIANO, ROXO, LARANJA, ROSA
 from efeitos import desenhar_triangulo
 from itens import criar_item, atualizar_itens, desenhar_itens
+from jogador import levar_dano
 
 # --- Configurações Iniciais ---
 pygame.init()
@@ -70,8 +71,6 @@ def criar_nave_roxa(nivel=1):
         "vel_y": vel_base,
         "vel_x": 0
     }
-
-
 
 def tela_loading():
     estrelas_loading = [
@@ -300,12 +299,7 @@ while True:
                 ast["y"] += ast["vel"]
                 if ast["y"] > ALTURA: ast.update(criar_asteroide(dados["nivel"])); dados["pontos"] += 1
                 if rect_p.colliderect(pygame.Rect(ast["x"], ast["y"], ast["tam"], ast["tam"])):
-                    if dados["estado"] == "NORMAL":
-                        if dados["escudo"] > 0:
-                            dados["escudo"] -= 1;
-                            dados["pontos"] = max(0, dados["pontos"] - 20)
-                        else:
-                            dados["vidas"] -= 1
+                    levar_dano(dados)
                     ast.update(criar_asteroide(dados["nivel"]))
 
         # Naves Azuis (Com IA de perseguição original)
@@ -318,12 +312,7 @@ while True:
             if abs(diff_y) > 5: n["y"] += (1.5 + (dados["nivel"] * 0.2)) if diff_y > 0 else -(
                     1.5 + (dados["nivel"] * 0.2))
             if rect_p.colliderect(pygame.Rect(n["x"] - 15, n["y"] - 15, 30, 30)):
-                if dados["estado"] == "NORMAL":
-                    if dados["escudo"] > 0:
-                        dados["escudo"] -= 1;
-                        dados["pontos"] = max(0, dados["pontos"] - 20)
-                    else:
-                        dados["vidas"] -= 1
+                levar_dano(dados)
                 dados["lista_nav"].remove(n)
             elif n["x"] > LARGURA + 150 or n["x"] < -150:
                 dados["lista_nav"].remove(n)
@@ -389,12 +378,7 @@ while True:
                 atk["y"] += atk["vel_y"];
                 atk["x"] += atk["vel_x"]
                 if rect_p.colliderect(pygame.Rect(atk["x"], atk["y"], 15, 15)):
-                    if dados["estado"] == "NORMAL":
-                        if dados["escudo"] > 0:
-                            dados["escudo"] -= 1;
-                            dados["pontos"] = max(0, dados["pontos"] - 20)
-                        else:
-                            dados["vidas"] -= 1
+                    levar_dano(dados)
                     dados["lista_atk_boss"].remove(atk)
                 elif atk["y"] > ALTURA:
                     dados["lista_atk_boss"].remove(atk)
