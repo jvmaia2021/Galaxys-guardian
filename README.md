@@ -1,4 +1,5 @@
-# Galaxy's Guardian
+# Galaxy's Guardian 
+Versão atual: 26.1-beta
 
 Jogo de nave em Python com [Pygame](https://www.pygame.org/). Desvie de asteroides, derrube naves inimigas, junte itens e chegue à fase 10 para enfrentar a Nave-Mãe.
 
@@ -47,19 +48,34 @@ python galaxys_guardian/main.py
 ## Estrutura
 
 ```
-Galaxys-guardian/
-├── galaxys_guardian/
-│   └── main.py        # o jogo inteiro
-├── requirements.txt   # dependências (pygame)
-└── README.md
+galaxys_guardian/
+├── config.py      # tamanho da tela, cores e versão
+├── efeitos.py     # partículas e desenho de triângulos
+├── itens.py       # itens que caem
+├── jogador.py     # nave, tiro e Zona de Conforto
+├── inimigos.py    # asteroides, naves, Sentinelas e Nave-Mãe
+├── combate.py     # lasers e colisões
+├── telas.py       # fontes, dicas, telas e HUD
+└── main.py        # o loop principal
 ```
 
 ## Próximos passos
 
 - Corrigir bugs conhecidos
-- Separar o código em módulos
+- Atualizar telas e fontes
+- Padronizar nomes e comentários
 - Tela de pausa, recorde salvo e sons
 - Sprites no lugar das formas geométricas (apesar de gostar da estética geométrica)
+
+## Versões
+
+O jogo usa versão por ano e número, no formato `AA.N`:
+
+- `26.1` é a primeira versão de 2026, `26.2` a seguinte, e assim por diante.
+- Uma correção de bugs entre versões vira `26.1.1`, `26.1.2`...
+- O sufixo indica o estágio: `-dev` (em construção), `-beta` (jogável, com bugs conhecidos) e sem sufixo (estável).
+
+O histórico completo está no [CHANGELOG](CHANGELOG.md).
 
 ## Autor
 
