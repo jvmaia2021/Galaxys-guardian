@@ -5,6 +5,7 @@ import math
 from config import LARGURA, ALTURA
 from config import PRETO, BRANCO, VERMELHO, AZUL, AMARELO, VERDE, CIANO, ROXO, LARANJA, ROSA
 from efeitos import desenhar_triangulo
+from itens import criar_item, atualizar_itens, desenhar_itens
 
 # --- Configurações Iniciais ---
 pygame.init()
@@ -71,28 +72,6 @@ def criar_nave_roxa(nivel=1):
     }
 
 
-def criar_item(dados, emergencia_vida=False):
-    # 1. Se for emergência (vidas <= 2), prioridade total para Vida
-    if emergencia_vida:
-        return {"x": random.randint(50, LARGURA - 50), "y": -50, "vel": 4, "tipo": "VIDA"}
-
-    # 2. Criamos a lista de possibilidades (pool)
-    pool = ["PONTOS", "TIRO"]  # Itens que sempre podem cair
-
-    # 3. Adicionamos os outros APENAS se não estiverem lotados
-    if dados["vidas"] < dados["vidas_max"]:
-        pool.append("VIDA")
-
-    if dados["escudo"] < 15:
-        pool.append("ESCUDO")
-
-    if dados["plasma_tiros"] < 10:
-        pool.append("PLASMA")
-
-    # 4. Sorteia um dos itens permitidos
-    tipo = random.choice(pool)
-
-    return {"x": random.randint(50, LARGURA - 50), "y": -50, "vel": 4, "tipo": tipo}
 
 def tela_loading():
     estrelas_loading = [
@@ -500,24 +479,7 @@ while True:
                     dados["lista_lasers"].remove(l)
 
         # Itens
-        for it in dados["lista_itens"][:]:
-            it["y"] += 4
-            if rect_p.colliderect(pygame.Rect(it["x"], it["y"], 20, 20)):
-                if it["tipo"] == "VIDA":
-                    dados["vidas"] = min(dados["vidas_max"], dados["vidas"] + 1)
-                elif it["tipo"] == "TIRO":
-                    dados["tiros"] += 15
-                elif it["tipo"] == "PONTOS":
-                    dados["pontos"] += 80
-                elif it["tipo"] == "ESCUDO":
-                    dados["escudo"] = min(15, dados["escudo"] + 5)
-                elif it["tipo"] == "PLASMA":
-                    dados["plasma_tiros"] = 10
-                    dados["msg_texto"] = "AMPLIFICADOR DE PLASMA ATIVADO!"
-                    dados["msg_cor"] = ROSA
-                    dados["msg_timer"] = 2.5
-
-                dados["lista_itens"].remove(it)
+        atualizar_itens(dados, rect_p)
 
         for p in dados["particulas"][:]:
             p["x"] += p["vx"];
@@ -648,6 +610,7 @@ while True:
         )
 
         # Inimigos e Itens
+
         for ast in dados["lista_ast"]:
             pygame.draw.rect(tela, VERMELHO, (ast["x"], ast["y"], ast["tam"], ast["tam"]))
             pygame.draw.rect(tela, BRANCO, (ast["x"], ast["y"], ast["tam"], ast["tam"]), 1)
@@ -666,24 +629,9 @@ while True:
                 12,
                 direcao
             )
-        for it in dados["lista_itens"]:
-            if it["tipo"] == "VIDA":
-                c = VERDE
-            elif it["tipo"] == "PONTOS":
-                c = AMARELO
-            elif it["tipo"] == "ESCUDO":
-                c = LARANJA
-            elif it["tipo"] == "TIRO":
-                c = CIANO
-            elif it["tipo"] == "PLASMA":
-                c = ROSA
-            pygame.draw.rect(tela, c, (it["x"], it["y"], 20, 20))
-            # Núcleo branco central (identidade visual clássica)
-            pygame.draw.rect(
-                tela,
-                BRANCO,
-                (it["x"] + 4, it["y"] + 4, 12, 12)
-            )
+
+        desenhar_itens(dados, tela)
+
         for p in dados["particulas"]: pygame.draw.circle(tela, ROXO, (int(p["x"]), int(p["y"])), 3)
         # Boss (visível em PLAYING e WIN_DELAY)
         if dados["boss"]["ativo"] and (estado_jogo == 'PLAYING' or estado_jogo == 'WIN_DELAY'):
