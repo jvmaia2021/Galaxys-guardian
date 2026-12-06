@@ -6,7 +6,7 @@ from config import LARGURA, ALTURA
 from config import PRETO, BRANCO, VERMELHO, AZUL, AMARELO, VERDE, CIANO, ROXO, LARANJA, ROSA
 from efeitos import desenhar_triangulo
 from itens import criar_item, atualizar_itens, desenhar_itens
-from jogador import levar_dano, mover_jogador
+from jogador import levar_dano, mover_jogador, atirar
 
 # --- Configurações Iniciais ---
 pygame.init()
@@ -222,17 +222,7 @@ while True:
                     dados["lista_atk_boss"].append(
                         {"x": dados["boss"]["x"] + 50, "y": dados["boss"]["y"] + 100, "vel_y": 7, "vel_x": i * 2})
             if evento.type == pygame.KEYDOWN and estado_jogo == 'PLAYING':
-                if evento.key == pygame.K_SPACE and dados["tiros"] > 0 and dados["estado"] != "PENALIZADO":
-                    dados["lista_lasers"].append({
-                        "x": dados["nave_x"],
-                        "y": dados["nave_y"] - 20,
-                        "vel": 14,
-                        "plasma": dados["plasma_tiros"] > 0
-                    })
-
-                    dados["tiros"] -= 1
-                    if dados["plasma_tiros"] > 0:
-                        dados["plasma_tiros"] -= 1
+                atirar(dados, evento)
 
         elif evento.type == pygame.KEYDOWN:
             if estado_jogo == 'START' and evento.key == pygame.K_SPACE:

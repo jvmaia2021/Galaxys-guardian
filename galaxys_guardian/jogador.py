@@ -28,6 +28,18 @@ def mover_jogador(dados, estado_jogo):    # setas e WASD, e o limite da tela
         dados["nave_x"] = max(20, min(LARGURA - 20, dados["nave_x"]))
         dados["nave_y"] = max(20, min(ALTURA - 20, dados["nave_y"]))
 
-#def atirar(dados):                   # cria o laser e gasta o tiro
+def atirar(dados, evento):                   # cria o laser e gasta o tiro
+    if evento.key == pygame.K_SPACE and dados["tiros"] > 0 and dados["estado"] != "PENALIZADO":
+        dados["lista_lasers"].append({
+            "x": dados["nave_x"],
+            "y": dados["nave_y"] - 20,
+            "vel": 14,
+            "plasma": dados["plasma_tiros"] > 0
+        })
+
+        dados["tiros"] -= 1
+        if dados["plasma_tiros"] > 0:
+            dados["plasma_tiros"] -= 1
+
 #def atualizar_zona(dados, dt):       # tudo da Zona de Conforto
 #def desenhar_jogador(tela, dados, agora)
