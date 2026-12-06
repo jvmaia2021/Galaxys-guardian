@@ -6,7 +6,7 @@ from config import LARGURA, ALTURA
 from config import PRETO, BRANCO, VERMELHO, AZUL, AMARELO, VERDE, CIANO, ROXO, LARANJA, ROSA
 from efeitos import desenhar_triangulo
 from itens import criar_item, atualizar_itens, desenhar_itens
-from jogador import levar_dano
+from jogador import levar_dano, mover_jogador
 
 # --- Configurações Iniciais ---
 pygame.init()
@@ -245,17 +245,7 @@ while True:
     if estado_jogo in ['PLAYING', 'WIN_DELAY', 'GAMEOVER_DELAY']:
         # desenha tudo normalmente
         # --- LÓGICA DE MOVIMENTO E JOGO ---
-        if estado_jogo == 'PLAYING':  # <--- ESTA É A TRAVA
-            teclas = pygame.key.get_pressed()
-            v = 8
-            if teclas[pygame.K_LEFT] or teclas[pygame.K_a]:  dados["nave_x"] -= v
-            if teclas[pygame.K_RIGHT] or teclas[pygame.K_d]: dados["nave_x"] += v
-            if teclas[pygame.K_UP] or teclas[pygame.K_w]:    dados["nave_y"] -= v
-            if teclas[pygame.K_DOWN] or teclas[pygame.K_s]:  dados["nave_y"] += v
-
-            # Mantenha o limite da tela e a lógica da zona de conforto aqui dentro também!
-            dados["nave_x"] = max(20, min(LARGURA - 20, dados["nave_x"]))
-            dados["nave_y"] = max(20, min(ALTURA - 20, dados["nave_y"]))
+        mover_jogador(dados, estado_jogo)
 
         # Lógica da Zona de Conforto
         dt = relogio.get_time() / 1000
