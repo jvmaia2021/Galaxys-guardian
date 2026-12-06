@@ -80,7 +80,7 @@ def atualizar_lasers(dados):          # devolve True se o Boss foi destruído
             if l in dados["lista_lasers"]:
                 dados["lista_lasers"].remove(l)
 
-        return boss_destruido
+            return boss_destruido
 
 def desenhar_lasers(tela, dados):
     for l in dados["lista_lasers"]:
