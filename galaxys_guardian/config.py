@@ -1,4 +1,7 @@
+# --- Versão do Jogo ---
+VERSAO = "26.1-beta"
 
+# --- Proporções ---
 LARGURA, ALTURA = 800, 600 #proporções de tela
 
 # --- Cores ---

@@ -40,7 +40,9 @@ DICAS = [
     "DICA: Saia da Zona de Conforto",
     "DICA: A Zona de Conforto tira seus pontos!",
     "De quem foi essa maldita ideia?",
-    "A Zona de Conforto não faz sentido!"
+    "A Zona de Conforto não faz sentido!",
+    "Você está jogando a versão " + VERSAO,
+    "Não adicionamos nada na última atualização!"
 ]
 def gerenciar_fundo_organico(tela):
     agora = time.time()
