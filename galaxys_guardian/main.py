@@ -60,14 +60,6 @@ while True:
         if evento.type == pygame.QUIT: pygame.quit(); exit()
         if estado_jogo in ['PLAYING', 'WIN_DELAY', 'GAMEOVER_DELAY']:
 
-            if estado_jogo == 'PLAYING':
-                # Naves Roxas (Raras, inclusive no Boss)
-                chance_roxa = 0.05 if dados["boss"]["ativo"] else 0.003
-                if random.random() < chance_roxa:
-                    dados["lista_nav_roxas"].append(criar_nave_roxa(dados["nivel"]))
-                    dados["msg_texto"] = "CUIDADO: SENTINELA DETECTADA!"
-                    dados["msg_cor"] = ROXO
-                    dados["msg_timer"] = 2
 
             if evento.type == TIMER_ITEM and estado_jogo == 'PLAYING':
                 # Passamos o dicionário completo e a verificação de emergência
@@ -116,6 +108,15 @@ while True:
 
         # Naves Roxas
         atualizar_naves_roxas(dados, rect_p)
+
+        if estado_jogo == 'PLAYING':
+            # Naves Roxas (Raras, inclusive no Boss)
+            chance_roxa = 0.005 if dados["boss"]["ativo"] else 0.002
+            if random.random() < chance_roxa:
+                dados["lista_nav_roxas"].append(criar_nave_roxa(dados["nivel"]))
+                dados["msg_texto"] = "CUIDADO: SENTINELA DETECTADA!"
+                dados["msg_cor"] = ROXO
+                dados["msg_timer"] = 2
 
         # Boss e Partículas
         atualizar_boss(dados, dt, rect_p)
