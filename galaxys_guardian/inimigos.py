@@ -93,19 +93,20 @@ def atualizar_boss(dados, dt, rect_p):
                 dados["boss"]["vel_x"] *= -1
 
             # Regeneração única do boss
-            if (dados["boss"]["vida"] <= 15 and
-                    not dados["boss"]["regenerou"] and
-                    random.random() < 0.3):  # 30% de chance
+            if (0 < dados["boss"]["vida"] <= 15 and
+                    not dados["boss"]["regen"]):
 
-                regen = random.randint(10, 30)
-                dados["boss"]["vida"] = min(dados["boss"]["vida_max"], dados["boss"]["vida"] + regen)
-                dados["boss"]["regenerou"] = True
-                dados["boss"]["pulsando"] = True
-                dados["boss"]["pulso_timer"] = 2.0
+                dados["boss"]["regen"] = True
 
-                dados["msg_texto"] = "A Nave-mãe parece estar se recuperando..."
-                dados["msg_cor"] = VERDE
-                dados["msg_timer"] = 2.5
+                if random.random() < 0.3:
+                    regen = random.randint(10, 30)
+                    dados["boss"]["vida"] = min(dados["boss"]["vida_max"], dados["boss"]["vida"] + regen)
+                    dados["boss"]["pulsando"] = True
+                    dados["boss"]["pulso_timer"] = 2.0
+
+                    dados["msg_texto"] = "A Nave-mãe parece estar se recuperando..."
+                    dados["msg_cor"] = VERDE
+                    dados["msg_timer"] = 2.5
 
             # Atualizar pulso
             if dados["boss"]["pulsando"]:
