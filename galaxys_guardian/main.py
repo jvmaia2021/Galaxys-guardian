@@ -6,7 +6,7 @@ from config import LARGURA, ALTURA
 from config import PRETO, BRANCO, VERMELHO, AZUL, AMARELO, VERDE, CIANO, ROXO, LARANJA, ROSA
 from efeitos import desenhar_triangulo
 from itens import criar_item, atualizar_itens, desenhar_itens
-from jogador import levar_dano, mover_jogador, atirar, atualizar_zona
+from jogador import levar_dano, mover_jogador, atirar, atualizar_zona, desenhar_jogador
 
 # --- Configurações Iniciais ---
 pygame.init()
@@ -535,22 +535,7 @@ while True:
         # Jogador (Triângulo Centralizado + Auras)
         # Jogador (visível em PLAYING e GAMEOVER_DELAY)
         if estado_jogo == 'PLAYING' or estado_jogo == 'GAMEOVER_DELAY':
-            cor_n = BRANCO
-        if dados["estado"] != "NORMAL" and (int(agora * 10) % 2 == 0): cor_n = AMARELO
-        if dados["escudo"] > 0:
-            pygame.draw.circle(tela, LARANJA, (int(dados["nave_x"]), int(dados["nave_y"])), 32, 2)
-
-        if dados["tiros"] > 0:
-            aura_cor = ROSA if dados["plasma_tiros"] > 0 else CIANO
-            pygame.draw.circle(tela, aura_cor, (int(dados["nave_x"]), int(dados["nave_y"])), 28, 2)
-
-        desenhar_triangulo(
-            tela,
-            cor_n,
-            (dados["nave_x"], dados["nave_y"]),
-            14,
-            "CIMA"
-        )
+            desenhar_jogador(tela, dados, agora)
 
         # Inimigos e Itens
 
