@@ -111,7 +111,7 @@ while True:
 
         if estado_jogo == 'PLAYING':
             # Naves Roxas (Raras, inclusive no Boss)
-            chance_roxa = 0.005 if dados["boss"]["ativo"] else 0.002
+            chance_roxa = 0.001 if dados["boss"]["ativo"] else 0.0005
             if random.random() < chance_roxa:
                 dados["lista_nav_roxas"].append(criar_nave_roxa(dados["nivel"]))
                 dados["msg_texto"] = "CUIDADO: SENTINELA DETECTADA!"
@@ -124,6 +124,8 @@ while True:
         # --- LASERS E COLISÕES (SUBSTITUIR AQUI) ---
         if atualizar_lasers(dados) and estado_jogo == 'PLAYING':
             estado_jogo = 'WIN_DELAY'
+            pygame.time.set_timer(TIMER_ATAQUE_BOSS, 0)
+
             dados["fim_timer"] = 2.5
             dados["particulas"].clear()
             for _ in range(70):
@@ -146,6 +148,7 @@ while True:
 
         if dados["vidas"] <= 0 and estado_jogo == 'PLAYING':
             estado_jogo = 'GAMEOVER_DELAY'
+            pygame.time.set_timer(TIMER_ATAQUE_BOSS, 0)
             dados["fim_timer"] = 2.0
 
             dados["particulas"].clear()
