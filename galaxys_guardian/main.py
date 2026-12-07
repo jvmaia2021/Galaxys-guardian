@@ -62,26 +62,26 @@ while True:
         if evento.type == pygame.QUIT:
             pygame.quit()
             sys.exit()
-        if estado_jogo in ['PLAYING', 'WIN_DELAY', 'GAMEOVER_DELAY']:
+        if estado_jogo == 'PLAYING':
 
 
-            if evento.type == TIMER_ITEM and estado_jogo == 'PLAYING':
+            if evento.type == TIMER_ITEM:
                 # Passamos o dicionário completo e a verificação de emergência
                 novo_item = criar_item(dados, emergencia_vida=(dados["vidas"] <= 2))
                 dados["lista_itens"].append(novo_item)
 
-            if evento.type == TIMER_ATAQUE_BOSS and dados["boss"]["ativo"] and estado_jogo == 'PLAYING':
+            if evento.type == TIMER_ATAQUE_BOSS and dados["boss"]["ativo"]:
                 boss_atacar(dados)
 
-            if evento.type == pygame.KEYDOWN and estado_jogo == 'PLAYING':
+            if evento.type == pygame.KEYDOWN:
                 atirar(dados, evento)
 
         elif evento.type == pygame.KEYDOWN:
             if estado_jogo == 'START' and evento.key == pygame.K_SPACE:
-                tela_loading(tela);
-                dados = reset_jogo();
+                tela_loading(tela)
+                dados = reset_jogo()
                 estado_jogo = 'PLAYING'
-            elif estado_jogo in ['GAMEOVER', 'WIN'] and evento.type == pygame.KEYDOWN:
+            elif estado_jogo in ['GAMEOVER', 'WIN']:
                 estado_jogo = 'START'
 
     if estado_jogo in ['PLAYING', 'WIN_DELAY', 'GAMEOVER_DELAY']:
@@ -209,8 +209,7 @@ while True:
 
         # Jogador (Triângulo Centralizado + Auras)
         # Jogador (visível em PLAYING e GAMEOVER_DELAY)
-        if estado_jogo == 'PLAYING' or estado_jogo == 'GAMEOVER_DELAY':
-            desenhar_jogador(tela, dados, agora)
+        desenhar_jogador(tela, dados, agora)
 
         # Inimigos e Itens
 
