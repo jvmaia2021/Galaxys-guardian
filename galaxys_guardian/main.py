@@ -57,6 +57,7 @@ TIMER_ATAQUE_BOSS = pygame.USEREVENT + 2
 # --- LOOP PRINCIPAL ---
 while True:
     agora = time.time()
+    dt = relogio.get_time() / 1000
     for evento in pygame.event.get():
         if evento.type == pygame.QUIT:
             pygame.quit()
@@ -89,8 +90,6 @@ while True:
         mover_jogador(dados, estado_jogo)
 
         # Lógica da Zona de Conforto
-        dt = relogio.get_time() / 1000
-
         atualizar_zona(dados, dt)
 
         # Progressão por Pontos
@@ -176,7 +175,6 @@ while True:
 
     # 3. LÓGICA DO DELAY (CORRIGIDA)
     if estado_jogo in ['WIN_DELAY', 'GAMEOVER_DELAY']:
-        dt = relogio.get_time() / 1000
         dados["fim_timer"] -= dt  # SUBTRAI APENAS UMA VEZ!
 
         if estado_jogo == 'GAMEOVER_DELAY':
