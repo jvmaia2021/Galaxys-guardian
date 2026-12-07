@@ -9,7 +9,7 @@ from telas import *
 # --- Configurações Iniciais ---
 pygame.init()
 tela = pygame.display.set_mode((LARGURA, ALTURA))
-pygame.display.set_caption(f"Galaxy's Guardian: versão " + VERSAO)
+pygame.display.set_caption(f"Galaxy's Guardian: versão {VERSAO}")
 
 def reset_jogo():
     return {
