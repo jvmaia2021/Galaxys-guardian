@@ -13,12 +13,12 @@ pygame.display.set_caption(f"Galaxy's Guardian: versão " + VERSAO)
 def reset_jogo():
     return {
         "nave_x": LARGURA // 2, "nave_y": ALTURA // 2,
-        "vidas": 50, "pontos": 450, "nivel": 1, "tiros": 100, "escudo": 1,
+        "vidas": 5, "pontos": 0, "nivel": 1, "tiros": 10, "escudo": 1,
         "vidas_max": 5,
         "boss": {
             "x": LARGURA // 2 - 50,
             "y": -150,
-            "vida": 20,
+            "vida": 100,
             "vida_max": 100,
             "ativo": False,
             "vel_x": 5,
@@ -122,7 +122,7 @@ while True:
         atualizar_boss(dados, dt, rect_p)
 
         # --- LASERS E COLISÕES (SUBSTITUIR AQUI) ---
-        if atualizar_lasers(dados):
+        if atualizar_lasers(dados) and estado_jogo == 'PLAYING':
             estado_jogo = 'WIN_DELAY'
             dados["fim_timer"] = 2.5
             dados["particulas"].clear()
