@@ -14,7 +14,7 @@ pygame.display.set_caption(f"Galaxy's Guardian: versão " + VERSAO)
 def reset_jogo():
     return {
         "nave_x": LARGURA // 2, "nave_y": ALTURA // 2,
-        "vidas": 5, "pontos": 0, "nivel": 1, "tiros": 10, "escudo": 1,
+        "vidas": 5, "pontos": 0, "nivel": 1, "tiros": 10, "escudo": 5,
         "vidas_max": 5,
         "boss": {
             "x": LARGURA // 2 - 50,
@@ -139,15 +139,6 @@ while True:
         # Itens
         atualizar_itens(dados, rect_p)
 
-        for p in dados["particulas"][:]:
-            p["x"] += p["vx"];
-            p["y"] += p["vy"];
-            p["t"] -= 1
-
-            pygame.draw.circle(tela, p.get("cor", BRANCO), (int(p["x"]), int(p["y"])), 2)
-
-            if p["t"] <= 0:
-                dados["particulas"].remove(p)
 
         if dados["vidas"] <= 0 and estado_jogo == 'PLAYING':
             estado_jogo = 'GAMEOVER_DELAY'
@@ -229,8 +220,6 @@ while True:
 
         desenhar_itens(dados, tela)
 
-        for p in dados["particulas"]: pygame.draw.circle(tela, ROXO, (int(p["x"]), int(p["y"])), 3)
-
         desenhar_boss(tela, dados, estado_jogo)
 
         desenhar_lasers(tela, dados)
@@ -246,18 +235,6 @@ while True:
 
     elif estado_jogo == 'GAMEOVER':
         desenhar_derrota(tela, dados)
-
-        # Atualiza e desenha TODAS as partículas ativas no sistema
-        for p in dados["particulas"][:]:
-            p["x"] += p.get("vx", 0)
-            p["y"] += p.get("vy", 0)
-            p["t"] -= 1
-            # Pega a cor da partícula ou usa BRANCO como padrão
-            cor_p = p.get("cor", BRANCO)
-            pygame.draw.circle(tela, cor_p, (int(p["x"]), int(p["y"])), 2)
-
-            if p["t"] <= 0:
-                dados["particulas"].remove(p)
 
     pygame.display.flip()
     relogio.tick(60)
