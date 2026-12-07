@@ -1,7 +1,9 @@
-import pygame
 import random
-from config import PRETO, BRANCO, VERMELHO, AZUL, AMARELO, VERDE, CIANO, ROXO, LARANJA, ROSA
-from inimigos import criar_asteroide, criar_nave_roxa, criar_nave_inimiga
+
+import pygame
+
+from config import BRANCO, CIANO, ROSA
+from inimigos import criar_asteroide
 
 def soltar_itens_do_boss(dados):      # linhas 454 a 468
     dados["boss"]["nucleo_quebrado"] = True

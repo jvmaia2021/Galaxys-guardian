@@ -1,9 +1,11 @@
-import pygame
 import random
 import time
 import math
+
+import pygame
+
 from config import LARGURA, ALTURA
-from config import PRETO, BRANCO, VERMELHO, AZUL, AMARELO, VERDE, CIANO, ROXO, LARANJA, ROSA
+from config import BRANCO, VERMELHO, AZUL, VERDE, ROXO
 from efeitos import desenhar_triangulo
 from jogador import levar_dano
 
@@ -115,7 +117,7 @@ def atualizar_boss(dados, dt, rect_p):
                     dados["boss"]["pulsando"] = False
 
         for atk in dados["lista_atk_boss"][:]:
-            atk["y"] += atk["vel_y"];
+            atk["y"] += atk["vel_y"]
             atk["x"] += atk["vel_x"]
             if rect_p.colliderect(pygame.Rect(atk["x"], atk["y"], 15, 15)):
                 levar_dano(dados)

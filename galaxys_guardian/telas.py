@@ -1,11 +1,13 @@
-import pygame
-pygame.font.init()
-
 import sys
 import random
 import time
 import math
-from config import *
+
+import pygame
+pygame.font.init()
+
+from config import ALTURA, LARGURA, VERSAO
+from config import BRANCO, PRETO, VERDE, AMARELO, CIANO, VERMELHO, LARANJA, AZUL
 
 # --- Fontes ---
 fonte_p = pygame.font.SysFont("arial", 22, bold=True)

@@ -1,5 +1,4 @@
 import pygame
-from config import BRANCO
 
 # --- Funções de Desenho ---
 def desenhar_triangulo(surface, cor, centro, tamanho, direcao="CIMA"):

@@ -1,6 +1,7 @@
 import pygame
+
 from config import LARGURA, ALTURA
-from config import PRETO, BRANCO, VERMELHO, AZUL, AMARELO, VERDE, CIANO, ROXO, LARANJA, ROSA
+from config import BRANCO, AMARELO, CIANO, LARANJA, ROSA
 from efeitos import desenhar_triangulo
 
 def levar_dano(dados):
@@ -9,7 +10,7 @@ def levar_dano(dados):
     # sem escudo: tira 1 vida
     if dados["estado"] == "NORMAL":
         if dados["escudo"] > 0:
-            dados["escudo"] -= 1;
+            dados["escudo"] -= 1
             dados["pontos"] = max(0, dados["pontos"] - 20)
         else:
             dados["vidas"] -= 1

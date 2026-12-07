@@ -1,10 +1,20 @@
-import pygame
+import random
+import time
 import sys
+
+import pygame
+
 from itens import criar_item, atualizar_itens, desenhar_itens
-from jogador import levar_dano, mover_jogador, atirar, atualizar_zona, desenhar_jogador
-from inimigos import *
+from jogador import mover_jogador, atirar, atualizar_zona, desenhar_jogador
+from inimigos import criar_asteroide, criar_nave_roxa
+from inimigos import atualizar_boss, atualizar_asteroides, atualizar_naves_roxas, atualizar_naves_azuis
+from inimigos import desenhar_inimigos, desenhar_boss, desenhar_triangulo
+from inimigos import boss_atacar
 from combate import atualizar_lasers, desenhar_lasers
-from telas import *
+from telas import tela_loading
+from telas import desenhar_hud, desenhar_avisos, desenhar_vitoria, desenhar_derrota,desenhar_inicio
+from config import LARGURA, ALTURA, VERSAO
+from config import ROSA, ROXO, PRETO, BRANCO
 
 # --- Configurações Iniciais ---
 pygame.init()
@@ -45,8 +55,7 @@ def reset_jogo():
 
 dados = reset_jogo()
 dados["fim_timer"] = 0
-lista_estrelas = [{"x": random.randint(0, LARGURA), "y": random.randint(0, ALTURA), "vel": random.randint(1, 3)} for _
-                  in range(50)]
+lista_estrelas = [{"x": random.randint(0, LARGURA), "y": random.randint(0, ALTURA), "vel": random.randint(1, 3)} for _ in range(50)]
 relogio = pygame.time.Clock()
 estado_jogo = 'START'
 

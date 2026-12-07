@@ -1,5 +1,7 @@
-import pygame
 import random
+
+import pygame
+
 from config import LARGURA, ALTURA
 from config import BRANCO, AMARELO, VERDE, CIANO, LARANJA, ROSA
 
