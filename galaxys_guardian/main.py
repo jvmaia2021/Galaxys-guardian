@@ -1,4 +1,5 @@
 import pygame
+import sys
 from itens import criar_item, atualizar_itens, desenhar_itens
 from jogador import levar_dano, mover_jogador, atirar, atualizar_zona, desenhar_jogador
 from inimigos import *
@@ -57,7 +58,9 @@ TIMER_ATAQUE_BOSS = pygame.USEREVENT + 2
 while True:
     agora = time.time()
     for evento in pygame.event.get():
-        if evento.type == pygame.QUIT: pygame.quit(); exit()
+        if evento.type == pygame.QUIT:
+            pygame.quit()
+            sys.exit()
         if estado_jogo in ['PLAYING', 'WIN_DELAY', 'GAMEOVER_DELAY']:
 
 

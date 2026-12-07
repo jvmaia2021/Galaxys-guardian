@@ -1,6 +1,7 @@
 import pygame
 pygame.font.init()
 
+import sys
 import random
 import time
 import math
@@ -90,7 +91,9 @@ def tela_loading(tela):
     while esperando:
         tempo_atual = time.time()  # MOVER PARA DENTRO DO LOOP
         for evento in pygame.event.get():
-            if evento.type == pygame.QUIT: pygame.quit(); exit()
+            if evento.type == pygame.QUIT:
+                pygame.quit()
+                sys.exit()
             if progresso >= 100 and evento.type == pygame.KEYDOWN: esperando = False
 
         tela.fill(PRETO)
