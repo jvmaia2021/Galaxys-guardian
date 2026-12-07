@@ -81,7 +81,7 @@ def gerenciar_fundo_organico(tela):
             dados_fundo["naves"].remove(n)
 
 
-def tela_loading(tela):
+def mostrar_carregamento(tela):
     relogio_loading = pygame.time.Clock()
     estrelas_loading = [
         {"x": random.randint(0, LARGURA), "y": random.randint(0, ALTURA), "vel": random.randint(1, 3)}
@@ -178,7 +178,7 @@ def desenhar_derrota(tela, dados):
     t_r = fonte_p.render("PRESSIONE QUALQUER TECLA PARA RECOMEÇAR", True, AMARELO)
     tela.blit(t_r, (LARGURA // 2 - t_r.get_width() // 2, 450))
 
-def desenhar_hud(tela, dados):
+def desenhar_painel(tela, dados):
     tela.blit(fonte_p.render(f"PONTOS: {int(dados['pontos'])}", True, AMARELO), (15, 15))
     tela.blit(fonte_p.render(f"VIDAS: {dados['vidas']}", True, VERDE), (15, 45))
     tela.blit(fonte_p.render(f"LASER: {dados['tiros']}", True, CIANO), (15, 75))

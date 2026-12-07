@@ -6,13 +6,13 @@ import pygame
 
 from itens import criar_item, atualizar_itens, desenhar_itens
 from jogador import mover_jogador, atirar, atualizar_zona, desenhar_jogador
-from inimigos import criar_asteroide, criar_nave_roxa
-from inimigos import atualizar_boss, atualizar_asteroides, atualizar_naves_roxas, atualizar_naves_azuis
-from inimigos import desenhar_inimigos, desenhar_boss, desenhar_triangulo
-from inimigos import boss_atacar
+from inimigos import criar_asteroide, criar_sentinela
+from inimigos import atualizar_nave_mae, atualizar_asteroides, atualizar_sentinela, atualizar_patrulheiro
+from inimigos import desenhar_inimigos, desenhar_nave_mae, desenhar_triangulo
+from inimigos import disparar_ataque_nave_mae
 from combate import atualizar_lasers, desenhar_lasers
-from telas import tela_loading
-from telas import desenhar_hud, desenhar_avisos, desenhar_vitoria, desenhar_derrota,desenhar_inicio
+from telas import mostrar_carregamento
+from telas import desenhar_painel, desenhar_avisos, desenhar_vitoria, desenhar_derrota,desenhar_inicio
 from config import LARGURA, ALTURA, VERSAO
 from config import ROSA, ROXO, PRETO, BRANCO
 
@@ -21,7 +21,7 @@ pygame.init()
 tela = pygame.display.set_mode((LARGURA, ALTURA))
 pygame.display.set_caption(f"Galaxy's Guardian: versão {VERSAO}")
 
-def reset_jogo():
+def reiniciar_jogo():
     return {
         "nave_x": LARGURA // 2, "nave_y": ALTURA // 2,
         "vidas": 5, "pontos": 0, "nivel": 1, "tiros": 10, "escudo": 5,
@@ -53,7 +53,7 @@ def reset_jogo():
 
     }
 
-dados = reset_jogo()
+dados = reiniciar_jogo()
 dados["fim_timer"] = 0
 lista_estrelas = [{"x": random.randint(0, LARGURA), "y": random.randint(0, ALTURA), "vel": random.randint(1, 3)} for _ in range(50)]
 relogio = pygame.time.Clock()
@@ -80,15 +80,15 @@ while True:
                 dados["lista_itens"].append(novo_item)
 
             if evento.type == TIMER_ATAQUE_BOSS and dados["boss"]["ativo"]:
-                boss_atacar(dados)
+                disparar_ataque_nave_mae(dados)
 
             if evento.type == pygame.KEYDOWN:
                 atirar(dados, evento)
 
         elif evento.type == pygame.KEYDOWN:
             if estado_jogo == 'START' and evento.key == pygame.K_SPACE:
-                tela_loading(tela)
-                dados = reset_jogo()
+                mostrar_carregamento(tela)
+                dados = reiniciar_jogo()
                 estado_jogo = 'PLAYING'
             elif estado_jogo in ['GAMEOVER', 'WIN']:
                 estado_jogo = 'START'
@@ -115,22 +115,22 @@ while True:
         atualizar_asteroides(dados, rect_p)
 
         # Naves Azuis (Com IA de perseguição original)
-        atualizar_naves_azuis(dados, rect_p)
+        atualizar_patrulheiro(dados, rect_p)
 
         # Naves Roxas
-        atualizar_naves_roxas(dados, rect_p)
+        atualizar_sentinela(dados, rect_p)
 
         if estado_jogo == 'PLAYING':
             # Naves Roxas (Raras, inclusive no Boss)
             chance_roxa = 0.001 if dados["boss"]["ativo"] else 0.0005
             if random.random() < chance_roxa:
-                dados["lista_nav_roxas"].append(criar_nave_roxa(dados["nivel"]))
+                dados["lista_nav_roxas"].append(criar_sentinela(dados["nivel"]))
                 dados["msg_texto"] = "CUIDADO: SENTINELA DETECTADA!"
                 dados["msg_cor"] = ROXO
                 dados["msg_timer"] = 2
 
         # Boss e Partículas
-        atualizar_boss(dados, dt, rect_p)
+        atualizar_nave_mae(dados, dt, rect_p)
 
         # --- LASERS E COLISÕES (SUBSTITUIR AQUI) ---
         if atualizar_lasers(dados) and estado_jogo == 'PLAYING':
@@ -224,14 +224,14 @@ while True:
 
         desenhar_inimigos(tela, dados)
 
-        desenhar_itens(dados, tela)
+        desenhar_itens(tela, dados)
 
-        desenhar_boss(tela, dados, estado_jogo)
+        desenhar_nave_mae(tela, dados, estado_jogo)
 
         desenhar_lasers(tela, dados)
 
         # HUD
-        desenhar_hud(tela, dados)
+        desenhar_painel(tela, dados)
 
     elif estado_jogo == 'START':
         desenhar_inicio(tela)

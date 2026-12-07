@@ -5,7 +5,7 @@ import pygame
 from config import BRANCO, CIANO, ROSA
 from inimigos import criar_asteroide
 
-def soltar_itens_do_boss(dados):      # linhas 454 a 468
+def soltar_itens_nave_mae(dados):      # linhas 454 a 468
     dados["boss"]["nucleo_quebrado"] = True
     num_powerups = random.randint(3, 6)
     espacamento = 35
@@ -35,7 +35,7 @@ def atualizar_lasers(dados):          # devolve True se o Boss foi destruído
             dados["boss"]["vida"] -= dano
 
             if dados["boss"]["vida"] <= dados["boss"]["vida_max"] / 2 and not dados["boss"]["nucleo_quebrado"]:
-                soltar_itens_do_boss(dados)
+                soltar_itens_nave_mae(dados)
 
             dados["pontos"] += 2
             hit = True

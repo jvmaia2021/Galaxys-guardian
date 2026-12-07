@@ -17,14 +17,14 @@ def criar_asteroide(nivel=1):
             "vel": random.uniform(vel_ajustada, vel_ajustada + 2), "tam": tamanho}
 
 
-def criar_nave_inimiga(nivel=1):
+def criar_patrulheiro(nivel=1):
     direcao = random.choice([1, -1])
     x_inicial = -100 if direcao == 1 else LARGURA + 100
     return {"x": x_inicial, "y": random.randint(50, ALTURA - 220), "vel_x": (5 + (nivel * 0.6)) * direcao,
             "direcao": direcao}
 
 
-def criar_nave_roxa(nivel=1):
+def criar_sentinela(nivel=1):
     # Velocidade base de 2, mas aumenta 0.15 por nível (sempre mais lento que outros inimigos)
     vel_base = 2 + (nivel * 0.17)
     return {
@@ -43,9 +43,9 @@ def atualizar_asteroides(dados, rect_p):
                 levar_dano(dados)
                 ast.update(criar_asteroide(dados["nivel"]))
 
-def atualizar_naves_azuis(dados, rect_p):
+def atualizar_patrulheiro(dados, rect_p):
     if dados["nivel"] >= 2 and not dados["boss"]["ativo"] and len(dados["lista_nav"]) < 3:
-        if random.random() < 0.01: dados["lista_nav"].append(criar_nave_inimiga(dados["nivel"]))
+        if random.random() < 0.01: dados["lista_nav"].append(criar_patrulheiro(dados["nivel"]))
 
     for n in dados["lista_nav"][:]:
         n["x"] += n["vel_x"]
@@ -58,7 +58,7 @@ def atualizar_naves_azuis(dados, rect_p):
         elif n["x"] > LARGURA + 150 or n["x"] < -150:
             dados["lista_nav"].remove(n)
 
-def atualizar_naves_roxas(dados, rect_p):
+def atualizar_sentinela(dados, rect_p):
     for r in dados["lista_nav_roxas"][:]:
         dx = 0
         dy = r["vel_y"]
@@ -85,7 +85,7 @@ def atualizar_naves_roxas(dados, rect_p):
         elif r["y"] > ALTURA + 40:
             dados["lista_nav_roxas"].remove(r)
 
-def atualizar_boss(dados, dt, rect_p):
+def atualizar_nave_mae(dados, dt, rect_p):
     if dados["boss"]["ativo"]:
         if dados["boss"]["y"] < 60:
             dados["boss"]["y"] += 1
@@ -125,7 +125,7 @@ def atualizar_boss(dados, dt, rect_p):
             elif atk["y"] > ALTURA:
                 dados["lista_atk_boss"].remove(atk)
 
-def boss_atacar(dados):             # o disparo dos 5 tiros do timer
+def disparar_ataque_nave_mae(dados):             # o disparo dos 5 tiros do timer
     for i in range(-2, 3):
         dados["lista_atk_boss"].append(
             {"x": dados["boss"]["x"] + 50, "y": dados["boss"]["y"] + 100, "vel_y": 7, "vel_x": i * 2})
@@ -150,7 +150,7 @@ def desenhar_inimigos(tela, dados):  # asteroides, azuis e roxas
             direcao
         )
 
-def desenhar_boss(tela, dados,estado_jogo):      # nave, barra de vida e ataques
+def desenhar_nave_mae(tela, dados, estado_jogo):      # nave, barra de vida e ataques
     # Boss (visível em PLAYING e WIN_DELAY)
     if dados["boss"]["ativo"] and (estado_jogo == 'PLAYING' or estado_jogo == 'WIN_DELAY'):
         # Efeito de pulso (regeneração)

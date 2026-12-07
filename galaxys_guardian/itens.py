@@ -53,7 +53,7 @@ def atualizar_itens(dados, rect_p):             # move, confere a batida, apaga
         elif it["y"] > ALTURA:
             dados["lista_itens"].remove(it)
 
-def desenhar_itens(dados, tela):                # o quadrado colorido com o núcleo branco
+def desenhar_itens(tela, dados):                # o quadrado colorido com o núcleo branco
     for it in dados["lista_itens"]:
         if it["tipo"] == "VIDA":
             c = VERDE
