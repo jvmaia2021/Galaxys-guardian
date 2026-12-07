@@ -80,6 +80,7 @@ def gerenciar_fundo_organico(tela):
 
 
 def tela_loading(tela):
+    relogio_loading = pygame.time.Clock()
     estrelas_loading = [
         {"x": random.randint(0, LARGURA), "y": random.randint(0, ALTURA), "vel": random.randint(1, 3)}
         for _ in range(40)
@@ -114,7 +115,7 @@ def tela_loading(tela):
 
         if progresso < 100:
             txt = fonte_m.render("RECALIBRANDO SISTEMAS...", True, BRANCO)
-            progresso += 0.8
+            progresso += 0.6
         else:
             txt = fonte_m.render("DECOLAGEM AUTORIZADA!", True, VERDE)
             txt_k = fonte_p.render("PRESSIONE QUALQUER TECLA", True, BRANCO)
@@ -128,7 +129,7 @@ def tela_loading(tela):
         txt_d = fonte_p.render(dica, True, AMARELO)
         tela.blit(txt_d, (LARGURA // 2 - txt_d.get_width() // 2, y_b + 40))
         pygame.display.flip()
-        time.sleep(0.01)
+        relogio_loading.tick(60)
 
 def desenhar_inicio(tela):
     t1 = fonte_g.render("GALAXY'S GUARDIAN", True, BRANCO)
