@@ -31,7 +31,7 @@ def criar_item(dados, emergencia_vida=False):
 
 def atualizar_itens(dados, rect_p):             # move, confere a batida, apaga
     # Itens
-    for it in dados["lista_itens"][:]:
+    for it in dados["itens"][:]:
         it["y"] += it["vel"]
         if rect_p.colliderect(pygame.Rect(it["x"], it["y"], 20, 20)):
             if it["tipo"] == "VIDA":
@@ -48,13 +48,13 @@ def atualizar_itens(dados, rect_p):             # move, confere a batida, apaga
                 dados["msg_cor"] = ROSA
                 dados["msg_timer"] = 2.5
 
-            dados["lista_itens"].remove(it)
+            dados["itens"].remove(it)
 
         elif it["y"] > ALTURA:
-            dados["lista_itens"].remove(it)
+            dados["itens"].remove(it)
 
 def desenhar_itens(tela, dados):                # o quadrado colorido com o núcleo branco
-    for it in dados["lista_itens"]:
+    for it in dados["itens"]:
         if it["tipo"] == "VIDA":
             c = VERDE
         elif it["tipo"] == "PONTOS":

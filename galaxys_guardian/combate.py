@@ -12,7 +12,7 @@ def soltar_itens_nave_mae(dados):      # linhas 454 a 468
     inicio_x = dados["boss"]["x"] + 50 - (num_powerups * espacamento) // 2
     for i in range(num_powerups):
         tipo = random.choice(["VIDA", "TIRO", "ESCUDO", "PONTOS"])
-        dados["lista_itens"].append({
+        dados["itens"].append({
             "x": inicio_x + (i * espacamento) + random.randint(-5, 5),
             "y": dados["boss"]["y"] + 50 + random.randint(-10, 10),
             "vel": 4, "tipo": tipo
@@ -23,7 +23,7 @@ def soltar_itens_nave_mae(dados):      # linhas 454 a 468
 
 def atualizar_lasers(dados):          # devolve True se o Boss foi destruído
     boss_destruido = False
-    for l in dados["lista_lasers"][:]:
+    for l in dados["lasers"][:]:
         l["y"] -= l["vel"]
         rl = pygame.Rect(l["x"] - 2, l["y"], 4, 15)
         hit = False
@@ -49,10 +49,10 @@ def atualizar_lasers(dados):          # devolve True se o Boss foi destruído
 
         # 2. Colisão com Naves Roxas (Sentinelas)
         if not hit:
-            for r in dados["lista_nav_roxas"][:]:
+            for r in dados["sentinelas"][:]:
                 if rl.colliderect(pygame.Rect(r["x"] - 12, r["y"] - 12, 24, 24)):
                     if l.get("plasma", False):
-                        dados["lista_nav_roxas"].remove(r)
+                        dados["sentinelas"].remove(r)
                         dados["pontos"] += 50
                         hit = True
                     else:
@@ -61,16 +61,16 @@ def atualizar_lasers(dados):          # devolve True se o Boss foi destruído
 
         # 3. Colisão com Naves Azuis
         if not hit:
-            for n in dados["lista_nav"][:]:
+            for n in dados["patrulheiros"][:]:
                 if rl.colliderect(pygame.Rect(n["x"] - 15, n["y"] - 15, 30, 30)):
-                    dados["lista_nav"].remove(n)
+                    dados["patrulheiros"].remove(n)
                     dados["pontos"] += 40 if l.get("plasma", False) else 20
                     hit = True
                     break
 
         # 4. Colisão com Asteroides
         if not hit and not dados["boss"]["ativo"]:
-            for ast in dados["lista_ast"]:
+            for ast in dados["asteroides"]:
                 if rl.colliderect(pygame.Rect(ast["x"], ast["y"], ast["tam"], ast["tam"])):
                     ast.update(criar_asteroide(dados["nivel"]))
                     dados["pontos"] += 10 if l.get("plasma", False) else 5
@@ -79,12 +79,12 @@ def atualizar_lasers(dados):          # devolve True se o Boss foi destruído
 
         # Remove o laser se ele bater em algo ou sair da tela
         if l["y"] < -20 or hit:
-            if l in dados["lista_lasers"]:
-                dados["lista_lasers"].remove(l)
+            if l in dados["lasers"]:
+                dados["lasers"].remove(l)
 
             return boss_destruido
 
 def desenhar_lasers(tela, dados):
-    for l in dados["lista_lasers"]:
+    for l in dados["lasers"]:
         cor_laser = ROSA if l.get("plasma", False) else CIANO
         pygame.draw.rect(tela, cor_laser, (l["x"] - 2, l["y"], 4, 15))

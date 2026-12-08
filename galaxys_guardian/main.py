@@ -8,13 +8,14 @@ from itens import criar_item, atualizar_itens, desenhar_itens
 from jogador import mover_jogador, atirar, atualizar_zona, desenhar_jogador
 from inimigos import criar_asteroide, criar_sentinela
 from inimigos import atualizar_nave_mae, atualizar_asteroides, atualizar_sentinela, atualizar_patrulheiro
-from inimigos import desenhar_inimigos, desenhar_nave_mae, desenhar_triangulo
+from inimigos import desenhar_inimigos, desenhar_nave_mae
 from inimigos import disparar_ataque_nave_mae
 from combate import atualizar_lasers, desenhar_lasers
 from telas import mostrar_carregamento
 from telas import desenhar_painel, desenhar_avisos, desenhar_vitoria, desenhar_derrota,desenhar_inicio
 from config import LARGURA, ALTURA, VERSAO
 from config import ROSA, ROXO, PRETO, BRANCO
+from efeitos import desenhar_triangulo
 
 # --- Configurações Iniciais ---
 pygame.init()
@@ -39,13 +40,12 @@ def reiniciar_jogo():
             "pulso_timer": 0,
             "regen": False
         },
-        "lista_ast": [criar_asteroide(1) for _ in range(4)],
-        "lista_nav": [], "lista_itens": [], "lista_lasers": [], "lista_atk_boss": [], "particulas": [],
+        "asteroides": [criar_asteroide(1) for _ in range(4)],
+        "patrulheiros": [], "itens": [], "lasers": [], "ataques_nave_mae": [], "particulas": [], "sentinelas": [],
         "zona_timer": 0,
         "fora_zona_timer": 0,
         "estado": "NORMAL",
         "zona_y_limite": ALTURA - 80,
-        "lista_nav_roxas": [],
         "plasma_tiros": 0,
         "msg_timer": 0,
         "msg_texto": "",
@@ -77,7 +77,7 @@ while True:
             if evento.type == TIMER_ITEM:
                 # Passamos o dicionário completo e a verificação de emergência
                 novo_item = criar_item(dados, emergencia_vida=(dados["vidas"] <= 2))
-                dados["lista_itens"].append(novo_item)
+                dados["itens"].append(novo_item)
 
             if evento.type == TIMER_ATAQUE_BOSS and dados["boss"]["ativo"]:
                 disparar_ataque_nave_mae(dados)
@@ -107,7 +107,7 @@ while True:
             if dados["nivel"] == 10:
                 dados["boss"]["ativo"] = True
                 pygame.time.set_timer(TIMER_ATAQUE_BOSS, 1000)
-                dados["lista_ast"].clear()  # Asteroides param no Boss
+                dados["asteroides"].clear()  # Asteroides param no Boss
 
         rect_p = pygame.Rect(dados["nave_x"] - 12, dados["nave_y"] - 12, 24, 24)
 
@@ -124,7 +124,7 @@ while True:
             # Naves Roxas (Raras, inclusive no Boss)
             chance_roxa = 0.001 if dados["boss"]["ativo"] else 0.0005
             if random.random() < chance_roxa:
-                dados["lista_nav_roxas"].append(criar_sentinela(dados["nivel"]))
+                dados["sentinelas"].append(criar_sentinela(dados["nivel"]))
                 dados["msg_texto"] = "CUIDADO: SENTINELA DETECTADA!"
                 dados["msg_cor"] = ROXO
                 dados["msg_timer"] = 2

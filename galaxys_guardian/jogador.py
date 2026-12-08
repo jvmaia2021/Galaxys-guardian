@@ -31,7 +31,7 @@ def mover_jogador(dados, estado_jogo):    # setas e WASD, e o limite da tela
 
 def atirar(dados, evento):                   # cria o laser e gasta o tiro
     if evento.key == pygame.K_SPACE and dados["tiros"] > 0 and dados["estado"] != "PENALIZADO":
-        dados["lista_lasers"].append({
+        dados["lasers"].append({
             "x": dados["nave_x"],
             "y": dados["nave_y"] - 20,
             "vel": 14,
