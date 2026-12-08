@@ -20,8 +20,11 @@ def criar_asteroide(nivel=1):
 def criar_patrulheiro(nivel=1):
     direcao = random.choice([1, -1])
     x_inicial = -100 if direcao == 1 else LARGURA + 100
-    return {"x": x_inicial, "y": random.randint(50, ALTURA - 220), "vel_x": (5 + (nivel * 0.6)) * direcao,
-            "direcao": direcao}
+    return {
+        "x": x_inicial,
+        "y": random.randint(50, ALTURA - 220),
+        "vel_x": (5 + (nivel * 0.6)) * direcao,
+        "direcao": direcao}
 
 
 def criar_sentinela(nivel=1):
@@ -90,19 +93,19 @@ def atualizar_nave_mae(dados, dt, rect_p):
         if dados["nave_mae"]["y"] < 60:
             dados["nave_mae"]["y"] += 1
         else:
-            dados["nave_mae"]["x"] += dados["nave_mae"]["vel_x"]
+            dados["nave_mae"]["x"] += dados["nave_mae"]["velocidade_x_nave_mae"]
             if dados["nave_mae"]["x"] <= 0 or dados["nave_mae"]["x"] >= LARGURA - 100:
-                dados["nave_mae"]["vel_x"] *= -1
+                dados["nave_mae"]["velocidade_x_nave_mae"] *= -1
 
             # Regeneração única do boss
             if (0 < dados["nave_mae"]["vida"] <= 15 and
-                    not dados["nave_mae"]["regen"]):
+                    not dados["nave_mae"]["regeneracao"]):
 
-                dados["nave_mae"]["regen"] = True
+                dados["nave_mae"]["regeneracao"] = True
 
                 if random.random() < 0.3:
-                    regen = random.randint(10, 30)
-                    dados["nave_mae"]["vida"] = min(dados["nave_mae"]["vida_max"], dados["nave_mae"]["vida"] + regen)
+                    regeneracao = random.randint(10, 30)
+                    dados["nave_mae"]["vida"] = min(dados["nave_mae"]["maximo_vidas"], dados["nave_mae"]["vida"] + regeneracao)
                     dados["nave_mae"]["pulsando"] = True
                     dados["nave_mae"]["pulso_timer"] = 2.0
 
@@ -118,7 +121,7 @@ def atualizar_nave_mae(dados, dt, rect_p):
 
         for atk in dados["ataques_nave_mae"][:]:
             atk["y"] += atk["vel_y"]
-            atk["x"] += atk["vel_x"]
+            atk["x"] += atk["velocidade_x_nave_mae"]
             if rect_p.colliderect(pygame.Rect(atk["x"], atk["y"], 15, 15)):
                 levar_dano(dados)
                 dados["ataques_nave_mae"].remove(atk)
@@ -128,7 +131,7 @@ def atualizar_nave_mae(dados, dt, rect_p):
 def disparar_ataque_nave_mae(dados):             # o disparo dos 5 tiros do timer
     for i in range(-2, 3):
         dados["ataques_nave_mae"].append(
-            {"x": dados["nave_mae"]["x"] + 50, "y": dados["nave_mae"]["y"] + 100, "vel_y": 7, "vel_x": i * 2})
+            {"x": dados["nave_mae"]["x"] + 50, "y": dados["nave_mae"]["y"] + 100, "vel_y": 7, "velocidade_x_nave_mae": i * 2})
 
 def desenhar_inimigos(tela, dados):  # asteroides, azuis e roxas
     for ast in dados["asteroides"]:
@@ -181,6 +184,6 @@ def desenhar_nave_mae(tela, dados, estado_jogo):      # nave, barra de vida e at
         pygame.draw.rect(
             tela,
             VERDE,
-            (barra_x, barra_y, largura_total * (dados["nave_mae"]["vida"] / dados["nave_mae"]["vida_max"]), 8)
+            (barra_x, barra_y, largura_total * (dados["nave_mae"]["vida"] / dados["nave_mae"]["maximo_vidas"]), 8)
         )
         for a in dados["ataques_nave_mae"]: pygame.draw.circle(tela, VERMELHO, (int(a["x"]), int(a["y"])), 7)

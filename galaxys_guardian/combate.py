@@ -34,7 +34,7 @@ def atualizar_lasers(dados):          # devolve True se o Boss foi destruído
             dano = 3 if l.get("plasma", False) else 1
             dados["nave_mae"]["vida"] -= dano
 
-            if dados["nave_mae"]["vida"] <= dados["nave_mae"]["vida_max"] / 2 and not dados["nave_mae"]["nucleo_quebrado"]:
+            if dados["nave_mae"]["vida"] <= dados["nave_mae"]["maximo_vidas"] / 2 and not dados["nave_mae"]["nucleo_quebrado"]:
                 soltar_itens_nave_mae(dados)
 
             dados["pontos"] += 2

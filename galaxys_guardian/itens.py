@@ -14,7 +14,7 @@ def criar_item(dados, emergencia_vida=False):
     pool = ["PONTOS", "TIRO"]  # Itens que sempre podem cair
 
     # 3. Adicionamos os outros APENAS se não estiverem lotados
-    if dados["vidas"] < dados["vidas_max"]:
+    if dados["vidas"] < dados["maximo_vidas"]:
         pool.append("VIDA")
 
     if dados["escudo"] < 15:
@@ -35,7 +35,7 @@ def atualizar_itens(dados, rect_p):             # move, confere a batida, apaga
         it["y"] += it["vel"]
         if rect_p.colliderect(pygame.Rect(it["x"], it["y"], 20, 20)):
             if it["tipo"] == "VIDA":
-                dados["vidas"] = min(dados["vidas_max"], dados["vidas"] + 1)
+                dados["vidas"] = min(dados["maximo_vidas"], dados["vidas"] + 1)
             elif it["tipo"] == "TIRO":
                 dados["tiros"] += 15
             elif it["tipo"] == "PONTOS":

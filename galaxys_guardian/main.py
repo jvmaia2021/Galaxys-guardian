@@ -25,20 +25,20 @@ pygame.display.set_caption(f"Galaxy's Guardian: versão {VERSAO}")
 def reiniciar_jogo():
     return {
         "nave_x": LARGURA // 2, "nave_y": ALTURA // 2,
-        "vidas": 500, "pontos": 495, "nivel": 0, "tiros": 100, "escudo": 50,
-        "vidas_max": 5,
+        "vidas": 5, "pontos": 0, "nivel": 0, "tiros": 10, "escudo": 5,
+        "maximo_vidas": 5,
         "nave_mae": {
             "x": LARGURA // 2 - 50,
             "y": -150,
             "vida": 100,
-            "vida_max": 100,
+            "maximo_vidas": 100,
             "ativo": False,
-            "vel_x": 5,
+            "velocidade_x_nave_mae": 5,
             "derrotado": False,
             "nucleo_quebrado": False,
             "pulsando": False,
-            "pulso_timer": 0,
-            "regen": False
+            "pulso_tempo": 0,
+            "regeneracao": False
         },
         "asteroides": [criar_asteroide(1) for _ in range(4)],
         "patrulheiros": [], "itens": [], "lasers": [], "ataques_nave_mae": [], "particulas": [], "sentinelas": [],
