@@ -55,19 +55,19 @@ def gerenciar_fundo_organico(tela):
     if agora > dados_fundo["proximo_surgimento"] and len(dados_fundo["naves"]) == 0:
         if random.random() < 0.05:
             # Cria a branca (líder)
-            lider = {"x": -50, "y": random.randint(100, 500), "angulo": random.uniform(-0.5, 0.5), "cor": BRANCO, "vel": 3}
+            lider = {"x": -50, "y": random.randint(100, 500), "angulo": random.uniform(-0.5, 0.5), "cor": BRANCO, "velocidade": 3}
             dados_fundo["naves"].append(lider)
             # Cria 1 ou 2 azuis seguindo
             for i in range(random.randint(1, 2)):
                 dados_fundo["naves"].append(
-                    {"x": -80 - (i * 30), "y": lider["y"], "angulo": lider["angulo"], "cor": AZUL, "vel": 3, "atraso": True})
+                    {"x": -80 - (i * 30), "y": lider["y"], "angulo": lider["angulo"], "cor": AZUL, "velocidade": 3, "atraso": True})
             dados_fundo["proximo_surgimento"] = agora + random.randint(10, 20)  # Demora para aparecer de novo
 
     for patrulheiros_fundo in dados_fundo["naves"][:]:
         # Movimento com leve curva (ajuste de rota)
         patrulheiros_fundo["angulo"] += random.uniform(-0.02, 0.02)
-        patrulheiros_fundo["x"] += math.cos(patrulheiros_fundo["angulo"]) * patrulheiros_fundo["vel"]
-        patrulheiros_fundo["y"] += math.sin(patrulheiros_fundo["angulo"]) * patrulheiros_fundo["vel"]
+        patrulheiros_fundo["x"] += math.cos(patrulheiros_fundo["angulo"]) * patrulheiros_fundo["velocidade"]
+        patrulheiros_fundo["y"] += math.sin(patrulheiros_fundo["angulo"]) * patrulheiros_fundo["velocidade"]
 
         # Desenho com rotação (usando math.degrees para converter o ângulo)
         # Como o seu desenhar_triangulo é fixo, podemos usar uma versão simples aqui:
@@ -86,7 +86,7 @@ def gerenciar_fundo_organico(tela):
 def mostrar_carregamento(tela):
     relogio_carregamento = pygame.time.Clock()
     estrelas_carregamento = [
-        {"x": random.randint(0, LARGURA), "y": random.randint(0, ALTURA), "vel": random.randint(1, 3)}
+        {"x": random.randint(0, LARGURA), "y": random.randint(0, ALTURA), "velocidade": random.randint(1, 3)}
         for _ in range(40)
     ]
     dica = random.choice(DICAS)  # INICIALIZAR AQUI
@@ -111,7 +111,7 @@ def mostrar_carregamento(tela):
         pygame.draw.rect(tela, VERDE, (x_b + 2, y_b + 2, min(progresso, 100) * 2.96, alt_b - 4))
 
         for e in estrelas_carregamento:
-            e["y"] += e["vel"]
+            e["y"] += e["velocidade"]
             if e["y"] > ALTURA:
                 e["y"] = 0
                 e["x"] = random.randint(0, LARGURA)

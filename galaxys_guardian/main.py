@@ -55,7 +55,7 @@ def reiniciar_jogo():
 
 dados = reiniciar_jogo()
 dados["fim_tempo"] = 0
-estrelas = [{"x": random.randint(0, LARGURA), "y": random.randint(0, ALTURA), "vel": random.randint(1, 3)} for _ in range(50)]
+estrelas = [{"x": random.randint(0, LARGURA), "y": random.randint(0, ALTURA), "velocidade": random.randint(1, 3)} for _ in range(50)]
 relogio = pygame.time.Clock()
 estado_jogo = 'INICIO'
 
@@ -169,7 +169,7 @@ while True:
 
     # 1. Estrelas (Fundo)
     for estrela in estrelas:
-        estrela["y"] += estrela["vel"]
+        estrela["y"] += estrela["velocidade"]
         if estrela["y"] > ALTURA: estrela["y"] = 0
         pygame.draw.circle(tela, BRANCO, (estrela["x"], estrela["y"]), 1)
 

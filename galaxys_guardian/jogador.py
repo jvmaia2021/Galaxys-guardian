@@ -34,7 +34,7 @@ def atirar(dados, evento):                   # cria o laser e gasta o tiro
         dados["lasers"].append({
             "x": dados["nave_x"],
             "y": dados["nave_y"] - 20,
-            "vel": 14,
+            "velocidade": 14,
             "plasma": dados["plasma_tiros"] > 0
         })
 

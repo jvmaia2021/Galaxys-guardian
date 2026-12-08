@@ -8,7 +8,7 @@ from config import BRANCO, AMARELO, VERDE, CIANO, LARANJA, ROSA
 def criar_item(dados, emergencia_vida=False):
     # 1. Se for emergência (vidas <= 2), prioridade total para Vida
     if emergencia_vida:
-        return {"x": random.randint(50, LARGURA - 50), "y": -50, "vel": 4, "tipo_item": "VIDA"}
+        return {"x": random.randint(50, LARGURA - 50), "y": -50, "velocidade": 4, "tipo_item": "VIDA"}
 
     # 2. Criamos a lista de possibilidades (opcoes)
     opcoes = ["PONTOS", "TIRO"]  # Itens que sempre podem cair
@@ -26,13 +26,13 @@ def criar_item(dados, emergencia_vida=False):
     # 4. Sorteia um dos itens permitidos
     tipo_item = random.choice(opcoes)
 
-    return {"x": random.randint(50, LARGURA - 50), "y": -50, "vel": 4, "tipo_item": tipo_item}
+    return {"x": random.randint(50, LARGURA - 50), "y": -50, "velocidade": 4, "tipo_item": tipo_item}
 
 
 def atualizar_itens(dados, triangulo_jogador):             # move, confere a batida, apaga
     # Itens
     for it in dados["itens"][:]:
-        it["y"] += it["vel"]
+        it["y"] += it["velocidade"]
         if triangulo_jogador.colliderect(pygame.Rect(it["x"], it["y"], 20, 20)):
             if it["tipo_item"] == "VIDA":
                 dados["vidas"] = min(dados["maximo_vidas"], dados["vidas"] + 1)

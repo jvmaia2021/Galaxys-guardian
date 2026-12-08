@@ -15,7 +15,7 @@ def soltar_itens_nave_mae(dados):      # linhas 454 a 468
         dados["itens"].append({
             "x": inicio_x + (i * espacamento) + random.randint(-5, 5),
             "y": dados["nave_mae"]["y"] + 50 + random.randint(-10, 10),
-            "vel": 4, "tipo_item": tipo_itens
+            "velocidade": 4, "tipo_item": tipo_itens
         })
     dados["mensagem_texto"] = "NÚCLEO DA NAVE-MÃE DESTRUÍDO!"
     dados["mensagem_cor"] = BRANCO
@@ -24,7 +24,7 @@ def soltar_itens_nave_mae(dados):      # linhas 454 a 468
 def atualizar_lasers(dados):          # devolve True se o Boss foi destruído
     nave_mae_destruida = False
     for laser in dados["lasers"][:]:
-        laser["y"] -= laser["vel"]
+        laser["y"] -= laser["velocidade"]
         retangulo_laser = pygame.Rect(laser["x"] - 2, laser["y"], 4, 15)
         acertou = False
 

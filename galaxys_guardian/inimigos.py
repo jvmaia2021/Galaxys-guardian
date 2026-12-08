@@ -14,7 +14,7 @@ def criar_asteroide(fase=1):
     variacao_tamanho = random.randint(0, 7)
     tamanho = 30 + variacao_tamanho
     return {"x": random.randint(0, LARGURA - tamanho), "y": random.randint(-600, -50),
-            "vel": random.uniform(velocidade_progressiva, velocidade_progressiva + 2), "tamanho": tamanho}
+            "velocidade": random.uniform(velocidade_progressiva, velocidade_progressiva + 2), "tamanho": tamanho}
 
 
 def criar_patrulheiro(fase=1):
@@ -23,7 +23,7 @@ def criar_patrulheiro(fase=1):
     return {
         "x": x_inicial,
         "y": random.randint(50, ALTURA - 220),
-        "vel_x": (5 + (fase * 0.6)) * direcao,
+        "velocidade_x": (5 + (fase * 0.6)) * direcao,
         "direcao": direcao}
 
 
@@ -33,14 +33,14 @@ def criar_sentinela(fase=1):
     return {
         "x": random.randint(50, LARGURA - 50),
         "y": -40,
-        "vel_y": velocidade_progressiva,
-        "vel_x": 0
+        "velocidade_y": velocidade_progressiva,
+        "velocidade_x": 0
     }
 
 def atualizar_asteroides(dados, triangulo_jogador):
     if not dados["nave_mae"]["ativo"]:
         for asteroide in dados["asteroides"]:
-            asteroide["y"] += asteroide["vel"]
+            asteroide["y"] += asteroide["velocidade"]
             if asteroide["y"] > ALTURA: asteroide.update(criar_asteroide(dados["fase"])); dados["pontos"] += 1
             if triangulo_jogador.colliderect(pygame.Rect(asteroide["x"], asteroide["y"], asteroide["tamanho"], asteroide["tamanho"])):
                 levar_dano(dados)
@@ -51,7 +51,7 @@ def atualizar_patrulheiro(dados, triangulo_jogador):
         if random.random() < 0.01: dados["patrulheiros"].append(criar_patrulheiro(dados["fase"]))
 
     for n in dados["patrulheiros"][:]:
-        n["x"] += n["vel_x"]
+        n["x"] += n["velocidade_x"]
         diff_y = dados["nave_y"] - n["y"]
         if abs(diff_y) > 5: n["y"] += (1.5 + (dados["fase"] * 0.2)) if diff_y > 0 else -(
                 1.5 + (dados["fase"] * 0.2))
@@ -64,7 +64,7 @@ def atualizar_patrulheiro(dados, triangulo_jogador):
 def atualizar_sentinela(dados, triangulo_jogador):
     for r in dados["sentinelas"][:]:
         dx = 0
-        dy = r["vel_y"]
+        dy = r["velocidade_y"]
 
         # Movimento descendente
         r["y"] += dy
@@ -120,7 +120,7 @@ def atualizar_nave_mae(dados, delta_tempo, triangulo_jogador):
                     dados["nave_mae"]["pulsando"] = False
 
         for ataque in dados["ataques_nave_mae"][:]:
-            ataque["y"] += ataque["vel_y"]
+            ataque["y"] += ataque["velocidade_y"]
             ataque["x"] += ataque["velocidade_x_nave_mae"]
             if triangulo_jogador.colliderect(pygame.Rect(ataque["x"], ataque["y"], 15, 15)):
                 levar_dano(dados)
@@ -131,7 +131,7 @@ def atualizar_nave_mae(dados, delta_tempo, triangulo_jogador):
 def disparar_ataque_nave_mae(dados):             # o disparo dos 5 tiros
     for i in range(-2, 3):
         dados["ataques_nave_mae"].append(
-            {"x": dados["nave_mae"]["x"] + 50, "y": dados["nave_mae"]["y"] + 100, "vel_y": 7, "velocidade_x_nave_mae": i * 2})
+            {"x": dados["nave_mae"]["x"] + 50, "y": dados["nave_mae"]["y"] + 100, "velocidade_y": 7, "velocidade_x_nave_mae": i * 2})
 
 def desenhar_inimigos(tela, dados):  # asteroides, azuis e roxas
     for asteroide in dados["asteroides"]:
