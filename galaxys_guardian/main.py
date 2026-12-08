@@ -55,13 +55,13 @@ def reiniciar_jogo():
 
 dados = reiniciar_jogo()
 dados["fim_tempo"] = 0
-lista_estrelas = [{"x": random.randint(0, LARGURA), "y": random.randint(0, ALTURA), "vel": random.randint(1, 3)} for _ in range(50)]
+estrelas = [{"x": random.randint(0, LARGURA), "y": random.randint(0, ALTURA), "vel": random.randint(1, 3)} for _ in range(50)]
 relogio = pygame.time.Clock()
 estado_jogo = 'INICIO'
 
-TIMER_ITEM = pygame.USEREVENT + 1
-pygame.time.set_timer(TIMER_ITEM, 10000)
-TIMER_ATAQUE_BOSS = pygame.USEREVENT + 2
+TEMPO_ITEM = pygame.USEREVENT + 1
+pygame.time.set_timer(TEMPO_ITEM, 10000)
+TEMPO_ATAQUE_NAVE_MAE = pygame.USEREVENT + 2
 
 # --- LOOP PRINCIPAL ---
 while True:
@@ -74,12 +74,12 @@ while True:
         if estado_jogo == 'JOGANDO':
 
 
-            if evento.type == TIMER_ITEM:
+            if evento.type == TEMPO_ITEM:
                 # Passamos o dicionário completo e a verificação de emergência
                 novo_item = criar_item(dados, emergencia_vida=(dados["vidas"] <= 2))
                 dados["itens"].append(novo_item)
 
-            if evento.type == TIMER_ATAQUE_BOSS and dados["nave_mae"]["ativo"]:
+            if evento.type == TEMPO_ATAQUE_NAVE_MAE and dados["nave_mae"]["ativo"]:
                 disparar_ataque_nave_mae(dados)
 
             if evento.type == pygame.KEYDOWN:
@@ -106,7 +106,7 @@ while True:
             dados["nivel"] += 1
             if dados["nivel"] == 10:
                 dados["nave_mae"]["ativo"] = True
-                pygame.time.set_timer(TIMER_ATAQUE_BOSS, 1000)
+                pygame.time.set_timer(TEMPO_ATAQUE_NAVE_MAE, 1000)
                 dados["asteroides"].clear()  # Asteroides param no Boss
 
         rect_p = pygame.Rect(dados["nave_x"] - 12, dados["nave_y"] - 12, 24, 24)
@@ -122,8 +122,8 @@ while True:
 
         if estado_jogo == 'JOGANDO':
             # Naves Roxas (Raras, inclusive no Boss)
-            chance_roxa = 0.001 if dados["nave_mae"]["ativo"] else 0.0005
-            if random.random() < chance_roxa:
+            chance_sentinela = 0.001 if dados["nave_mae"]["ativo"] else 0.0005
+            if random.random() < chance_sentinela:
                 dados["sentinelas"].append(criar_sentinela(dados["nivel"]))
                 dados["mensagem_texto"] = "CUIDADO: SENTINELA DETECTADA!"
                 dados["mensagem_cor"] = ROXO
@@ -135,7 +135,7 @@ while True:
         # --- LASERS E COLISÕES (SUBSTITUIR AQUI) ---
         if atualizar_lasers(dados) and estado_jogo == 'JOGANDO':
             estado_jogo = 'VITORIA_ESPERA'
-            pygame.time.set_timer(TIMER_ATAQUE_BOSS, 0)
+            pygame.time.set_timer(TEMPO_ATAQUE_NAVE_MAE, 0)
 
             dados["fim_tempo"] = 2.5
             dados["particulas"].clear()
@@ -150,7 +150,7 @@ while True:
 
         if dados["vidas"] <= 0 and estado_jogo == 'JOGANDO':
             estado_jogo = 'DERROTA_ESPERA'
-            pygame.time.set_timer(TIMER_ATAQUE_BOSS, 0)
+            pygame.time.set_timer(TEMPO_ATAQUE_NAVE_MAE, 0)
             dados["fim_tempo"] = 2.0
 
             dados["particulas"].clear()
@@ -168,19 +168,19 @@ while True:
     tela.fill(PRETO)
 
     # 1. Estrelas (Fundo)
-    for e in lista_estrelas:
-        e["y"] += e["vel"]
-        if e["y"] > ALTURA: e["y"] = 0
-        pygame.draw.circle(tela, BRANCO, (e["x"], e["y"]), 1)
+    for estrela in estrelas:
+        estrela["y"] += estrela["vel"]
+        if estrela["y"] > ALTURA: estrela["y"] = 0
+        pygame.draw.circle(tela, BRANCO, (estrela["x"], estrela["y"]), 1)
 
     # 2. SISTEMA DE PARTÍCULAS (Mova para cá para aparecerem no Delay!)
-    for p in dados["particulas"][:]:
-        p["x"] += p.get("vx", 0)
-        p["y"] += p.get("vy", 0)
-        p["t"] -= 1
-        pygame.draw.circle(tela, p.get("cor", BRANCO), (int(p["x"]), int(p["y"])), 2)
-        if p["t"] <= 0:
-            dados["particulas"].remove(p)
+    for particula in dados["particulas"][:]:
+        particula["x"] += particula.get("vx", 0)
+        particula["y"] += particula.get("vy", 0)
+        particula["t"] -= 1
+        pygame.draw.circle(tela, particula.get("cor", BRANCO), (int(particula["x"]), int(particula["y"])), 2)
+        if particula["t"] <= 0:
+            dados["particulas"].remove(particula)
 
     # 3. LÓGICA DO DELAY (CORRIGIDA)
     if estado_jogo in ['VITORIA_ESPERA', 'DERROTA_ESPERA']:

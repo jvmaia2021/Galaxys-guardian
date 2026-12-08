@@ -67,8 +67,8 @@ def atualizar_zona(dados, dt):       # tudo da Zona de Conforto
                 dados["tempo_fora_zona"] = 0
 
 def desenhar_jogador(tela, dados, agora):
-    cor_n = BRANCO
-    if dados["estado"] != "NORMAL" and (int(agora * 10) % 2 == 0): cor_n = AMARELO
+    cor_jogador = BRANCO
+    if dados["estado"] != "NORMAL" and (int(agora * 10) % 2 == 0): cor_jogador = AMARELO
     if dados["escudo"] > 0:
         pygame.draw.circle(tela, LARANJA, (int(dados["nave_x"]), int(dados["nave_y"])), 32, 2)
 
@@ -78,7 +78,7 @@ def desenhar_jogador(tela, dados, agora):
 
     desenhar_triangulo(
         tela,
-        cor_n,
+        cor_jogador,
         (dados["nave_x"], dados["nave_y"]),
         14,
         "CIMA"

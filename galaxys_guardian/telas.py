@@ -10,11 +10,11 @@ from config import ALTURA, LARGURA, VERSAO
 from config import BRANCO, PRETO, VERDE, AMARELO, CIANO, VERMELHO, LARANJA, AZUL
 
 # --- Fontes ---
-fonte_p = pygame.font.SysFont("arial", 22, bold=True)
-fonte_m = pygame.font.SysFont("arial", 35, bold=True)
-fonte_g = pygame.font.SysFont("arial", 60, bold=True)
+fonte_pequena = pygame.font.SysFont("arial", 22, bold=True)
+fonte_media = pygame.font.SysFont("arial", 35, bold=True)
+fonte_grande = pygame.font.SysFont("arial", 60, bold=True)
 
-dados_fundo = {"naves": [], "proximo_spawn": time.time() + 5}
+dados_fundo = {"naves": [], "proximo_surgimento": time.time() + 5}
 
 DICAS = [
     "DICA: O escudo laranja consome 20 pontos por impacto!",
@@ -50,7 +50,7 @@ DICAS = [
 def gerenciar_fundo_organico(tela):
     agora = time.time()
     # Spawn controlado: chance baixa e respeitando tempo
-    if agora > dados_fundo["proximo_spawn"] and len(dados_fundo["naves"]) == 0:
+    if agora > dados_fundo["proximo_surgimento"] and len(dados_fundo["naves"]) == 0:
         if random.random() < 0.05:
             # Cria a branca (líder)
             lider = {"x": -50, "y": random.randint(100, 500), "ang": random.uniform(-0.5, 0.5), "cor": BRANCO, "vel": 3}
@@ -59,31 +59,31 @@ def gerenciar_fundo_organico(tela):
             for i in range(random.randint(1, 2)):
                 dados_fundo["naves"].append(
                     {"x": -80 - (i * 30), "y": lider["y"], "ang": lider["ang"], "cor": AZUL, "vel": 3, "atraso": True})
-            dados_fundo["proximo_spawn"] = agora + random.randint(10, 20)  # Demora para aparecer de novo
+            dados_fundo["proximo_surgimento"] = agora + random.randint(10, 20)  # Demora para aparecer de novo
 
-    for n in dados_fundo["naves"][:]:
+    for patrulheiros_fundo in dados_fundo["naves"][:]:
         # Movimento com leve curva (ajuste de rota)
-        n["ang"] += random.uniform(-0.02, 0.02)
-        n["x"] += math.cos(n["ang"]) * n["vel"]
-        n["y"] += math.sin(n["ang"]) * n["vel"]
+        patrulheiros_fundo["ang"] += random.uniform(-0.02, 0.02)
+        patrulheiros_fundo["x"] += math.cos(patrulheiros_fundo["ang"]) * patrulheiros_fundo["vel"]
+        patrulheiros_fundo["y"] += math.sin(patrulheiros_fundo["ang"]) * patrulheiros_fundo["vel"]
 
         # Desenho com rotação (usando math.degrees para converter o ângulo)
         # Como o seu desenhar_triangulo é fixo, podemos usar uma versão simples aqui:
         pontos = [
-            (n["x"] + math.cos(n["ang"]) * 10, n["y"] + math.sin(n["ang"]) * 10),
-            (n["x"] + math.cos(n["ang"] + 2.5) * 7, n["y"] + math.sin(n["ang"] + 2.5) * 7),
-            (n["x"] + math.cos(n["ang"] - 2.5) * 7, n["y"] + math.sin(n["ang"] - 2.5) * 7)
+            (patrulheiros_fundo["x"] + math.cos(patrulheiros_fundo["ang"]) * 10, patrulheiros_fundo["y"] + math.sin(patrulheiros_fundo["ang"]) * 10),
+            (patrulheiros_fundo["x"] + math.cos(patrulheiros_fundo["ang"] + 2.5) * 7, patrulheiros_fundo["y"] + math.sin(patrulheiros_fundo["ang"] + 2.5) * 7),
+            (patrulheiros_fundo["x"] + math.cos(patrulheiros_fundo["ang"] - 2.5) * 7, patrulheiros_fundo["y"] + math.sin(patrulheiros_fundo["ang"] - 2.5) * 7)
         ]
-        pygame.draw.polygon(tela, n["cor"], pontos)
+        pygame.draw.polygon(tela, patrulheiros_fundo["cor"], pontos)
 
         # Remove apenas se sair muito da tela
-        if n["x"] > LARGURA + 200 or n["x"] < -200 or n["y"] > ALTURA + 200 or n["y"] < -200:
-            dados_fundo["naves"].remove(n)
+        if patrulheiros_fundo["x"] > LARGURA + 200 or patrulheiros_fundo["x"] < -200 or patrulheiros_fundo["y"] > ALTURA + 200 or patrulheiros_fundo["y"] < -200:
+            dados_fundo["naves"].remove(patrulheiros_fundo)
 
 
 def mostrar_carregamento(tela):
-    relogio_loading = pygame.time.Clock()
-    estrelas_loading = [
+    relogio_carregamento = pygame.time.Clock()
+    estrelas_carregamento = [
         {"x": random.randint(0, LARGURA), "y": random.randint(0, ALTURA), "vel": random.randint(1, 3)}
         for _ in range(40)
     ]
@@ -108,7 +108,7 @@ def mostrar_carregamento(tela):
         pygame.draw.rect(tela, BRANCO, (x_b, y_b, larg_b, alt_b), 2)
         pygame.draw.rect(tela, VERDE, (x_b + 2, y_b + 2, min(progresso, 100) * 2.96, alt_b - 4))
 
-        for e in estrelas_loading:
+        for e in estrelas_carregamento:
             e["y"] += e["vel"]
             if e["y"] > ALTURA:
                 e["y"] = 0
@@ -116,11 +116,11 @@ def mostrar_carregamento(tela):
             pygame.draw.circle(tela, BRANCO, (e["x"], e["y"]), 1)
 
         if progresso < 100:
-            txt = fonte_m.render("RECALIBRANDO SISTEMAS...", True, BRANCO)
+            txt = fonte_media.render("RECALIBRANDO SISTEMAS...", True, BRANCO)
             progresso += 0.6
         else:
-            txt = fonte_m.render("DECOLAGEM AUTORIZADA!", True, VERDE)
-            txt_k = fonte_p.render("PRESSIONE QUALQUER TECLA", True, BRANCO)
+            txt = fonte_media.render("DECOLAGEM AUTORIZADA!", True, VERDE)
+            txt_k = fonte_pequena.render("PRESSIONE QUALQUER TECLA", True, BRANCO)
             tela.blit(txt_k, (LARGURA // 2 - txt_k.get_width() // 2, y_b + 80))
             # Trocar dica a cada 5 segundos após carregar
             if tempo_atual - ultimo_troca_dica >= 3:
@@ -128,62 +128,62 @@ def mostrar_carregamento(tela):
                 ultimo_troca_dica = tempo_atual
 
         tela.blit(txt, (LARGURA // 2 - txt.get_width() // 2, y_b - 50))
-        txt_d = fonte_p.render(dica, True, AMARELO)
+        txt_d = fonte_pequena.render(dica, True, AMARELO)
         tela.blit(txt_d, (LARGURA // 2 - txt_d.get_width() // 2, y_b + 40))
         pygame.display.flip()
-        relogio_loading.tick(60)
+        relogio_carregamento.tick(60)
 
 def desenhar_inicio(tela):
-    t1 = fonte_g.render("GALAXY'S GUARDIAN", True, BRANCO)
-    tela.blit(t1, (LARGURA // 2 - t1.get_width() // 2, 220))
-    t2 = fonte_p.render("PRESSIONE ESPAÇO PARA INICIAR", True, AMARELO)
-    tela.blit(t2, (LARGURA // 2 - t2.get_width() // 2, 320))
+    titulo = fonte_grande.render("GALAXY'S GUARDIAN", True, BRANCO)
+    tela.blit(titulo, (LARGURA // 2 - titulo.get_width() // 2, 220))
+    subtitulo = fonte_pequena.render("PRESSIONE ESPAÇO PARA INICIAR", True, AMARELO)
+    tela.blit(subtitulo, (LARGURA // 2 - subtitulo.get_width() // 2, 320))
 
 def desenhar_vitoria(tela, dados):
-    t1 = fonte_g.render("VITÓRIA!", True, VERDE)
-    tela.blit(t1, (LARGURA // 2 - t1.get_width() // 2, 130))
-    t2 = fonte_m.render(
+    titulo = fonte_grande.render("VITÓRIA!", True, VERDE)
+    tela.blit(titulo, (LARGURA // 2 - titulo.get_width() // 2, 130))
+    subtitulo = fonte_media.render(
         "Você derrotou os invasores da galáxia!",
         True, BRANCO
     )
-    tela.blit(t2, (LARGURA // 2 - t2.get_width() // 2, 210))
-    t3 = fonte_p.render(
+    tela.blit(subtitulo, (LARGURA // 2 - subtitulo.get_width() // 2, 210))
+    texto_mensagem_um = fonte_pequena.render(
         "Após uma longa jornada, a nave-mãe foi destruída.",
         True, AMARELO
     )
-    tela.blit(t3, (LARGURA // 2 - t3.get_width() // 2, 250))
-    t4 = fonte_p.render(
+    tela.blit(texto_mensagem_um, (LARGURA // 2 - texto_mensagem_um.get_width() // 2, 250))
+    texto_mensagem_dois = fonte_pequena.render(
         "Os povos celebram... mas será este o fim?",
         True, AMARELO
     )
-    tela.blit(t4, (LARGURA // 2 - t4.get_width() // 2, 280))
-    t_s = fonte_p.render(f"SCORE FINAL: {int(dados['pontos'])}", True, BRANCO)
-    tela.blit(t_s, (LARGURA // 2 - t_s.get_width() // 2, 330))
-    t_r = fonte_p.render("PRESSIONE QUALQUER TECLA PARA VOLTAR AO INÍCIO", True, CIANO)
-    tela.blit(t_r, (LARGURA // 2 - t_r.get_width() // 2, 390))
+    tela.blit(texto_mensagem_dois, (LARGURA // 2 - texto_mensagem_dois.get_width() // 2, 280))
+    texto_pontos = fonte_pequena.render(f"SCORE FINAL: {int(dados['pontos'])}", True, BRANCO)
+    tela.blit(texto_pontos, (LARGURA // 2 - texto_pontos.get_width() // 2, 330))
+    texto_voltar = fonte_pequena.render("PRESSIONE QUALQUER TECLA PARA VOLTAR AO INÍCIO", True, CIANO)
+    tela.blit(texto_voltar, (LARGURA // 2 - texto_voltar.get_width() // 2, 390))
 
 def desenhar_derrota(tela, dados):
-    t1 = fonte_g.render("MISSÃO FRACASSADA", True, VERMELHO)
-    tela.blit(t1, (LARGURA // 2 - t1.get_width() // 2, 150))
-    t2 = fonte_m.render("Hoje não foi um bom dia para os", True, BRANCO)
-    tela.blit(t2, (LARGURA // 2 - t2.get_width() // 2, 230))
-    t3 = fonte_m.render("Guardiões da Galáxia.", True, BRANCO)
-    tela.blit(t3, (LARGURA // 2 - t3.get_width() // 2, 270))
-    t4 = fonte_p.render("Mas não desista. Retorne à sua nave", True, BRANCO)
-    tela.blit(t4, (LARGURA // 2 - t4.get_width() // 2, 320))
-    t5 = fonte_p.render("e tente novamente.", True, BRANCO)
-    tela.blit(t5, (LARGURA // 2 - t5.get_width() // 2, 350))
-    t_s = fonte_p.render(f"SCORE FINAL: {int(dados['pontos'])}", True, VERMELHO)
-    tela.blit(t_s, (LARGURA // 2 - t_s.get_width() // 2, 400))
-    t_r = fonte_p.render("PRESSIONE QUALQUER TECLA PARA RECOMEÇAR", True, AMARELO)
-    tela.blit(t_r, (LARGURA // 2 - t_r.get_width() // 2, 450))
+    titulo = fonte_grande.render("MISSÃO FRACASSADA", True, VERMELHO)
+    tela.blit(titulo, (LARGURA // 2 - titulo.get_width() // 2, 150))
+    subtitulo = fonte_media.render("Hoje não foi um bom dia para os", True, BRANCO)
+    tela.blit(subtitulo, (LARGURA // 2 - subtitulo.get_width() // 2, 230))
+    texto_nome = fonte_media.render("Guardiões da Galáxia.", True, BRANCO)
+    tela.blit(texto_nome, (LARGURA // 2 - texto_nome.get_width() // 2, 270))
+    texto_mensagem_um = fonte_pequena.render("Mas não desista. Retorne à sua nave", True, BRANCO)
+    tela.blit(texto_mensagem_um, (LARGURA // 2 - texto_mensagem_um.get_width() // 2, 320))
+    texto_mensagem_dois = fonte_pequena.render("e tente novamente.", True, BRANCO)
+    tela.blit(texto_mensagem_dois, (LARGURA // 2 - texto_mensagem_dois.get_width() // 2, 350))
+    texto_pontos = fonte_pequena.render(f"SCORE FINAL: {int(dados['pontos'])}", True, VERMELHO)
+    tela.blit(texto_pontos, (LARGURA // 2 - texto_pontos.get_width() // 2, 400))
+    texto_voltar = fonte_pequena.render("PRESSIONE QUALQUER TECLA PARA RECOMEÇAR", True, AMARELO)
+    tela.blit(texto_voltar, (LARGURA // 2 - texto_voltar.get_width() // 2, 450))
 
 def desenhar_painel(tela, dados):
-    tela.blit(fonte_p.render(f"PONTOS: {int(dados['pontos'])}", True, AMARELO), (15, 15))
-    tela.blit(fonte_p.render(f"VIDAS: {dados['vidas']}", True, VERDE), (15, 45))
-    tela.blit(fonte_p.render(f"LASER: {dados['tiros']}", True, CIANO), (15, 75))
-    if dados["escudo"] > 0: tela.blit(fonte_p.render(f"ESCUDO: {dados['escudo']}", True, LARANJA), (15, 105))
-    tela.blit(fonte_p.render(f"FASE: {dados['nivel']}", True, BRANCO), (LARGURA - 110, 15))
+    tela.blit(fonte_pequena.render(f"PONTOS: {int(dados['pontos'])}", True, AMARELO), (15, 15))
+    tela.blit(fonte_pequena.render(f"VIDAS: {dados['vidas']}", True, VERDE), (15, 45))
+    tela.blit(fonte_pequena.render(f"LASER: {dados['tiros']}", True, CIANO), (15, 75))
+    if dados["escudo"] > 0: tela.blit(fonte_pequena.render(f"ESCUDO: {dados['escudo']}", True, LARANJA), (15, 105))
+    tela.blit(fonte_pequena.render(f"FASE: {dados['nivel']}", True, BRANCO), (LARGURA - 110, 15))
 
 def desenhar_avisos(tela, dados, dt):
     mensagem, cor_m = None, BRANCO
@@ -198,12 +198,12 @@ def desenhar_avisos(tela, dados, dt):
     elif dados["tempo_zona"] >= 2:
         mensagem, cor_m = "AVISO: VOCÊ ESTÁ NA ZONA DE CONFORTO!", AMARELO
     if mensagem:
-        txt = fonte_p.render(mensagem, True, cor_m)
-        tela.blit(txt, (LARGURA // 2 - txt.get_width() // 2, 25))
+        texto = fonte_pequena.render(mensagem, True, cor_m)
+        tela.blit(texto, (LARGURA // 2 - texto.get_width() // 2, 25))
     if dados["mensagem_tempo"] > 0:
         dados["mensagem_tempo"] -= dt
-        txt = fonte_p.render(dados["mensagem_texto"], True, dados["mensagem_cor"])
-        tela.blit(txt, (LARGURA // 2 - txt.get_width() // 2, 55))
+        texto = fonte_pequena.render(dados["mensagem_texto"], True, dados["mensagem_cor"])
+        tela.blit(texto, (LARGURA // 2 - texto.get_width() // 2, 55))
 
     # Linha da Zona de Conforto (independente de avisos)
     if dados["tempo_zona"] >= 2:

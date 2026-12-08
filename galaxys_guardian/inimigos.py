@@ -10,11 +10,11 @@ from efeitos import desenhar_triangulo
 from jogador import levar_dano
 
 def criar_asteroide(nivel=1):
-    vel_ajustada = 4 + (nivel * 0.8)
-    variacao = random.randint(0, 7)
-    tamanho = 30 + variacao
+    velocidade_progressiva = 4 + (nivel * 0.8)
+    variacao_tamanho = random.randint(0, 7)
+    tamanho = 30 + variacao_tamanho
     return {"x": random.randint(0, LARGURA - tamanho), "y": random.randint(-600, -50),
-            "vel": random.uniform(vel_ajustada, vel_ajustada + 2), "tam": tamanho}
+            "vel": random.uniform(velocidade_progressiva, velocidade_progressiva + 2), "tam": tamanho}
 
 
 def criar_patrulheiro(nivel=1):
@@ -29,22 +29,22 @@ def criar_patrulheiro(nivel=1):
 
 def criar_sentinela(nivel=1):
     # Velocidade base de 2, mas aumenta 0.15 por nível (sempre mais lento que outros inimigos)
-    vel_base = 2 + (nivel * 0.17)
+    velocidade_progressiva = 2 + (nivel * 0.17)
     return {
         "x": random.randint(50, LARGURA - 50),
         "y": -40,
-        "vel_y": vel_base,
+        "vel_y": velocidade_progressiva,
         "vel_x": 0
     }
 
 def atualizar_asteroides(dados, rect_p):
     if not dados["nave_mae"]["ativo"]:
-        for ast in dados["asteroides"]:
-            ast["y"] += ast["vel"]
-            if ast["y"] > ALTURA: ast.update(criar_asteroide(dados["nivel"])); dados["pontos"] += 1
-            if rect_p.colliderect(pygame.Rect(ast["x"], ast["y"], ast["tam"], ast["tam"])):
+        for asteroide in dados["asteroides"]:
+            asteroide["y"] += asteroide["vel"]
+            if asteroide["y"] > ALTURA: asteroide.update(criar_asteroide(dados["nivel"])); dados["pontos"] += 1
+            if rect_p.colliderect(pygame.Rect(asteroide["x"], asteroide["y"], asteroide["tam"], asteroide["tam"])):
                 levar_dano(dados)
-                ast.update(criar_asteroide(dados["nivel"]))
+                asteroide.update(criar_asteroide(dados["nivel"]))
 
 def atualizar_patrulheiro(dados, rect_p):
     if dados["nivel"] >= 2 and not dados["nave_mae"]["ativo"] and len(dados["patrulheiros"]) < 3:
@@ -119,14 +119,14 @@ def atualizar_nave_mae(dados, dt, rect_p):
                 if dados["nave_mae"]["pulso_tempo"] <= 0:
                     dados["nave_mae"]["pulsando"] = False
 
-        for atk in dados["ataques_nave_mae"][:]:
-            atk["y"] += atk["vel_y"]
-            atk["x"] += atk["velocidade_x_nave_mae"]
-            if rect_p.colliderect(pygame.Rect(atk["x"], atk["y"], 15, 15)):
+        for ataque in dados["ataques_nave_mae"][:]:
+            ataque["y"] += ataque["vel_y"]
+            ataque["x"] += ataque["velocidade_x_nave_mae"]
+            if rect_p.colliderect(pygame.Rect(ataque["x"], ataque["y"], 15, 15)):
                 levar_dano(dados)
-                dados["ataques_nave_mae"].remove(atk)
-            elif atk["y"] > ALTURA:
-                dados["ataques_nave_mae"].remove(atk)
+                dados["ataques_nave_mae"].remove(ataque)
+            elif ataque["y"] > ALTURA:
+                dados["ataques_nave_mae"].remove(ataque)
 
 def disparar_ataque_nave_mae(dados):             # o disparo dos 5 tiros
     for i in range(-2, 3):
@@ -134,9 +134,9 @@ def disparar_ataque_nave_mae(dados):             # o disparo dos 5 tiros
             {"x": dados["nave_mae"]["x"] + 50, "y": dados["nave_mae"]["y"] + 100, "vel_y": 7, "velocidade_x_nave_mae": i * 2})
 
 def desenhar_inimigos(tela, dados):  # asteroides, azuis e roxas
-    for ast in dados["asteroides"]:
-        pygame.draw.rect(tela, VERMELHO, (ast["x"], ast["y"], ast["tam"], ast["tam"]))
-        pygame.draw.rect(tela, BRANCO, (ast["x"], ast["y"], ast["tam"], ast["tam"]), 1)
+    for asteroide in dados["asteroides"]:
+        pygame.draw.rect(tela, VERMELHO, (asteroide["x"], asteroide["y"], asteroide["tam"], asteroide["tam"]))
+        pygame.draw.rect(tela, BRANCO, (asteroide["x"], asteroide["y"], asteroide["tam"], asteroide["tam"]), 1)
     for n in dados["patrulheiros"]:
         desenhar_triangulo(tela, AZUL, (n["x"], n["y"]), 15, "DIREITA" if n["direcao"] == 1 else "ESQUERDA")
     for r in dados["sentinelas"]:
