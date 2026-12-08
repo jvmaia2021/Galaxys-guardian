@@ -44,7 +44,7 @@ def reiniciar_jogo():
         "patrulheiros": [], "itens": [], "lasers": [], "ataques_nave_mae": [], "particulas": [], "sentinelas": [],
         "tempo_zona": 0,
         "tempo_fora_zona": 0,
-        "estado": "NORMAL",
+        "estado_jogador": "NORMAL",
         "zona_y_limite": ALTURA - 80,
         "plasma_tiros": 0,
         "mensagem_tempo": 0,

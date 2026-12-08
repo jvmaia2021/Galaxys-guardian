@@ -5,10 +5,10 @@ from config import BRANCO, AMARELO, CIANO, LARANJA, ROSA
 from efeitos import desenhar_triangulo
 
 def levar_dano(dados):
-    # só age se dados["estado"] == "NORMAL"
+    # só age se dados["estado_jogador"] == "NORMAL"
     # com escudo: tira 1 de escudo e 20 pontos (nunca abaixo de 0)
     # sem escudo: tira 1 vida
-    if dados["estado"] == "NORMAL":
+    if dados["estado_jogador"] == "NORMAL":
         if dados["escudo"] > 0:
             dados["escudo"] -= 1
             dados["pontos"] = max(0, dados["pontos"] - 20)
@@ -30,7 +30,7 @@ def mover_jogador(dados, estado_jogo):    # setas e WASD, e o limite da tela
         dados["nave_y"] = max(20, min(ALTURA - 20, dados["nave_y"]))
 
 def atirar(dados, evento):                   # cria o laser e gasta o tiro
-    if evento.key == pygame.K_SPACE and dados["tiros"] > 0 and dados["estado"] != "PENALIZADO":
+    if evento.key == pygame.K_SPACE and dados["tiros"] > 0 and dados["estado_jogador"] != "PENALIZADO":
         dados["lasers"].append({
             "x": dados["nave_x"],
             "y": dados["nave_y"] - 20,
@@ -48,7 +48,7 @@ def atualizar_zona(dados, dt):       # tudo da Zona de Conforto
         dados["tempo_fora_zona"] = 0
 
         if dados["tempo_zona"] >= 6:
-            dados["estado"] = "PENALIZADO"
+            dados["estado_jogador"] = "PENALIZADO"
             dados["pontos"] = max(0, dados["pontos"] - 0.2)
 
     else:
@@ -56,19 +56,19 @@ def atualizar_zona(dados, dt):       # tudo da Zona de Conforto
             dados["tempo_fora_zona"] += dt
 
             # Caso 1: saiu antes da penalidade
-            if dados["estado"] == "NORMAL" and dados["tempo_fora_zona"] >= 1:
+            if dados["estado_jogador"] == "NORMAL" and dados["tempo_fora_zona"] >= 1:
                 dados["tempo_zona"] = 0
                 dados["tempo_fora_zona"] = 0
 
             # Caso 2: estava penalizado → reativação correta
-            elif dados["estado"] == "PENALIZADO" and dados["tempo_fora_zona"] >= 3:
-                dados["estado"] = "NORMAL"
+            elif dados["estado_jogador"] == "PENALIZADO" and dados["tempo_fora_zona"] >= 3:
+                dados["estado_jogador"] = "NORMAL"
                 dados["tempo_zona"] = 0
                 dados["tempo_fora_zona"] = 0
 
 def desenhar_jogador(tela, dados, agora):
     cor_jogador = BRANCO
-    if dados["estado"] != "NORMAL" and (int(agora * 10) % 2 == 0): cor_jogador = AMARELO
+    if dados["estado_jogador"] != "NORMAL" and (int(agora * 10) % 2 == 0): cor_jogador = AMARELO
     if dados["escudo"] > 0:
         pygame.draw.circle(tela, LARANJA, (int(dados["nave_x"]), int(dados["nave_y"])), 32, 2)
 

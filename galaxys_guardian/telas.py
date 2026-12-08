@@ -191,9 +191,9 @@ def desenhar_avisos(tela, dados, dt):
     mensagem, cor_m = None, BRANCO
     if dados["vidas"] <= 2:
         mensagem, cor_m = "! PRIORIDADE: ESTADO CRÍTICO DE VIDA !", VERDE
-    elif dados["estado"] == "PENALIZADO":
+    elif dados["estado_jogador"] == "PENALIZADO":
         mensagem, cor_m = "!!! SISTEMAS DE ARMAS DESATIVADOS !!!", VERMELHO
-    elif dados["estado"] == "REATIVANDO":
+    elif dados["estado_jogador"] == "REATIVANDO":
         mensagem, cor_m = "REATIVANDO SISTEMAS...", CIANO
     elif dados["fase"] >= 9:
         mensagem, cor_m = "ALERTA: RASTRO DA NAVE MÃE DETECTADO!", VERMELHO
