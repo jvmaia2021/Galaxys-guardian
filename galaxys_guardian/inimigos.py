@@ -37,16 +37,16 @@ def criar_sentinela(fase=1):
         "vel_x": 0
     }
 
-def atualizar_asteroides(dados, rect_p):
+def atualizar_asteroides(dados, triangulo_jogador):
     if not dados["nave_mae"]["ativo"]:
         for asteroide in dados["asteroides"]:
             asteroide["y"] += asteroide["vel"]
             if asteroide["y"] > ALTURA: asteroide.update(criar_asteroide(dados["fase"])); dados["pontos"] += 1
-            if rect_p.colliderect(pygame.Rect(asteroide["x"], asteroide["y"], asteroide["tam"], asteroide["tam"])):
+            if triangulo_jogador.colliderect(pygame.Rect(asteroide["x"], asteroide["y"], asteroide["tam"], asteroide["tam"])):
                 levar_dano(dados)
                 asteroide.update(criar_asteroide(dados["fase"]))
 
-def atualizar_patrulheiro(dados, rect_p):
+def atualizar_patrulheiro(dados, triangulo_jogador):
     if dados["fase"] >= 2 and not dados["nave_mae"]["ativo"] and len(dados["patrulheiros"]) < 3:
         if random.random() < 0.01: dados["patrulheiros"].append(criar_patrulheiro(dados["fase"]))
 
@@ -55,13 +55,13 @@ def atualizar_patrulheiro(dados, rect_p):
         diff_y = dados["nave_y"] - n["y"]
         if abs(diff_y) > 5: n["y"] += (1.5 + (dados["fase"] * 0.2)) if diff_y > 0 else -(
                 1.5 + (dados["fase"] * 0.2))
-        if rect_p.colliderect(pygame.Rect(n["x"] - 15, n["y"] - 15, 30, 30)):
+        if triangulo_jogador.colliderect(pygame.Rect(n["x"] - 15, n["y"] - 15, 30, 30)):
             levar_dano(dados)
             dados["patrulheiros"].remove(n)
         elif n["x"] > LARGURA + 150 or n["x"] < -150:
             dados["patrulheiros"].remove(n)
 
-def atualizar_sentinela(dados, rect_p):
+def atualizar_sentinela(dados, triangulo_jogador):
     for r in dados["sentinelas"][:]:
         dx = 0
         dy = r["vel_y"]
@@ -80,7 +80,7 @@ def atualizar_sentinela(dados, rect_p):
         r["dy"] = dy
 
         # Colisão com o jogador
-        if rect_p.colliderect(pygame.Rect(r["x"] - 12, r["y"] - 12, 24, 24)):
+        if triangulo_jogador.colliderect(pygame.Rect(r["x"] - 12, r["y"] - 12, 24, 24)):
             dados["tiros"] = max(0, dados["tiros"] - 15)
             dados["sentinelas"].remove(r)
 
@@ -88,7 +88,7 @@ def atualizar_sentinela(dados, rect_p):
         elif r["y"] > ALTURA + 40:
             dados["sentinelas"].remove(r)
 
-def atualizar_nave_mae(dados, dt, rect_p):
+def atualizar_nave_mae(dados, dt, triangulo_jogador):
     if dados["nave_mae"]["ativo"]:
         if dados["nave_mae"]["y"] < 60:
             dados["nave_mae"]["y"] += 1
@@ -122,7 +122,7 @@ def atualizar_nave_mae(dados, dt, rect_p):
         for ataque in dados["ataques_nave_mae"][:]:
             ataque["y"] += ataque["vel_y"]
             ataque["x"] += ataque["velocidade_x_nave_mae"]
-            if rect_p.colliderect(pygame.Rect(ataque["x"], ataque["y"], 15, 15)):
+            if triangulo_jogador.colliderect(pygame.Rect(ataque["x"], ataque["y"], 15, 15)):
                 levar_dano(dados)
                 dados["ataques_nave_mae"].remove(ataque)
             elif ataque["y"] > ALTURA:

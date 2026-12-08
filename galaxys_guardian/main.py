@@ -109,16 +109,16 @@ while True:
                 pygame.time.set_timer(TEMPO_ATAQUE_NAVE_MAE, 1000)
                 dados["asteroides"].clear()  # Asteroides param no Boss
 
-        rect_p = pygame.Rect(dados["nave_x"] - 12, dados["nave_y"] - 12, 24, 24)
+        triangulo_jogador = pygame.Rect(dados["nave_x"] - 12, dados["nave_y"] - 12, 24, 24)
 
         # Asteroides (Só aparecem antes do Boss)
-        atualizar_asteroides(dados, rect_p)
+        atualizar_asteroides(dados, triangulo_jogador)
 
         # Naves Azuis (Com IA de perseguição original)
-        atualizar_patrulheiro(dados, rect_p)
+        atualizar_patrulheiro(dados, triangulo_jogador)
 
         # Naves Roxas
-        atualizar_sentinela(dados, rect_p)
+        atualizar_sentinela(dados, triangulo_jogador)
 
         if estado_jogo == 'JOGANDO':
             # Naves Roxas (Raras, inclusive no Boss)
@@ -130,7 +130,7 @@ while True:
                 dados["mensagem_tempo"] = 2
 
         # Boss e Partículas
-        atualizar_nave_mae(dados, dt, rect_p)
+        atualizar_nave_mae(dados, dt, triangulo_jogador)
 
         # --- LASERS E COLISÕES (SUBSTITUIR AQUI) ---
         if atualizar_lasers(dados) and estado_jogo == 'JOGANDO':
@@ -145,7 +145,7 @@ while True:
                                             "t": random.randint(30, 60), "cor": ROXO})
 
         # Itens
-        atualizar_itens(dados, rect_p)
+        atualizar_itens(dados, triangulo_jogador)
 
 
         if dados["vidas"] <= 0 and estado_jogo == 'JOGANDO':
