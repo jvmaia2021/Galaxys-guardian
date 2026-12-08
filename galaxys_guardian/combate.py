@@ -72,7 +72,7 @@ def atualizar_lasers(dados):          # devolve True se o Boss foi destruído
         if not acertou and not dados["nave_mae"]["ativo"]:
             for asteroide in dados["asteroides"]:
                 if rl.colliderect(pygame.Rect(asteroide["x"], asteroide["y"], asteroide["tam"], asteroide["tam"])):
-                    asteroide.update(criar_asteroide(dados["nivel"]))
+                    asteroide.update(criar_asteroide(dados["fase"]))
                     dados["pontos"] += 10 if laser.get("plasma", False) else 5
                     acertou = True
                     break

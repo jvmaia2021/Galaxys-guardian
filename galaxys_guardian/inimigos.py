@@ -9,27 +9,27 @@ from config import BRANCO, VERMELHO, AZUL, VERDE, ROXO
 from efeitos import desenhar_triangulo
 from jogador import levar_dano
 
-def criar_asteroide(nivel=1):
-    velocidade_progressiva = 4 + (nivel * 0.8)
+def criar_asteroide(fase=1):
+    velocidade_progressiva = 4 + (fase * 0.8)
     variacao_tamanho = random.randint(0, 7)
     tamanho = 30 + variacao_tamanho
     return {"x": random.randint(0, LARGURA - tamanho), "y": random.randint(-600, -50),
             "vel": random.uniform(velocidade_progressiva, velocidade_progressiva + 2), "tam": tamanho}
 
 
-def criar_patrulheiro(nivel=1):
+def criar_patrulheiro(fase=1):
     direcao = random.choice([1, -1])
     x_inicial = -100 if direcao == 1 else LARGURA + 100
     return {
         "x": x_inicial,
         "y": random.randint(50, ALTURA - 220),
-        "vel_x": (5 + (nivel * 0.6)) * direcao,
+        "vel_x": (5 + (fase * 0.6)) * direcao,
         "direcao": direcao}
 
 
-def criar_sentinela(nivel=1):
+def criar_sentinela(fase=1):
     # Velocidade base de 2, mas aumenta 0.15 por nível (sempre mais lento que outros inimigos)
-    velocidade_progressiva = 2 + (nivel * 0.17)
+    velocidade_progressiva = 2 + (fase * 0.17)
     return {
         "x": random.randint(50, LARGURA - 50),
         "y": -40,
@@ -41,20 +41,20 @@ def atualizar_asteroides(dados, rect_p):
     if not dados["nave_mae"]["ativo"]:
         for asteroide in dados["asteroides"]:
             asteroide["y"] += asteroide["vel"]
-            if asteroide["y"] > ALTURA: asteroide.update(criar_asteroide(dados["nivel"])); dados["pontos"] += 1
+            if asteroide["y"] > ALTURA: asteroide.update(criar_asteroide(dados["fase"])); dados["pontos"] += 1
             if rect_p.colliderect(pygame.Rect(asteroide["x"], asteroide["y"], asteroide["tam"], asteroide["tam"])):
                 levar_dano(dados)
-                asteroide.update(criar_asteroide(dados["nivel"]))
+                asteroide.update(criar_asteroide(dados["fase"]))
 
 def atualizar_patrulheiro(dados, rect_p):
-    if dados["nivel"] >= 2 and not dados["nave_mae"]["ativo"] and len(dados["patrulheiros"]) < 3:
-        if random.random() < 0.01: dados["patrulheiros"].append(criar_patrulheiro(dados["nivel"]))
+    if dados["fase"] >= 2 and not dados["nave_mae"]["ativo"] and len(dados["patrulheiros"]) < 3:
+        if random.random() < 0.01: dados["patrulheiros"].append(criar_patrulheiro(dados["fase"]))
 
     for n in dados["patrulheiros"][:]:
         n["x"] += n["vel_x"]
         diff_y = dados["nave_y"] - n["y"]
-        if abs(diff_y) > 5: n["y"] += (1.5 + (dados["nivel"] * 0.2)) if diff_y > 0 else -(
-                1.5 + (dados["nivel"] * 0.2))
+        if abs(diff_y) > 5: n["y"] += (1.5 + (dados["fase"] * 0.2)) if diff_y > 0 else -(
+                1.5 + (dados["fase"] * 0.2))
         if rect_p.colliderect(pygame.Rect(n["x"] - 15, n["y"] - 15, 30, 30)):
             levar_dano(dados)
             dados["patrulheiros"].remove(n)

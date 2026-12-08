@@ -25,7 +25,7 @@ pygame.display.set_caption(f"{TITULO}")
 def reiniciar_jogo():
     return {
         "nave_x": LARGURA // 2, "nave_y": ALTURA // 2,
-        "vidas": 5, "pontos": 0, "nivel": 0, "tiros": 10, "escudo": 5,
+        "vidas": 5, "pontos": 0, "fase": 0, "tiros": 10, "escudo": 5,
         "maximo_vidas": 5,
         "nave_mae": {
             "x": LARGURA // 2 - 50,
@@ -102,9 +102,9 @@ while True:
         atualizar_zona(dados, dt)
 
         # Progressão por Pontos
-        if dados["nivel"] < 10 and dados["pontos"] >= dados["nivel"] * 50:
-            dados["nivel"] += 1
-            if dados["nivel"] == 10:
+        if dados["fase"] < 10 and dados["pontos"] >= dados["fase"] * 50:
+            dados["fase"] += 1
+            if dados["fase"] == 10:
                 dados["nave_mae"]["ativo"] = True
                 pygame.time.set_timer(TEMPO_ATAQUE_NAVE_MAE, 1000)
                 dados["asteroides"].clear()  # Asteroides param no Boss
@@ -124,7 +124,7 @@ while True:
             # Naves Roxas (Raras, inclusive no Boss)
             chance_sentinela = 0.001 if dados["nave_mae"]["ativo"] else 0.0005
             if random.random() < chance_sentinela:
-                dados["sentinelas"].append(criar_sentinela(dados["nivel"]))
+                dados["sentinelas"].append(criar_sentinela(dados["fase"]))
                 dados["mensagem_texto"] = "CUIDADO: SENTINELA DETECTADA!"
                 dados["mensagem_cor"] = ROXO
                 dados["mensagem_tempo"] = 2

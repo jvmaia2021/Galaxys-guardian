@@ -44,9 +44,9 @@ DICAS = [
     "A Zona de Conforto não faz sentido!",
     f"Você está jogando a versão {VERSAO}",
     "Não adicionamos nada na última atualização!",
-    "Este foi o primeiro jogo do criaador, aproveite!",
+    "Este foi o primeiro jogo do criador, aproveite!",
     "Versões beta podem conter erros!",
-    "Naves azuis podem mudar de nome em breve!"
+    "Naves azuis podem mudar de nome em breve!",
     "O espaço aqui parece tão vazio, alguém deveria mudar isso..."
 ]
 def gerenciar_fundo_organico(tela):
@@ -159,7 +159,7 @@ def desenhar_vitoria(tela, dados):
         True, AMARELO
     )
     tela.blit(texto_mensagem_dois, (LARGURA // 2 - texto_mensagem_dois.get_width() // 2, 280))
-    texto_pontos = fonte_pequena.render(f"SCORE FINAL: {int(dados['pontos'])}", True, BRANCO)
+    texto_pontos = fonte_pequena.render(f"PONTUAÇÃO FINAL: {int(dados['pontos'])}", True, BRANCO)
     tela.blit(texto_pontos, (LARGURA // 2 - texto_pontos.get_width() // 2, 330))
     texto_voltar = fonte_pequena.render("PRESSIONE QUALQUER TECLA PARA VOLTAR AO INÍCIO", True, CIANO)
     tela.blit(texto_voltar, (LARGURA // 2 - texto_voltar.get_width() // 2, 390))
@@ -175,7 +175,7 @@ def desenhar_derrota(tela, dados):
     tela.blit(texto_mensagem_um, (LARGURA // 2 - texto_mensagem_um.get_width() // 2, 320))
     texto_mensagem_dois = fonte_pequena.render("e tente novamente.", True, BRANCO)
     tela.blit(texto_mensagem_dois, (LARGURA // 2 - texto_mensagem_dois.get_width() // 2, 350))
-    texto_pontos = fonte_pequena.render(f"SCORE FINAL: {int(dados['pontos'])}", True, VERMELHO)
+    texto_pontos = fonte_pequena.render(f"PONTUAÇÃO FINAL: {int(dados['pontos'])}", True, VERMELHO)
     tela.blit(texto_pontos, (LARGURA // 2 - texto_pontos.get_width() // 2, 400))
     texto_voltar = fonte_pequena.render("PRESSIONE QUALQUER TECLA PARA RECOMEÇAR", True, AMARELO)
     tela.blit(texto_voltar, (LARGURA // 2 - texto_voltar.get_width() // 2, 450))
@@ -185,7 +185,7 @@ def desenhar_painel(tela, dados):
     tela.blit(fonte_pequena.render(f"VIDAS: {dados['vidas']}", True, VERDE), (15, 45))
     tela.blit(fonte_pequena.render(f"LASER: {dados['tiros']}", True, CIANO), (15, 75))
     if dados["escudo"] > 0: tela.blit(fonte_pequena.render(f"ESCUDO: {dados['escudo']}", True, LARANJA), (15, 105))
-    tela.blit(fonte_pequena.render(f"FASE: {dados['nivel']}", True, BRANCO), (LARGURA - 110, 15))
+    tela.blit(fonte_pequena.render(f"FASE: {dados['fase']}", True, BRANCO), (LARGURA - 110, 15))
 
 def desenhar_avisos(tela, dados, dt):
     mensagem, cor_m = None, BRANCO
@@ -195,7 +195,7 @@ def desenhar_avisos(tela, dados, dt):
         mensagem, cor_m = "!!! SISTEMAS DE ARMAS DESATIVADOS !!!", VERMELHO
     elif dados["estado"] == "REATIVANDO":
         mensagem, cor_m = "REATIVANDO SISTEMAS...", CIANO
-    elif dados["nivel"] >= 9:
+    elif dados["fase"] >= 9:
         mensagem, cor_m = "ALERTA: RASTRO DA NAVE MÃE DETECTADO!", VERMELHO
     elif dados["tempo_zona"] >= 2:
         mensagem, cor_m = "AVISO: VOCÊ ESTÁ NA ZONA DE CONFORTO!", AMARELO
