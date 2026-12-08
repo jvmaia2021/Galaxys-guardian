@@ -44,27 +44,27 @@ def atirar(dados, evento):                   # cria o laser e gasta o tiro
 
 def atualizar_zona(dados, dt):       # tudo da Zona de Conforto
     if dados["nave_y"] > dados["zona_y_limite"]:
-        dados["zona_timer"] += dt
-        dados["fora_zona_timer"] = 0
+        dados["tempo_zona"] += dt
+        dados["tempo_fora_zona"] = 0
 
-        if dados["zona_timer"] >= 6:
+        if dados["tempo_zona"] >= 6:
             dados["estado"] = "PENALIZADO"
             dados["pontos"] = max(0, dados["pontos"] - 0.2)
 
     else:
-        if dados["zona_timer"] > 0:
-            dados["fora_zona_timer"] += dt
+        if dados["tempo_zona"] > 0:
+            dados["tempo_fora_zona"] += dt
 
             # Caso 1: saiu antes da penalidade
-            if dados["estado"] == "NORMAL" and dados["fora_zona_timer"] >= 1:
-                dados["zona_timer"] = 0
-                dados["fora_zona_timer"] = 0
+            if dados["estado"] == "NORMAL" and dados["tempo_fora_zona"] >= 1:
+                dados["tempo_zona"] = 0
+                dados["tempo_fora_zona"] = 0
 
             # Caso 2: estava penalizado → reativação correta
-            elif dados["estado"] == "PENALIZADO" and dados["fora_zona_timer"] >= 3:
+            elif dados["estado"] == "PENALIZADO" and dados["tempo_fora_zona"] >= 3:
                 dados["estado"] = "NORMAL"
-                dados["zona_timer"] = 0
-                dados["fora_zona_timer"] = 0
+                dados["tempo_zona"] = 0
+                dados["tempo_fora_zona"] = 0
 
 def desenhar_jogador(tela, dados, agora):
     cor_n = BRANCO

@@ -195,7 +195,7 @@ def desenhar_avisos(tela, dados, dt):
         msg, cor_m = "REATIVANDO SISTEMAS...", CIANO
     elif dados["nivel"] >= 9:
         msg, cor_m = "ALERTA: RASTRO DA NAVE MÃE DETECTADO!", VERMELHO
-    elif dados["zona_timer"] >= 2:
+    elif dados["tempo_zona"] >= 2:
         msg, cor_m = "AVISO: VOCÊ ESTÁ NA ZONA DE CONFORTO!", AMARELO
     if msg:
         txt = fonte_p.render(msg, True, cor_m)
@@ -206,7 +206,7 @@ def desenhar_avisos(tela, dados, dt):
         tela.blit(txt, (LARGURA // 2 - txt.get_width() // 2, 55))
 
     # Linha da Zona de Conforto (independente de avisos)
-    if dados["zona_timer"] >= 2:
+    if dados["tempo_zona"] >= 2:
         alpha = int(80 + 60 * math.sin(time.time() * 3))
         s = pygame.Surface((LARGURA, 2))
         s.set_alpha(alpha)
