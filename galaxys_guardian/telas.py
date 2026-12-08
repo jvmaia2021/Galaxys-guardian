@@ -17,35 +17,37 @@ fonte_grande = pygame.font.SysFont("arial", 60, bold=True)
 dados_fundo = {"naves": [], "proximo_surgimento": time.time() + 5}
 
 DICAS = [
-    "DICA: O escudo laranja consome 20 pontos por impacto!",
+    "DICA: O escudo consome 20 pontos por impacto!",
     "DICA: Você fica imune enquanto recupera os sistemas.",
-    "DICA: Agora você precisa de pontos para subir de fase!",
-    "DICA: Os triângulos indicam a direção dos inimigos.",
     "DICA: A linha da zona de conforto aparece após 2 segundos.",
-    "DICA: No nível 10, o Boss destruirá sua nave em segundos!",
+    "DICA: No nível 10, a Nave-mãe destruirá você em segundos!",
     "DICA: Guarde lasers para as naves azuis rápidas.",
     "DICA: Quadrados verdes recuperam sua vida.",
-    "DICA: O Boss tem um escudo, acerte o centro branco!",
+    "DICA: A Nave-mãe tem um núcleo!",
     "DICA: Quadrados amarelos te dão mais pontos!",
-    "Alguem realmente lê isso?",
-    "DICA: Quadrados Ciano recarregam seus Lazers",
-    "DICA: A Nave Roxa não é sua amiga!",
+    "Alguém realmente lê isso?",
+    "DICA: Quadrados cianos recarregam seus lasers.",
+    "DICA: As Sentinelas não são suas amigas!",
     "Vamos salvar a galáxia?",
     "Nós somos os vilões?",
     "Quem é esse tal de Mestre Yoga?",
     "Já não existe uma franquia com esse nome?",
-    "DICA: É mais facil ganhar se você não bater!",
+    "DICA: É mais fácil ganhar se você não bater!",
     "DICA: As naves que vêm da lateral são inimigas!",
-    "DICA: A cada 50 pontos você sobre de fase!",
-    "Existem gatos galáticos?",
+    "DICA: A cada 50 pontos você sobe de fase!",
+    "Existem gatos galácticos?",
     "DICA: Aperte espaço para atirar!",
     "Fui atingido! Alguém me ouve?",
-    "DICA: Saia da Zona de Conforto",
+    "DICA: Saia da Zona de Conforto.",
     "DICA: A Zona de Conforto tira seus pontos!",
     "De quem foi essa maldita ideia?",
     "A Zona de Conforto não faz sentido!",
     f"Você está jogando a versão {VERSAO}",
-    "Não adicionamos nada na última atualização!"
+    "Não adicionamos nada na última atualização!",
+    "Este foi o primeiro jogo do criaador, aproveite!",
+    "Versões beta podem conter erros!",
+    "Naves azuis podem mudar de nome em breve!"
+    "O espaço aqui parece tão vazio, alguém deveria mudar isso..."
 ]
 def gerenciar_fundo_organico(tela):
     agora = time.time()
