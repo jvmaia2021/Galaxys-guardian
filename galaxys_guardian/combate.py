@@ -41,7 +41,7 @@ def atualizar_lasers(dados):          # devolve True se o Boss foi destruído
             acertou = True
             for _ in range(3):
                 dados["particulas"].append(
-                    {"x": laser["x"], "y": laser["y"], "vx": random.uniform(-2, 2), "vy": random.uniform(-2, 2),
+                    {"x": laser["x"], "y": laser["y"], "velocidade_x": random.uniform(-2, 2), "velocidade_y": random.uniform(-2, 2),
                      "tempo_vida": 30})
 
             if dados["nave_mae"]["vida"] <= 0:

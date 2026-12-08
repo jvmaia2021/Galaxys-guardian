@@ -141,7 +141,7 @@ while True:
             dados["particulas"].clear()
             for _ in range(70):
                 dados["particulas"].append({"x": dados["nave_mae"]["x"] + 50, "y": dados["nave_mae"]["y"] + 50,
-                                            "vx": random.uniform(-3, 3), "vy": random.uniform(-3, 3),
+                                            "velocidade_x": random.uniform(-3, 3), "velocidade_y": random.uniform(-3, 3),
                                             "tempo_vida": random.randint(30, 60), "cor": ROXO})
 
         # Itens
@@ -158,8 +158,8 @@ while True:
                 dados["particulas"].append({
                     "x": dados["nave_x"],
                     "y": dados["nave_y"],
-                    "vx": random.uniform(-4, 4),
-                    "vy": random.uniform(-4, 4),
+                    "velocidade_x": random.uniform(-4, 4),
+                    "velocidade_y": random.uniform(-4, 4),
                     "tempo_vida": random.randint(30, 50),
                     "cor": BRANCO
                 })
@@ -175,8 +175,8 @@ while True:
 
     # 2. SISTEMA DE PARTÍCULAS (Mova para cá para aparecerem no Delay!)
     for particula in dados["particulas"][:]:
-        particula["x"] += particula.get("vx", 0)
-        particula["y"] += particula.get("vy", 0)
+        particula["x"] += particula.get("velocidade_x", 0)
+        particula["y"] += particula.get("velocidade_y", 0)
         particula["tempo_vida"] -= 1
         pygame.draw.circle(tela, particula.get("cor", BRANCO), (int(particula["x"]), int(particula["y"])), 2)
         if particula["tempo_vida"] <= 0:
@@ -191,7 +191,7 @@ while True:
             for _ in range(3):
                 dados["particulas"].append({
                     "x": dados["nave_x"], "y": dados["nave_y"],
-                    "vx": random.uniform(-3, 3), "vy": random.uniform(-3, 3),
+                    "velocidade_x": random.uniform(-3, 3), "velocidade_y": random.uniform(-3, 3),
                     "tempo_vida": 30, "cor": BRANCO
                 })
             # Desenha a nave parada explodindo
@@ -202,7 +202,7 @@ while True:
             for _ in range(3):
                 dados["particulas"].append({
                     "x": dados["nave_mae"]["x"] + 50, "y": dados["nave_mae"]["y"] + 50,
-                    "vx": random.uniform(-5, 5), "vy": random.uniform(-5, 5),
+                    "velocidade_x": random.uniform(-5, 5), "velocidade_y": random.uniform(-5, 5),
                     "tempo_vida": 40, "cor": ROXO
                 })
             # Desenha o Boss parado explodindo
