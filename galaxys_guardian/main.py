@@ -4,6 +4,9 @@ import sys
 
 import pygame
 
+from config import LARGURA, ALTURA, TITULO
+from config import ROSA, ROXO, PRETO, BRANCO
+from efeitos import desenhar_triangulo
 from itens import criar_item, atualizar_itens, desenhar_itens
 from jogador import mover_jogador, atirar, atualizar_zona, desenhar_jogador
 from inimigos import criar_asteroide, criar_sentinela
@@ -13,9 +16,6 @@ from inimigos import disparar_ataque_nave_mae
 from combate import atualizar_lasers, desenhar_lasers
 from telas import mostrar_carregamento
 from telas import desenhar_painel, desenhar_avisos, desenhar_vitoria, desenhar_derrota,desenhar_inicio
-from config import LARGURA, ALTURA, TITULO
-from config import ROSA, ROXO, PRETO, BRANCO
-from efeitos import desenhar_triangulo
 
 # --- Configurações Iniciais ---
 pygame.init()
@@ -25,7 +25,7 @@ pygame.display.set_caption(f"{TITULO}")
 def reiniciar_jogo():
     return {
         "nave_x": LARGURA // 2, "nave_y": ALTURA // 2,
-        "vidas": 5, "pontos": 0, "fase": 0, "tiros": 10, "escudo": 5,
+        "vidas": 5, "pontos": 0, "fase": 1, "tiros": 10, "escudo": 5,
         "maximo_vidas": 5,
         "nave_mae": {
             "x": LARGURA // 2 - 50,
@@ -109,16 +109,16 @@ while True:
                 pygame.time.set_timer(TEMPO_ATAQUE_NAVE_MAE, 1000)
                 dados["asteroides"].clear()  # Asteroides param no Boss
 
-        triangulo_jogador = pygame.Rect(dados["nave_x"] - 12, dados["nave_y"] - 12, 24, 24)
+        retangulo_jogador = pygame.Rect(dados["nave_x"] - 12, dados["nave_y"] - 12, 24, 24)
 
         # Asteroides (Só aparecem antes do Boss)
-        atualizar_asteroides(dados, triangulo_jogador)
+        atualizar_asteroides(dados, retangulo_jogador)
 
         # Naves Azuis (Com IA de perseguição original)
-        atualizar_patrulheiro(dados, triangulo_jogador)
+        atualizar_patrulheiro(dados, retangulo_jogador)
 
         # Naves Roxas
-        atualizar_sentinela(dados, triangulo_jogador)
+        atualizar_sentinela(dados, retangulo_jogador)
 
         if estado_jogo == 'JOGANDO':
             # Naves Roxas (Raras, inclusive no Boss)
@@ -130,7 +130,7 @@ while True:
                 dados["mensagem_tempo"] = 2
 
         # Boss e Partículas
-        atualizar_nave_mae(dados, delta_tempo, triangulo_jogador)
+        atualizar_nave_mae(dados, delta_tempo, retangulo_jogador)
 
         # --- LASERS E COLISÕES (SUBSTITUIR AQUI) ---
         if atualizar_lasers(dados) and estado_jogo == 'JOGANDO':
@@ -145,7 +145,7 @@ while True:
                                             "tempo_vida": random.randint(30, 60), "cor": ROXO})
 
         # Itens
-        atualizar_itens(dados, triangulo_jogador)
+        atualizar_itens(dados, retangulo_jogador)
 
 
         if dados["vidas"] <= 0 and estado_jogo == 'JOGANDO':

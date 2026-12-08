@@ -29,11 +29,11 @@ def criar_item(dados, emergencia_vida=False):
     return {"x": random.randint(50, LARGURA - 50), "y": -50, "velocidade": 4, "tipo_item": tipo_item}
 
 
-def atualizar_itens(dados, triangulo_jogador):             # move, confere a batida, apaga
+def atualizar_itens(dados, retangulo_jogador):             # move, confere a batida, apaga
     # Itens
     for item in dados["itens"][:]:
         item["y"] += item["velocidade"]
-        if triangulo_jogador.colliderect(pygame.Rect(item["x"], item["y"], 20, 20)):
+        if retangulo_jogador.colliderect(pygame.Rect(item["x"], item["y"], 20, 20)):
             if item["tipo_item"] == "VIDA":
                 dados["vidas"] = min(dados["maximo_vidas"], dados["vidas"] + 1)
             elif item["tipo_item"] == "TIRO":
