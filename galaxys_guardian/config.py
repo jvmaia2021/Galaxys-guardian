@@ -1,5 +1,5 @@
 # --- Versão do Jogo ---
-VERSAO = "26.1-beta"
+VERSAO = "26.1.1-beta"
 TITULO = f"Galaxy's Guardian: versão {VERSAO}"
 
 # --- Proporções ---
