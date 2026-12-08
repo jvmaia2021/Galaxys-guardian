@@ -35,7 +35,7 @@ def criar_sentinela(nivel=1):
     }
 
 def atualizar_asteroides(dados, rect_p):
-    if not dados["boss"]["ativo"]:
+    if not dados["nave_mae"]["ativo"]:
         for ast in dados["asteroides"]:
             ast["y"] += ast["vel"]
             if ast["y"] > ALTURA: ast.update(criar_asteroide(dados["nivel"])); dados["pontos"] += 1
@@ -44,7 +44,7 @@ def atualizar_asteroides(dados, rect_p):
                 ast.update(criar_asteroide(dados["nivel"]))
 
 def atualizar_patrulheiro(dados, rect_p):
-    if dados["nivel"] >= 2 and not dados["boss"]["ativo"] and len(dados["patrulheiros"]) < 3:
+    if dados["nivel"] >= 2 and not dados["nave_mae"]["ativo"] and len(dados["patrulheiros"]) < 3:
         if random.random() < 0.01: dados["patrulheiros"].append(criar_patrulheiro(dados["nivel"]))
 
     for n in dados["patrulheiros"][:]:
@@ -86,35 +86,35 @@ def atualizar_sentinela(dados, rect_p):
             dados["sentinelas"].remove(r)
 
 def atualizar_nave_mae(dados, dt, rect_p):
-    if dados["boss"]["ativo"]:
-        if dados["boss"]["y"] < 60:
-            dados["boss"]["y"] += 1
+    if dados["nave_mae"]["ativo"]:
+        if dados["nave_mae"]["y"] < 60:
+            dados["nave_mae"]["y"] += 1
         else:
-            dados["boss"]["x"] += dados["boss"]["vel_x"]
-            if dados["boss"]["x"] <= 0 or dados["boss"]["x"] >= LARGURA - 100:
-                dados["boss"]["vel_x"] *= -1
+            dados["nave_mae"]["x"] += dados["nave_mae"]["vel_x"]
+            if dados["nave_mae"]["x"] <= 0 or dados["nave_mae"]["x"] >= LARGURA - 100:
+                dados["nave_mae"]["vel_x"] *= -1
 
             # Regeneração única do boss
-            if (0 < dados["boss"]["vida"] <= 15 and
-                    not dados["boss"]["regen"]):
+            if (0 < dados["nave_mae"]["vida"] <= 15 and
+                    not dados["nave_mae"]["regen"]):
 
-                dados["boss"]["regen"] = True
+                dados["nave_mae"]["regen"] = True
 
                 if random.random() < 0.3:
                     regen = random.randint(10, 30)
-                    dados["boss"]["vida"] = min(dados["boss"]["vida_max"], dados["boss"]["vida"] + regen)
-                    dados["boss"]["pulsando"] = True
-                    dados["boss"]["pulso_timer"] = 2.0
+                    dados["nave_mae"]["vida"] = min(dados["nave_mae"]["vida_max"], dados["nave_mae"]["vida"] + regen)
+                    dados["nave_mae"]["pulsando"] = True
+                    dados["nave_mae"]["pulso_timer"] = 2.0
 
                     dados["msg_texto"] = "A Nave-mãe parece estar se recuperando..."
                     dados["msg_cor"] = VERDE
                     dados["msg_timer"] = 2.5
 
             # Atualizar pulso
-            if dados["boss"]["pulsando"]:
-                dados["boss"]["pulso_timer"] -= dt
-                if dados["boss"]["pulso_timer"] <= 0:
-                    dados["boss"]["pulsando"] = False
+            if dados["nave_mae"]["pulsando"]:
+                dados["nave_mae"]["pulso_timer"] -= dt
+                if dados["nave_mae"]["pulso_timer"] <= 0:
+                    dados["nave_mae"]["pulsando"] = False
 
         for atk in dados["ataques_nave_mae"][:]:
             atk["y"] += atk["vel_y"]
@@ -128,7 +128,7 @@ def atualizar_nave_mae(dados, dt, rect_p):
 def disparar_ataque_nave_mae(dados):             # o disparo dos 5 tiros do timer
     for i in range(-2, 3):
         dados["ataques_nave_mae"].append(
-            {"x": dados["boss"]["x"] + 50, "y": dados["boss"]["y"] + 100, "vel_y": 7, "vel_x": i * 2})
+            {"x": dados["nave_mae"]["x"] + 50, "y": dados["nave_mae"]["y"] + 100, "vel_y": 7, "vel_x": i * 2})
 
 def desenhar_inimigos(tela, dados):  # asteroides, azuis e roxas
     for ast in dados["asteroides"]:
@@ -152,22 +152,22 @@ def desenhar_inimigos(tela, dados):  # asteroides, azuis e roxas
 
 def desenhar_nave_mae(tela, dados, estado_jogo):      # nave, barra de vida e ataques
     # Boss (visível em JOGANDO e VITORIA_ESPERA)
-    if dados["boss"]["ativo"] and (estado_jogo == 'JOGANDO' or estado_jogo == 'VITORIA_ESPERA'):
+    if dados["nave_mae"]["ativo"] and (estado_jogo == 'JOGANDO' or estado_jogo == 'VITORIA_ESPERA'):
         # Efeito de pulso (regeneração)
         alpha_boss = 255
-        if dados["boss"]["pulsando"]:
+        if dados["nave_mae"]["pulsando"]:
             alpha_boss = int(200 + 55 * math.sin(time.time() * 8))
 
         boss_surface = pygame.Surface((100, 100))
         boss_surface.set_alpha(alpha_boss)
         boss_surface.fill(ROXO)
-        tela.blit(boss_surface, (dados["boss"]["x"], dados["boss"]["y"]))
+        tela.blit(boss_surface, (dados["nave_mae"]["x"], dados["nave_mae"]["y"]))
 
-        if not dados["boss"]["nucleo_quebrado"]:
+        if not dados["nave_mae"]["nucleo_quebrado"]:
             pygame.draw.rect(
                 tela,
                 BRANCO,
-                (dados["boss"]["x"] + 20, dados["boss"]["y"] + 20, 60, 60),
+                (dados["nave_mae"]["x"] + 20, dados["nave_mae"]["y"] + 20, 60, 60),
                 3
             )
         barra_x = LARGURA // 2 - 100
@@ -181,6 +181,6 @@ def desenhar_nave_mae(tela, dados, estado_jogo):      # nave, barra de vida e at
         pygame.draw.rect(
             tela,
             VERDE,
-            (barra_x, barra_y, largura_total * (dados["boss"]["vida"] / dados["boss"]["vida_max"]), 8)
+            (barra_x, barra_y, largura_total * (dados["nave_mae"]["vida"] / dados["nave_mae"]["vida_max"]), 8)
         )
         for a in dados["ataques_nave_mae"]: pygame.draw.circle(tela, VERMELHO, (int(a["x"]), int(a["y"])), 7)

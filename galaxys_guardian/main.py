@@ -25,9 +25,9 @@ pygame.display.set_caption(f"Galaxy's Guardian: versão {VERSAO}")
 def reiniciar_jogo():
     return {
         "nave_x": LARGURA // 2, "nave_y": ALTURA // 2,
-        "vidas": 5, "pontos": 0, "nivel": 1, "tiros": 10, "escudo": 5,
+        "vidas": 500, "pontos": 495, "nivel": 0, "tiros": 100, "escudo": 50,
         "vidas_max": 5,
-        "boss": {
+        "nave_mae": {
             "x": LARGURA // 2 - 50,
             "y": -150,
             "vida": 100,
@@ -79,7 +79,7 @@ while True:
                 novo_item = criar_item(dados, emergencia_vida=(dados["vidas"] <= 2))
                 dados["itens"].append(novo_item)
 
-            if evento.type == TIMER_ATAQUE_BOSS and dados["boss"]["ativo"]:
+            if evento.type == TIMER_ATAQUE_BOSS and dados["nave_mae"]["ativo"]:
                 disparar_ataque_nave_mae(dados)
 
             if evento.type == pygame.KEYDOWN:
@@ -105,7 +105,7 @@ while True:
         if dados["nivel"] < 10 and dados["pontos"] >= dados["nivel"] * 50:
             dados["nivel"] += 1
             if dados["nivel"] == 10:
-                dados["boss"]["ativo"] = True
+                dados["nave_mae"]["ativo"] = True
                 pygame.time.set_timer(TIMER_ATAQUE_BOSS, 1000)
                 dados["asteroides"].clear()  # Asteroides param no Boss
 
@@ -122,7 +122,7 @@ while True:
 
         if estado_jogo == 'JOGANDO':
             # Naves Roxas (Raras, inclusive no Boss)
-            chance_roxa = 0.001 if dados["boss"]["ativo"] else 0.0005
+            chance_roxa = 0.001 if dados["nave_mae"]["ativo"] else 0.0005
             if random.random() < chance_roxa:
                 dados["sentinelas"].append(criar_sentinela(dados["nivel"]))
                 dados["msg_texto"] = "CUIDADO: SENTINELA DETECTADA!"
@@ -140,7 +140,7 @@ while True:
             dados["fim_timer"] = 2.5
             dados["particulas"].clear()
             for _ in range(70):
-                dados["particulas"].append({"x": dados["boss"]["x"] + 50, "y": dados["boss"]["y"] + 50,
+                dados["particulas"].append({"x": dados["nave_mae"]["x"] + 50, "y": dados["nave_mae"]["y"] + 50,
                                             "vx": random.uniform(-3, 3), "vy": random.uniform(-3, 3),
                                             "t": random.randint(30, 60), "cor": ROXO})
 
@@ -201,12 +201,12 @@ while True:
             # Cria partículas roxas no Boss
             for _ in range(3):
                 dados["particulas"].append({
-                    "x": dados["boss"]["x"] + 50, "y": dados["boss"]["y"] + 50,
+                    "x": dados["nave_mae"]["x"] + 50, "y": dados["nave_mae"]["y"] + 50,
                     "vx": random.uniform(-5, 5), "vy": random.uniform(-5, 5),
                     "t": 40, "cor": ROXO
                 })
             # Desenha o Boss parado explodindo
-            pygame.draw.rect(tela, ROXO, (dados["boss"]["x"], dados["boss"]["y"], 100, 100))
+            pygame.draw.rect(tela, ROXO, (dados["nave_mae"]["x"], dados["nave_mae"]["y"], 100, 100))
 
         # Muda de estado apenas quando o timer realmente zerar
         if dados["fim_timer"] <= 0:
