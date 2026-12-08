@@ -17,9 +17,9 @@ def soltar_itens_nave_mae(dados):      # linhas 454 a 468
             "y": dados["nave_mae"]["y"] + 50 + random.randint(-10, 10),
             "vel": 4, "tipo": tipo
         })
-    dados["msg_texto"] = "NÚCLEO DA NAVE-MÃE DESTRUÍDO!"
-    dados["msg_cor"] = BRANCO
-    dados["msg_timer"] = 2
+    dados["mensagem_texto"] = "NÚCLEO DA NAVE-MÃE DESTRUÍDO!"
+    dados["mensagem_cor"] = BRANCO
+    dados["mensagem_timer"] = 2
 
 def atualizar_lasers(dados):          # devolve True se o Boss foi destruído
     boss_destruido = False

@@ -186,23 +186,23 @@ def desenhar_painel(tela, dados):
     tela.blit(fonte_p.render(f"FASE: {dados['nivel']}", True, BRANCO), (LARGURA - 110, 15))
 
 def desenhar_avisos(tela, dados, dt):
-    msg, cor_m = None, BRANCO
+    mensagem, cor_m = None, BRANCO
     if dados["vidas"] <= 2:
-        msg, cor_m = "! PRIORIDADE: ESTADO CRÍTICO DE VIDA !", VERDE
+        mensagem, cor_m = "! PRIORIDADE: ESTADO CRÍTICO DE VIDA !", VERDE
     elif dados["estado"] == "PENALIZADO":
-        msg, cor_m = "!!! SISTEMAS DE ARMAS DESATIVADOS !!!", VERMELHO
+        mensagem, cor_m = "!!! SISTEMAS DE ARMAS DESATIVADOS !!!", VERMELHO
     elif dados["estado"] == "REATIVANDO":
-        msg, cor_m = "REATIVANDO SISTEMAS...", CIANO
+        mensagem, cor_m = "REATIVANDO SISTEMAS...", CIANO
     elif dados["nivel"] >= 9:
-        msg, cor_m = "ALERTA: RASTRO DA NAVE MÃE DETECTADO!", VERMELHO
+        mensagem, cor_m = "ALERTA: RASTRO DA NAVE MÃE DETECTADO!", VERMELHO
     elif dados["tempo_zona"] >= 2:
-        msg, cor_m = "AVISO: VOCÊ ESTÁ NA ZONA DE CONFORTO!", AMARELO
-    if msg:
-        txt = fonte_p.render(msg, True, cor_m)
+        mensagem, cor_m = "AVISO: VOCÊ ESTÁ NA ZONA DE CONFORTO!", AMARELO
+    if mensagem:
+        txt = fonte_p.render(mensagem, True, cor_m)
         tela.blit(txt, (LARGURA // 2 - txt.get_width() // 2, 25))
-    if dados["msg_timer"] > 0:
-        dados["msg_timer"] -= dt
-        txt = fonte_p.render(dados["msg_texto"], True, dados["msg_cor"])
+    if dados["mensagem_timer"] > 0:
+        dados["mensagem_timer"] -= dt
+        txt = fonte_p.render(dados["mensagem_texto"], True, dados["mensagem_cor"])
         tela.blit(txt, (LARGURA // 2 - txt.get_width() // 2, 55))
 
     # Linha da Zona de Conforto (independente de avisos)

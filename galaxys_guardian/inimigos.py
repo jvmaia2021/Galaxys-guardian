@@ -109,9 +109,9 @@ def atualizar_nave_mae(dados, dt, rect_p):
                     dados["nave_mae"]["pulsando"] = True
                     dados["nave_mae"]["pulso_timer"] = 2.0
 
-                    dados["msg_texto"] = "A Nave-mãe parece estar se recuperando..."
-                    dados["msg_cor"] = VERDE
-                    dados["msg_timer"] = 2.5
+                    dados["mensagem_texto"] = "A Nave-mãe parece estar se recuperando..."
+                    dados["mensagem_cor"] = VERDE
+                    dados["mensagem_timer"] = 2.5
 
             # Atualizar pulso
             if dados["nave_mae"]["pulsando"]:

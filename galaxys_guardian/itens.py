@@ -44,9 +44,9 @@ def atualizar_itens(dados, rect_p):             # move, confere a batida, apaga
                 dados["escudo"] = min(15, dados["escudo"] + 5)
             elif it["tipo"] == "PLASMA":
                 dados["plasma_tiros"] = 10
-                dados["msg_texto"] = "AMPLIFICADOR DE PLASMA ATIVADO!"
-                dados["msg_cor"] = ROSA
-                dados["msg_timer"] = 2.5
+                dados["mensagem_texto"] = "AMPLIFICADOR DE PLASMA ATIVADO!"
+                dados["mensagem_cor"] = ROSA
+                dados["mensagem_timer"] = 2.5
 
             dados["itens"].remove(it)
 

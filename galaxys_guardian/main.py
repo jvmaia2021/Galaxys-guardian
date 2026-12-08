@@ -47,9 +47,9 @@ def reiniciar_jogo():
         "estado": "NORMAL",
         "zona_y_limite": ALTURA - 80,
         "plasma_tiros": 0,
-        "msg_timer": 0,
-        "msg_texto": "",
-        "msg_cor": ROSA,
+        "mensagem_timer": 0,
+        "mensagem_texto": "",
+        "mensagem_cor": ROSA,
 
     }
 
@@ -125,9 +125,9 @@ while True:
             chance_roxa = 0.001 if dados["nave_mae"]["ativo"] else 0.0005
             if random.random() < chance_roxa:
                 dados["sentinelas"].append(criar_sentinela(dados["nivel"]))
-                dados["msg_texto"] = "CUIDADO: SENTINELA DETECTADA!"
-                dados["msg_cor"] = ROXO
-                dados["msg_timer"] = 2
+                dados["mensagem_texto"] = "CUIDADO: SENTINELA DETECTADA!"
+                dados["mensagem_cor"] = ROXO
+                dados["mensagem_timer"] = 2
 
         # Boss e Partículas
         atualizar_nave_mae(dados, dt, rect_p)
