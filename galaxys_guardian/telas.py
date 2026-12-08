@@ -55,26 +55,26 @@ def gerenciar_fundo_organico(tela):
     if agora > dados_fundo["proximo_surgimento"] and len(dados_fundo["naves"]) == 0:
         if random.random() < 0.05:
             # Cria a branca (líder)
-            lider = {"x": -50, "y": random.randint(100, 500), "ang": random.uniform(-0.5, 0.5), "cor": BRANCO, "vel": 3}
+            lider = {"x": -50, "y": random.randint(100, 500), "angulo": random.uniform(-0.5, 0.5), "cor": BRANCO, "vel": 3}
             dados_fundo["naves"].append(lider)
             # Cria 1 ou 2 azuis seguindo
             for i in range(random.randint(1, 2)):
                 dados_fundo["naves"].append(
-                    {"x": -80 - (i * 30), "y": lider["y"], "ang": lider["ang"], "cor": AZUL, "vel": 3, "atraso": True})
+                    {"x": -80 - (i * 30), "y": lider["y"], "angulo": lider["angulo"], "cor": AZUL, "vel": 3, "atraso": True})
             dados_fundo["proximo_surgimento"] = agora + random.randint(10, 20)  # Demora para aparecer de novo
 
     for patrulheiros_fundo in dados_fundo["naves"][:]:
         # Movimento com leve curva (ajuste de rota)
-        patrulheiros_fundo["ang"] += random.uniform(-0.02, 0.02)
-        patrulheiros_fundo["x"] += math.cos(patrulheiros_fundo["ang"]) * patrulheiros_fundo["vel"]
-        patrulheiros_fundo["y"] += math.sin(patrulheiros_fundo["ang"]) * patrulheiros_fundo["vel"]
+        patrulheiros_fundo["angulo"] += random.uniform(-0.02, 0.02)
+        patrulheiros_fundo["x"] += math.cos(patrulheiros_fundo["angulo"]) * patrulheiros_fundo["vel"]
+        patrulheiros_fundo["y"] += math.sin(patrulheiros_fundo["angulo"]) * patrulheiros_fundo["vel"]
 
         # Desenho com rotação (usando math.degrees para converter o ângulo)
         # Como o seu desenhar_triangulo é fixo, podemos usar uma versão simples aqui:
         pontos = [
-            (patrulheiros_fundo["x"] + math.cos(patrulheiros_fundo["ang"]) * 10, patrulheiros_fundo["y"] + math.sin(patrulheiros_fundo["ang"]) * 10),
-            (patrulheiros_fundo["x"] + math.cos(patrulheiros_fundo["ang"] + 2.5) * 7, patrulheiros_fundo["y"] + math.sin(patrulheiros_fundo["ang"] + 2.5) * 7),
-            (patrulheiros_fundo["x"] + math.cos(patrulheiros_fundo["ang"] - 2.5) * 7, patrulheiros_fundo["y"] + math.sin(patrulheiros_fundo["ang"] - 2.5) * 7)
+            (patrulheiros_fundo["x"] + math.cos(patrulheiros_fundo["angulo"]) * 10, patrulheiros_fundo["y"] + math.sin(patrulheiros_fundo["angulo"]) * 10),
+            (patrulheiros_fundo["x"] + math.cos(patrulheiros_fundo["angulo"] + 2.5) * 7, patrulheiros_fundo["y"] + math.sin(patrulheiros_fundo["angulo"] + 2.5) * 7),
+            (patrulheiros_fundo["x"] + math.cos(patrulheiros_fundo["angulo"] - 2.5) * 7, patrulheiros_fundo["y"] + math.sin(patrulheiros_fundo["angulo"] - 2.5) * 7)
         ]
         pygame.draw.polygon(tela, patrulheiros_fundo["cor"], pontos)
 
@@ -187,7 +187,7 @@ def desenhar_painel(tela, dados):
     if dados["escudo"] > 0: tela.blit(fonte_pequena.render(f"ESCUDO: {dados['escudo']}", True, LARANJA), (15, 105))
     tela.blit(fonte_pequena.render(f"FASE: {dados['fase']}", True, BRANCO), (LARGURA - 110, 15))
 
-def desenhar_avisos(tela, dados, dt):
+def desenhar_avisos(tela, dados, delta_tempo):
     mensagem, cor_m = None, BRANCO
     if dados["vidas"] <= 2:
         mensagem, cor_m = "! PRIORIDADE: ESTADO CRÍTICO DE VIDA !", VERDE
@@ -203,7 +203,7 @@ def desenhar_avisos(tela, dados, dt):
         texto = fonte_pequena.render(mensagem, True, cor_m)
         tela.blit(texto, (LARGURA // 2 - texto.get_width() // 2, 25))
     if dados["mensagem_tempo"] > 0:
-        dados["mensagem_tempo"] -= dt
+        dados["mensagem_tempo"] -= delta_tempo
         texto = fonte_pequena.render(dados["mensagem_texto"], True, dados["mensagem_cor"])
         tela.blit(texto, (LARGURA // 2 - texto.get_width() // 2, 55))
 

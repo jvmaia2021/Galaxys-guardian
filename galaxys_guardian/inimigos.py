@@ -14,7 +14,7 @@ def criar_asteroide(fase=1):
     variacao_tamanho = random.randint(0, 7)
     tamanho = 30 + variacao_tamanho
     return {"x": random.randint(0, LARGURA - tamanho), "y": random.randint(-600, -50),
-            "vel": random.uniform(velocidade_progressiva, velocidade_progressiva + 2), "tam": tamanho}
+            "vel": random.uniform(velocidade_progressiva, velocidade_progressiva + 2), "tamanho": tamanho}
 
 
 def criar_patrulheiro(fase=1):
@@ -42,7 +42,7 @@ def atualizar_asteroides(dados, triangulo_jogador):
         for asteroide in dados["asteroides"]:
             asteroide["y"] += asteroide["vel"]
             if asteroide["y"] > ALTURA: asteroide.update(criar_asteroide(dados["fase"])); dados["pontos"] += 1
-            if triangulo_jogador.colliderect(pygame.Rect(asteroide["x"], asteroide["y"], asteroide["tam"], asteroide["tam"])):
+            if triangulo_jogador.colliderect(pygame.Rect(asteroide["x"], asteroide["y"], asteroide["tamanho"], asteroide["tamanho"])):
                 levar_dano(dados)
                 asteroide.update(criar_asteroide(dados["fase"]))
 
@@ -88,7 +88,7 @@ def atualizar_sentinela(dados, triangulo_jogador):
         elif r["y"] > ALTURA + 40:
             dados["sentinelas"].remove(r)
 
-def atualizar_nave_mae(dados, dt, triangulo_jogador):
+def atualizar_nave_mae(dados, delta_tempo, triangulo_jogador):
     if dados["nave_mae"]["ativo"]:
         if dados["nave_mae"]["y"] < 60:
             dados["nave_mae"]["y"] += 1
@@ -115,7 +115,7 @@ def atualizar_nave_mae(dados, dt, triangulo_jogador):
 
             # Atualizar pulso
             if dados["nave_mae"]["pulsando"]:
-                dados["nave_mae"]["pulso_tempo"] -= dt
+                dados["nave_mae"]["pulso_tempo"] -= delta_tempo
                 if dados["nave_mae"]["pulso_tempo"] <= 0:
                     dados["nave_mae"]["pulsando"] = False
 
@@ -135,8 +135,8 @@ def disparar_ataque_nave_mae(dados):             # o disparo dos 5 tiros
 
 def desenhar_inimigos(tela, dados):  # asteroides, azuis e roxas
     for asteroide in dados["asteroides"]:
-        pygame.draw.rect(tela, VERMELHO, (asteroide["x"], asteroide["y"], asteroide["tam"], asteroide["tam"]))
-        pygame.draw.rect(tela, BRANCO, (asteroide["x"], asteroide["y"], asteroide["tam"], asteroide["tam"]), 1)
+        pygame.draw.rect(tela, VERMELHO, (asteroide["x"], asteroide["y"], asteroide["tamanho"], asteroide["tamanho"]))
+        pygame.draw.rect(tela, BRANCO, (asteroide["x"], asteroide["y"], asteroide["tamanho"], asteroide["tamanho"]), 1)
     for n in dados["patrulheiros"]:
         desenhar_triangulo(tela, AZUL, (n["x"], n["y"]), 15, "DIREITA" if n["direcao"] == 1 else "ESQUERDA")
     for r in dados["sentinelas"]:

@@ -42,9 +42,9 @@ def atirar(dados, evento):                   # cria o laser e gasta o tiro
         if dados["plasma_tiros"] > 0:
             dados["plasma_tiros"] -= 1
 
-def atualizar_zona(dados, dt):       # tudo da Zona de Conforto
+def atualizar_zona(dados, delta_tempo):       # tudo da Zona de Conforto
     if dados["nave_y"] > dados["zona_y_limite"]:
-        dados["tempo_zona"] += dt
+        dados["tempo_zona"] += delta_tempo
         dados["tempo_fora_zona"] = 0
 
         if dados["tempo_zona"] >= 6:
@@ -53,7 +53,7 @@ def atualizar_zona(dados, dt):       # tudo da Zona de Conforto
 
     else:
         if dados["tempo_zona"] > 0:
-            dados["tempo_fora_zona"] += dt
+            dados["tempo_fora_zona"] += delta_tempo
 
             # Caso 1: saiu antes da penalidade
             if dados["estado_jogador"] == "NORMAL" and dados["tempo_fora_zona"] >= 1:

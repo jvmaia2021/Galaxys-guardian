@@ -66,7 +66,7 @@ TEMPO_ATAQUE_NAVE_MAE = pygame.USEREVENT + 2
 # --- LOOP PRINCIPAL ---
 while True:
     agora = time.time()
-    dt = relogio.get_time() / 1000
+    delta_tempo = relogio.get_time() / 1000
     for evento in pygame.event.get():
         if evento.type == pygame.QUIT:
             pygame.quit()
@@ -99,7 +99,7 @@ while True:
         mover_jogador(dados, estado_jogo)
 
         # Lógica da Zona de Conforto
-        atualizar_zona(dados, dt)
+        atualizar_zona(dados, delta_tempo)
 
         # Progressão por Pontos
         if dados["fase"] < 10 and dados["pontos"] >= dados["fase"] * 50:
@@ -130,7 +130,7 @@ while True:
                 dados["mensagem_tempo"] = 2
 
         # Boss e Partículas
-        atualizar_nave_mae(dados, dt, triangulo_jogador)
+        atualizar_nave_mae(dados, delta_tempo, triangulo_jogador)
 
         # --- LASERS E COLISÕES (SUBSTITUIR AQUI) ---
         if atualizar_lasers(dados) and estado_jogo == 'JOGANDO':
@@ -142,7 +142,7 @@ while True:
             for _ in range(70):
                 dados["particulas"].append({"x": dados["nave_mae"]["x"] + 50, "y": dados["nave_mae"]["y"] + 50,
                                             "vx": random.uniform(-3, 3), "vy": random.uniform(-3, 3),
-                                            "t": random.randint(30, 60), "cor": ROXO})
+                                            "tempo_vida": random.randint(30, 60), "cor": ROXO})
 
         # Itens
         atualizar_itens(dados, triangulo_jogador)
@@ -160,7 +160,7 @@ while True:
                     "y": dados["nave_y"],
                     "vx": random.uniform(-4, 4),
                     "vy": random.uniform(-4, 4),
-                    "t": random.randint(30, 50),
+                    "tempo_vida": random.randint(30, 50),
                     "cor": BRANCO
                 })
 
@@ -177,14 +177,14 @@ while True:
     for particula in dados["particulas"][:]:
         particula["x"] += particula.get("vx", 0)
         particula["y"] += particula.get("vy", 0)
-        particula["t"] -= 1
+        particula["tempo_vida"] -= 1
         pygame.draw.circle(tela, particula.get("cor", BRANCO), (int(particula["x"]), int(particula["y"])), 2)
-        if particula["t"] <= 0:
+        if particula["tempo_vida"] <= 0:
             dados["particulas"].remove(particula)
 
     # 3. LÓGICA DO DELAY (CORRIGIDA)
     if estado_jogo in ['VITORIA_ESPERA', 'DERROTA_ESPERA']:
-        dados["fim_tempo"] -= dt  # SUBTRAI APENAS UMA VEZ!
+        dados["fim_tempo"] -= delta_tempo  # SUBTRAI APENAS UMA VEZ!
 
         if estado_jogo == 'DERROTA_ESPERA':
             # Cria partículas brancas na nave
@@ -192,7 +192,7 @@ while True:
                 dados["particulas"].append({
                     "x": dados["nave_x"], "y": dados["nave_y"],
                     "vx": random.uniform(-3, 3), "vy": random.uniform(-3, 3),
-                    "t": 30, "cor": BRANCO
+                    "tempo_vida": 30, "cor": BRANCO
                 })
             # Desenha a nave parada explodindo
             desenhar_triangulo(tela, BRANCO, (dados["nave_x"], dados["nave_y"]), 14, "CIMA")
@@ -203,7 +203,7 @@ while True:
                 dados["particulas"].append({
                     "x": dados["nave_mae"]["x"] + 50, "y": dados["nave_mae"]["y"] + 50,
                     "vx": random.uniform(-5, 5), "vy": random.uniform(-5, 5),
-                    "t": 40, "cor": ROXO
+                    "tempo_vida": 40, "cor": ROXO
                 })
             # Desenha o Boss parado explodindo
             pygame.draw.rect(tela, ROXO, (dados["nave_mae"]["x"], dados["nave_mae"]["y"], 100, 100))
@@ -214,7 +214,7 @@ while True:
 
     if estado_jogo == 'JOGANDO':
         # UI Prioritária
-        desenhar_avisos(tela, dados, dt)
+        desenhar_avisos(tela, dados, delta_tempo)
 
         # Jogador (Triângulo Centralizado + Auras)
         # Jogador (visível em JOGANDO e DERROTA_ESPERA)
