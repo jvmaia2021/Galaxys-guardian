@@ -1,5 +1,5 @@
 # Galaxy's Guardian 
-Versão atual: 26.1-beta
+Versão atual: 26.1.1-beta
 
 Jogo de nave em Python com [Pygame](https://www.pygame.org/). Desvie de asteroides, derrube naves inimigas, junte itens e chegue à fase 10 para enfrentar a Nave-Mãe.
 
@@ -26,11 +26,11 @@ python galaxys_guardian/main.py
 
 ## Como jogar
 
-- Você começa com 5 vidas, 10 lasers e 1 escudo.
+- Você começa com 5 vidas, 10 lasers e 5 escudo.
 - A cada 50 pontos você sobe de fase. Na fase 10 os asteroides param e a Nave-Mãe aparece.
 - Asteroides que passam por você dão pontos; destruí-los dá mais.
 - **Naves azuis** atravessam a tela pela lateral e perseguem você.
-- **Naves roxas (Sentinelas)** descem devagar e roubam seus lasers se encostarem. Só o laser de plasma as destrói.
+- **Sentinelas (Naves roxas)** descem devagar e roubam seus lasers se encostarem. Só o laser de plasma as destrói.
 - **Zona de Conforto:** ficar muito tempo na parte de baixo da tela desativa suas armas e vai tirando seus pontos.
 - **Escudo:** absorve um impacto no lugar de uma vida, mas custa 20 pontos.
 - **Nave-Mãe:** ao perder metade da vida, solta vários itens.
@@ -63,7 +63,7 @@ galaxys_guardian/
 
 - Corrigir bugs conhecidos
 - Atualizar telas e fontes
-- Padronizar nomes e comentários
+- Padronizar comentários
 - Tela de pausa, recorde salvo e sons
 - Sprites no lugar das formas geométricas (apesar de gostar da estética geométrica)
 
@@ -76,6 +76,8 @@ O jogo usa versão por ano e número, no formato `AA.N`:
 - O sufixo indica o estágio: `-dev` (em construção), `-beta` (jogável, com bugs conhecidos) e sem sufixo (estável).
 
 O histórico completo está no [CHANGELOG](CHANGELOG.md).
+
+Padrões de desenvolvimento do projeto estão em [PADROES](PADROES.md).
 
 ## Autor
 
