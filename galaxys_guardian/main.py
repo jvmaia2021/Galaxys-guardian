@@ -13,14 +13,14 @@ from inimigos import disparar_ataque_nave_mae
 from combate import atualizar_lasers, desenhar_lasers
 from telas import mostrar_carregamento
 from telas import desenhar_painel, desenhar_avisos, desenhar_vitoria, desenhar_derrota,desenhar_inicio
-from config import LARGURA, ALTURA, VERSAO
+from config import LARGURA, ALTURA, TITULO
 from config import ROSA, ROXO, PRETO, BRANCO
 from efeitos import desenhar_triangulo
 
 # --- Configurações Iniciais ---
 pygame.init()
 tela = pygame.display.set_mode((LARGURA, ALTURA))
-pygame.display.set_caption(f"Galaxy's Guardian: versão {VERSAO}")
+pygame.display.set_caption(f"{TITULO}")
 
 def reiniciar_jogo():
     return {
