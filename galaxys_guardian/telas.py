@@ -200,8 +200,8 @@ def desenhar_avisos(tela, dados, dt):
     if mensagem:
         txt = fonte_p.render(mensagem, True, cor_m)
         tela.blit(txt, (LARGURA // 2 - txt.get_width() // 2, 25))
-    if dados["mensagem_timer"] > 0:
-        dados["mensagem_timer"] -= dt
+    if dados["mensagem_tempo"] > 0:
+        dados["mensagem_tempo"] -= dt
         txt = fonte_p.render(dados["mensagem_texto"], True, dados["mensagem_cor"])
         tela.blit(txt, (LARGURA // 2 - txt.get_width() // 2, 55))
 

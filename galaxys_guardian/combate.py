@@ -19,10 +19,10 @@ def soltar_itens_nave_mae(dados):      # linhas 454 a 468
         })
     dados["mensagem_texto"] = "NÚCLEO DA NAVE-MÃE DESTRUÍDO!"
     dados["mensagem_cor"] = BRANCO
-    dados["mensagem_timer"] = 2
+    dados["mensagem_tempo"] = 2
 
 def atualizar_lasers(dados):          # devolve True se o Boss foi destruído
-    boss_destruido = False
+    nave_mae_destruida = False
     for l in dados["lasers"][:]:
         l["y"] -= l["vel"]
         rl = pygame.Rect(l["x"] - 2, l["y"], 4, 15)
@@ -45,7 +45,7 @@ def atualizar_lasers(dados):          # devolve True se o Boss foi destruído
                      "t": 30})
 
             if dados["nave_mae"]["vida"] <= 0:
-                boss_destruido = True
+                nave_mae_destruida = True
 
         # 2. Colisão com Naves Roxas (Sentinelas)
         if not hit:
@@ -82,7 +82,7 @@ def atualizar_lasers(dados):          # devolve True se o Boss foi destruído
             if l in dados["lasers"]:
                 dados["lasers"].remove(l)
 
-            return boss_destruido
+            return nave_mae_destruida
 
 def desenhar_lasers(tela, dados):
     for l in dados["lasers"]:

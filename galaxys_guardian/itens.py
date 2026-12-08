@@ -46,7 +46,7 @@ def atualizar_itens(dados, rect_p):             # move, confere a batida, apaga
                 dados["plasma_tiros"] = 10
                 dados["mensagem_texto"] = "AMPLIFICADOR DE PLASMA ATIVADO!"
                 dados["mensagem_cor"] = ROSA
-                dados["mensagem_timer"] = 2.5
+                dados["mensagem_tempo"] = 2.5
 
             dados["itens"].remove(it)
 

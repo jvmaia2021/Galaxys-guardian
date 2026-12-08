@@ -97,7 +97,7 @@ def atualizar_nave_mae(dados, dt, rect_p):
             if dados["nave_mae"]["x"] <= 0 or dados["nave_mae"]["x"] >= LARGURA - 100:
                 dados["nave_mae"]["velocidade_x_nave_mae"] *= -1
 
-            # Regeneração única do boss
+            # Regeneração única da nave_mae
             if (0 < dados["nave_mae"]["vida"] <= 15 and
                     not dados["nave_mae"]["regeneracao"]):
 
@@ -107,16 +107,16 @@ def atualizar_nave_mae(dados, dt, rect_p):
                     regeneracao = random.randint(10, 30)
                     dados["nave_mae"]["vida"] = min(dados["nave_mae"]["maximo_vidas"], dados["nave_mae"]["vida"] + regeneracao)
                     dados["nave_mae"]["pulsando"] = True
-                    dados["nave_mae"]["pulso_timer"] = 2.0
+                    dados["nave_mae"]["pulso_tempo"] = 2.0
 
                     dados["mensagem_texto"] = "A Nave-mãe parece estar se recuperando..."
                     dados["mensagem_cor"] = VERDE
-                    dados["mensagem_timer"] = 2.5
+                    dados["mensagem_tempo"] = 2.5
 
             # Atualizar pulso
             if dados["nave_mae"]["pulsando"]:
-                dados["nave_mae"]["pulso_timer"] -= dt
-                if dados["nave_mae"]["pulso_timer"] <= 0:
+                dados["nave_mae"]["pulso_tempo"] -= dt
+                if dados["nave_mae"]["pulso_tempo"] <= 0:
                     dados["nave_mae"]["pulsando"] = False
 
         for atk in dados["ataques_nave_mae"][:]:
@@ -128,7 +128,7 @@ def atualizar_nave_mae(dados, dt, rect_p):
             elif atk["y"] > ALTURA:
                 dados["ataques_nave_mae"].remove(atk)
 
-def disparar_ataque_nave_mae(dados):             # o disparo dos 5 tiros do timer
+def disparar_ataque_nave_mae(dados):             # o disparo dos 5 tiros
     for i in range(-2, 3):
         dados["ataques_nave_mae"].append(
             {"x": dados["nave_mae"]["x"] + 50, "y": dados["nave_mae"]["y"] + 100, "vel_y": 7, "velocidade_x_nave_mae": i * 2})
@@ -157,14 +157,14 @@ def desenhar_nave_mae(tela, dados, estado_jogo):      # nave, barra de vida e at
     # Boss (visível em JOGANDO e VITORIA_ESPERA)
     if dados["nave_mae"]["ativo"] and (estado_jogo == 'JOGANDO' or estado_jogo == 'VITORIA_ESPERA'):
         # Efeito de pulso (regeneração)
-        alpha_boss = 255
+        alpha_nave_mae = 255
         if dados["nave_mae"]["pulsando"]:
-            alpha_boss = int(200 + 55 * math.sin(time.time() * 8))
+            alpha_nave_mae = int(200 + 55 * math.sin(time.time() * 8))
 
-        boss_surface = pygame.Surface((100, 100))
-        boss_surface.set_alpha(alpha_boss)
-        boss_surface.fill(ROXO)
-        tela.blit(boss_surface, (dados["nave_mae"]["x"], dados["nave_mae"]["y"]))
+        nave_mae_surface = pygame.Surface((100, 100))
+        nave_mae_surface.set_alpha(alpha_nave_mae)
+        nave_mae_surface.fill(ROXO)
+        tela.blit(nave_mae_surface, (dados["nave_mae"]["x"], dados["nave_mae"]["y"]))
 
         if not dados["nave_mae"]["nucleo_quebrado"]:
             pygame.draw.rect(

@@ -47,14 +47,14 @@ def reiniciar_jogo():
         "estado": "NORMAL",
         "zona_y_limite": ALTURA - 80,
         "plasma_tiros": 0,
-        "mensagem_timer": 0,
+        "mensagem_tempo": 0,
         "mensagem_texto": "",
         "mensagem_cor": ROSA,
 
     }
 
 dados = reiniciar_jogo()
-dados["fim_timer"] = 0
+dados["fim_tempo"] = 0
 lista_estrelas = [{"x": random.randint(0, LARGURA), "y": random.randint(0, ALTURA), "vel": random.randint(1, 3)} for _ in range(50)]
 relogio = pygame.time.Clock()
 estado_jogo = 'INICIO'
@@ -127,7 +127,7 @@ while True:
                 dados["sentinelas"].append(criar_sentinela(dados["nivel"]))
                 dados["mensagem_texto"] = "CUIDADO: SENTINELA DETECTADA!"
                 dados["mensagem_cor"] = ROXO
-                dados["mensagem_timer"] = 2
+                dados["mensagem_tempo"] = 2
 
         # Boss e Partículas
         atualizar_nave_mae(dados, dt, rect_p)
@@ -137,7 +137,7 @@ while True:
             estado_jogo = 'VITORIA_ESPERA'
             pygame.time.set_timer(TIMER_ATAQUE_BOSS, 0)
 
-            dados["fim_timer"] = 2.5
+            dados["fim_tempo"] = 2.5
             dados["particulas"].clear()
             for _ in range(70):
                 dados["particulas"].append({"x": dados["nave_mae"]["x"] + 50, "y": dados["nave_mae"]["y"] + 50,
@@ -151,7 +151,7 @@ while True:
         if dados["vidas"] <= 0 and estado_jogo == 'JOGANDO':
             estado_jogo = 'DERROTA_ESPERA'
             pygame.time.set_timer(TIMER_ATAQUE_BOSS, 0)
-            dados["fim_timer"] = 2.0
+            dados["fim_tempo"] = 2.0
 
             dados["particulas"].clear()
             for _ in range(50):
@@ -184,7 +184,7 @@ while True:
 
     # 3. LÓGICA DO DELAY (CORRIGIDA)
     if estado_jogo in ['VITORIA_ESPERA', 'DERROTA_ESPERA']:
-        dados["fim_timer"] -= dt  # SUBTRAI APENAS UMA VEZ!
+        dados["fim_tempo"] -= dt  # SUBTRAI APENAS UMA VEZ!
 
         if estado_jogo == 'DERROTA_ESPERA':
             # Cria partículas brancas na nave
@@ -208,8 +208,8 @@ while True:
             # Desenha o Boss parado explodindo
             pygame.draw.rect(tela, ROXO, (dados["nave_mae"]["x"], dados["nave_mae"]["y"], 100, 100))
 
-        # Muda de estado apenas quando o timer realmente zerar
-        if dados["fim_timer"] <= 0:
+        # Muda de estado apenas quando o tempo realmente zerar
+        if dados["fim_tempo"] <= 0:
             estado_jogo = 'VITORIA' if estado_jogo == 'VITORIA_ESPERA' else 'DERROTA'
 
     if estado_jogo == 'JOGANDO':
