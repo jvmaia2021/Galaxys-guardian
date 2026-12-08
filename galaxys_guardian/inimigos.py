@@ -151,8 +151,8 @@ def desenhar_inimigos(tela, dados):  # asteroides, azuis e roxas
         )
 
 def desenhar_nave_mae(tela, dados, estado_jogo):      # nave, barra de vida e ataques
-    # Boss (visível em PLAYING e WIN_DELAY)
-    if dados["boss"]["ativo"] and (estado_jogo == 'PLAYING' or estado_jogo == 'WIN_DELAY'):
+    # Boss (visível em JOGANDO e VITORIA_ESPERA)
+    if dados["boss"]["ativo"] and (estado_jogo == 'JOGANDO' or estado_jogo == 'VITORIA_ESPERA'):
         # Efeito de pulso (regeneração)
         alpha_boss = 255
         if dados["boss"]["pulsando"]:

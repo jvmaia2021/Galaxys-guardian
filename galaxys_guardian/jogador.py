@@ -17,7 +17,7 @@ def levar_dano(dados):
 
 
 def mover_jogador(dados, estado_jogo):    # setas e WASD, e o limite da tela
-    if estado_jogo == 'PLAYING':  # <--- ESTA É A TRAVA
+    if estado_jogo == 'JOGANDO':  # <--- ESTA É A TRAVA
         teclas = pygame.key.get_pressed()
         v = 8
         if teclas[pygame.K_LEFT] or teclas[pygame.K_a]:  dados["nave_x"] -= v

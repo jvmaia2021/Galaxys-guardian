@@ -57,7 +57,7 @@ dados = reiniciar_jogo()
 dados["fim_timer"] = 0
 lista_estrelas = [{"x": random.randint(0, LARGURA), "y": random.randint(0, ALTURA), "vel": random.randint(1, 3)} for _ in range(50)]
 relogio = pygame.time.Clock()
-estado_jogo = 'START'
+estado_jogo = 'INICIO'
 
 TIMER_ITEM = pygame.USEREVENT + 1
 pygame.time.set_timer(TIMER_ITEM, 10000)
@@ -71,7 +71,7 @@ while True:
         if evento.type == pygame.QUIT:
             pygame.quit()
             sys.exit()
-        if estado_jogo == 'PLAYING':
+        if estado_jogo == 'JOGANDO':
 
 
             if evento.type == TIMER_ITEM:
@@ -86,14 +86,14 @@ while True:
                 atirar(dados, evento)
 
         elif evento.type == pygame.KEYDOWN:
-            if estado_jogo == 'START' and evento.key == pygame.K_SPACE:
+            if estado_jogo == 'INICIO' and evento.key == pygame.K_SPACE:
                 mostrar_carregamento(tela)
                 dados = reiniciar_jogo()
-                estado_jogo = 'PLAYING'
-            elif estado_jogo in ['GAMEOVER', 'WIN']:
-                estado_jogo = 'START'
+                estado_jogo = 'JOGANDO'
+            elif estado_jogo in ['DERROTA', 'VITORIA']:
+                estado_jogo = 'INICIO'
 
-    if estado_jogo in ['PLAYING', 'WIN_DELAY', 'GAMEOVER_DELAY']:
+    if estado_jogo in ['JOGANDO', 'VITORIA_ESPERA', 'DERROTA_ESPERA']:
         # desenha tudo normalmente
         # --- LÓGICA DE MOVIMENTO E JOGO ---
         mover_jogador(dados, estado_jogo)
@@ -120,7 +120,7 @@ while True:
         # Naves Roxas
         atualizar_sentinela(dados, rect_p)
 
-        if estado_jogo == 'PLAYING':
+        if estado_jogo == 'JOGANDO':
             # Naves Roxas (Raras, inclusive no Boss)
             chance_roxa = 0.001 if dados["boss"]["ativo"] else 0.0005
             if random.random() < chance_roxa:
@@ -133,8 +133,8 @@ while True:
         atualizar_nave_mae(dados, dt, rect_p)
 
         # --- LASERS E COLISÕES (SUBSTITUIR AQUI) ---
-        if atualizar_lasers(dados) and estado_jogo == 'PLAYING':
-            estado_jogo = 'WIN_DELAY'
+        if atualizar_lasers(dados) and estado_jogo == 'JOGANDO':
+            estado_jogo = 'VITORIA_ESPERA'
             pygame.time.set_timer(TIMER_ATAQUE_BOSS, 0)
 
             dados["fim_timer"] = 2.5
@@ -148,8 +148,8 @@ while True:
         atualizar_itens(dados, rect_p)
 
 
-        if dados["vidas"] <= 0 and estado_jogo == 'PLAYING':
-            estado_jogo = 'GAMEOVER_DELAY'
+        if dados["vidas"] <= 0 and estado_jogo == 'JOGANDO':
+            estado_jogo = 'DERROTA_ESPERA'
             pygame.time.set_timer(TIMER_ATAQUE_BOSS, 0)
             dados["fim_timer"] = 2.0
 
@@ -183,10 +183,10 @@ while True:
             dados["particulas"].remove(p)
 
     # 3. LÓGICA DO DELAY (CORRIGIDA)
-    if estado_jogo in ['WIN_DELAY', 'GAMEOVER_DELAY']:
+    if estado_jogo in ['VITORIA_ESPERA', 'DERROTA_ESPERA']:
         dados["fim_timer"] -= dt  # SUBTRAI APENAS UMA VEZ!
 
-        if estado_jogo == 'GAMEOVER_DELAY':
+        if estado_jogo == 'DERROTA_ESPERA':
             # Cria partículas brancas na nave
             for _ in range(3):
                 dados["particulas"].append({
@@ -197,7 +197,7 @@ while True:
             # Desenha a nave parada explodindo
             desenhar_triangulo(tela, BRANCO, (dados["nave_x"], dados["nave_y"]), 14, "CIMA")
 
-        elif estado_jogo == 'WIN_DELAY':
+        elif estado_jogo == 'VITORIA_ESPERA':
             # Cria partículas roxas no Boss
             for _ in range(3):
                 dados["particulas"].append({
@@ -210,14 +210,14 @@ while True:
 
         # Muda de estado apenas quando o timer realmente zerar
         if dados["fim_timer"] <= 0:
-            estado_jogo = 'WIN' if estado_jogo == 'WIN_DELAY' else 'GAMEOVER'
+            estado_jogo = 'VITORIA' if estado_jogo == 'VITORIA_ESPERA' else 'DERROTA'
 
-    if estado_jogo == 'PLAYING':
+    if estado_jogo == 'JOGANDO':
         # UI Prioritária
         desenhar_avisos(tela, dados, dt)
 
         # Jogador (Triângulo Centralizado + Auras)
-        # Jogador (visível em PLAYING e GAMEOVER_DELAY)
+        # Jogador (visível em JOGANDO e DERROTA_ESPERA)
         desenhar_jogador(tela, dados, agora)
 
         # Inimigos e Itens
@@ -233,13 +233,13 @@ while True:
         # HUD
         desenhar_painel(tela, dados)
 
-    elif estado_jogo == 'START':
+    elif estado_jogo == 'INICIO':
         desenhar_inicio(tela)
 
-    elif estado_jogo == 'WIN':
+    elif estado_jogo == 'VITORIA':
         desenhar_vitoria(tela, dados)
 
-    elif estado_jogo == 'GAMEOVER':
+    elif estado_jogo == 'DERROTA':
         desenhar_derrota(tela, dados)
 
     pygame.display.flip()
