@@ -31,44 +31,44 @@ def criar_item(dados, emergencia_vida=False):
 
 def atualizar_itens(dados, triangulo_jogador):             # move, confere a batida, apaga
     # Itens
-    for it in dados["itens"][:]:
-        it["y"] += it["velocidade"]
-        if triangulo_jogador.colliderect(pygame.Rect(it["x"], it["y"], 20, 20)):
-            if it["tipo_item"] == "VIDA":
+    for item in dados["itens"][:]:
+        item["y"] += item["velocidade"]
+        if triangulo_jogador.colliderect(pygame.Rect(item["x"], item["y"], 20, 20)):
+            if item["tipo_item"] == "VIDA":
                 dados["vidas"] = min(dados["maximo_vidas"], dados["vidas"] + 1)
-            elif it["tipo_item"] == "TIRO":
+            elif item["tipo_item"] == "TIRO":
                 dados["tiros"] += 15
-            elif it["tipo_item"] == "PONTOS":
+            elif item["tipo_item"] == "PONTOS":
                 dados["pontos"] += 80
-            elif it["tipo_item"] == "ESCUDO":
+            elif item["tipo_item"] == "ESCUDO":
                 dados["escudo"] = min(15, dados["escudo"] + 5)
-            elif it["tipo_item"] == "PLASMA":
+            elif item["tipo_item"] == "PLASMA":
                 dados["plasma_tiros"] = 10
                 dados["mensagem_texto"] = "AMPLIFICADOR DE PLASMA ATIVADO!"
                 dados["mensagem_cor"] = ROSA
                 dados["mensagem_tempo"] = 2.5
 
-            dados["itens"].remove(it)
+            dados["itens"].remove(item)
 
-        elif it["y"] > ALTURA:
-            dados["itens"].remove(it)
+        elif item["y"] > ALTURA:
+            dados["itens"].remove(item)
 
 def desenhar_itens(tela, dados):                # o quadrado colorido com o núcleo branco
-    for it in dados["itens"]:
-        if it["tipo_item"] == "VIDA":
-            c = VERDE
-        elif it["tipo_item"] == "PONTOS":
-            c = AMARELO
-        elif it["tipo_item"] == "ESCUDO":
-            c = LARANJA
-        elif it["tipo_item"] == "TIRO":
-            c = CIANO
-        elif it["tipo_item"] == "PLASMA":
-            c = ROSA
-        pygame.draw.rect(tela, c, (it["x"], it["y"], 20, 20))
+    for item in dados["itens"]:
+        if item["tipo_item"] == "VIDA":
+            cor = VERDE
+        elif item["tipo_item"] == "PONTOS":
+            cor = AMARELO
+        elif item["tipo_item"] == "ESCUDO":
+            cor = LARANJA
+        elif item["tipo_item"] == "TIRO":
+            cor = CIANO
+        elif item["tipo_item"] == "PLASMA":
+            cor = ROSA
+        pygame.draw.rect(tela, cor, (item["x"], item["y"], 20, 20))
         # Núcleo branco central (identidade visual clássica)
         pygame.draw.rect(
             tela,
             BRANCO,
-            (it["x"] + 4, it["y"] + 4, 12, 12)
+            (item["x"] + 4, item["y"] + 4, 12, 12)
         )

@@ -1,7 +1,7 @@
 import pygame
 
 # --- Funções de Desenho ---
-def desenhar_triangulo(surface, cor, centro, tamanho, direcao="CIMA"):
+def desenhar_triangulo(tela, cor, centro, tamanho, direcao="CIMA"):
     x, y = centro
     if direcao == "CIMA":
         coordenadas = [(x, y - tamanho), (x - tamanho, y + tamanho), (x + tamanho, y + tamanho)]
@@ -9,4 +9,4 @@ def desenhar_triangulo(surface, cor, centro, tamanho, direcao="CIMA"):
         coordenadas = [(x + tamanho, y), (x - tamanho, y - tamanho), (x - tamanho, y + tamanho)]
     elif direcao == "ESQUERDA":
         coordenadas = [(x - tamanho, y), (x + tamanho, y - tamanho), (x + tamanho, y + tamanho)]
-    pygame.draw.polygon(surface, cor, coordenadas)
+    pygame.draw.polygon(tela, cor, coordenadas)

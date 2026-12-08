@@ -63,24 +63,24 @@ def gerenciar_fundo_organico(tela):
                     {"x": -80 - (i * 30), "y": lider["y"], "angulo": lider["angulo"], "cor": AZUL, "velocidade": 3, "atraso": True})
             dados_fundo["proximo_surgimento"] = agora + random.randint(10, 20)  # Demora para aparecer de novo
 
-    for patrulheiros_fundo in dados_fundo["naves"][:]:
+    for nave_fundo in dados_fundo["naves"][:]:
         # Movimento com leve curva (ajuste de rota)
-        patrulheiros_fundo["angulo"] += random.uniform(-0.02, 0.02)
-        patrulheiros_fundo["x"] += math.cos(patrulheiros_fundo["angulo"]) * patrulheiros_fundo["velocidade"]
-        patrulheiros_fundo["y"] += math.sin(patrulheiros_fundo["angulo"]) * patrulheiros_fundo["velocidade"]
+        nave_fundo["angulo"] += random.uniform(-0.02, 0.02)
+        nave_fundo["x"] += math.cos(nave_fundo["angulo"]) * nave_fundo["velocidade"]
+        nave_fundo["y"] += math.sin(nave_fundo["angulo"]) * nave_fundo["velocidade"]
 
         # Desenho com rotação (usando math.degrees para converter o ângulo)
         # Como o seu desenhar_triangulo é fixo, podemos usar uma versão simples aqui:
         pontos = [
-            (patrulheiros_fundo["x"] + math.cos(patrulheiros_fundo["angulo"]) * 10, patrulheiros_fundo["y"] + math.sin(patrulheiros_fundo["angulo"]) * 10),
-            (patrulheiros_fundo["x"] + math.cos(patrulheiros_fundo["angulo"] + 2.5) * 7, patrulheiros_fundo["y"] + math.sin(patrulheiros_fundo["angulo"] + 2.5) * 7),
-            (patrulheiros_fundo["x"] + math.cos(patrulheiros_fundo["angulo"] - 2.5) * 7, patrulheiros_fundo["y"] + math.sin(patrulheiros_fundo["angulo"] - 2.5) * 7)
+            (nave_fundo["x"] + math.cos(nave_fundo["angulo"]) * 10, nave_fundo["y"] + math.sin(nave_fundo["angulo"]) * 10),
+            (nave_fundo["x"] + math.cos(nave_fundo["angulo"] + 2.5) * 7, nave_fundo["y"] + math.sin(nave_fundo["angulo"] + 2.5) * 7),
+            (nave_fundo["x"] + math.cos(nave_fundo["angulo"] - 2.5) * 7, nave_fundo["y"] + math.sin(nave_fundo["angulo"] - 2.5) * 7)
         ]
-        pygame.draw.polygon(tela, patrulheiros_fundo["cor"], pontos)
+        pygame.draw.polygon(tela, nave_fundo["cor"], pontos)
 
         # Remove apenas se sair muito da tela
-        if patrulheiros_fundo["x"] > LARGURA + 200 or patrulheiros_fundo["x"] < -200 or patrulheiros_fundo["y"] > ALTURA + 200 or patrulheiros_fundo["y"] < -200:
-            dados_fundo["naves"].remove(patrulheiros_fundo)
+        if nave_fundo["x"] > LARGURA + 200 or nave_fundo["x"] < -200 or nave_fundo["y"] > ALTURA + 200 or nave_fundo["y"] < -200:
+            dados_fundo["naves"].remove(nave_fundo)
 
 
 def mostrar_carregamento(tela):
@@ -105,33 +105,33 @@ def mostrar_carregamento(tela):
 
         gerenciar_fundo_organico(tela)
 
-        larg_b, alt_b = 300, 20
-        x_b, y_b = LARGURA // 2 - larg_b // 2, ALTURA // 2
-        pygame.draw.rect(tela, BRANCO, (x_b, y_b, larg_b, alt_b), 2)
-        pygame.draw.rect(tela, VERDE, (x_b + 2, y_b + 2, min(progresso, 100) * 2.96, alt_b - 4))
+        largura_barra, altura_barra = 300, 20
+        barra_x, barra_y = LARGURA // 2 - largura_barra // 2, ALTURA // 2
+        pygame.draw.rect(tela, BRANCO, (barra_x, barra_y, largura_barra, altura_barra), 2)
+        pygame.draw.rect(tela, VERDE, (barra_x + 2, barra_y + 2, min(progresso, 100) * 2.96, altura_barra - 4))
 
-        for e in estrelas_carregamento:
-            e["y"] += e["velocidade"]
-            if e["y"] > ALTURA:
-                e["y"] = 0
-                e["x"] = random.randint(0, LARGURA)
-            pygame.draw.circle(tela, BRANCO, (e["x"], e["y"]), 1)
+        for estrela in estrelas_carregamento:
+            estrela["y"] += estrela["velocidade"]
+            if estrela["y"] > ALTURA:
+                estrela["y"] = 0
+                estrela["x"] = random.randint(0, LARGURA)
+            pygame.draw.circle(tela, BRANCO, (estrela["x"], estrela["y"]), 1)
 
         if progresso < 100:
-            txt = fonte_media.render("RECALIBRANDO SISTEMAS...", True, BRANCO)
+            texto_status = fonte_media.render("RECALIBRANDO SISTEMAS...", True, BRANCO)
             progresso += 0.6
         else:
-            txt = fonte_media.render("DECOLAGEM AUTORIZADA!", True, VERDE)
-            txt_k = fonte_pequena.render("PRESSIONE QUALQUER TECLA", True, BRANCO)
-            tela.blit(txt_k, (LARGURA // 2 - txt_k.get_width() // 2, y_b + 80))
+            texto_status = fonte_media.render("DECOLAGEM AUTORIZADA!", True, VERDE)
+            texto_tecla = fonte_pequena.render("PRESSIONE QUALQUER TECLA", True, BRANCO)
+            tela.blit(texto_tecla, (LARGURA // 2 - texto_tecla.get_width() // 2, barra_y + 80))
             # Trocar dica a cada 5 segundos após carregar
             if tempo_atual - ultimo_troca_dica >= 3:
                 dica = random.choice(DICAS)
                 ultimo_troca_dica = tempo_atual
 
-        tela.blit(txt, (LARGURA // 2 - txt.get_width() // 2, y_b - 50))
-        txt_d = fonte_pequena.render(dica, True, AMARELO)
-        tela.blit(txt_d, (LARGURA // 2 - txt_d.get_width() // 2, y_b + 40))
+        tela.blit(texto_status, (LARGURA // 2 - texto_status.get_width() // 2, barra_y - 50))
+        texto_dica = fonte_pequena.render(dica, True, AMARELO)
+        tela.blit(texto_dica, (LARGURA // 2 - texto_dica.get_width() // 2, barra_y + 40))
         pygame.display.flip()
         relogio_carregamento.tick(60)
 
@@ -188,19 +188,19 @@ def desenhar_painel(tela, dados):
     tela.blit(fonte_pequena.render(f"FASE: {dados['fase']}", True, BRANCO), (LARGURA - 110, 15))
 
 def desenhar_avisos(tela, dados, delta_tempo):
-    mensagem, cor_m = None, BRANCO
+    mensagem, cor_mensagem = None, BRANCO
     if dados["vidas"] <= 2:
-        mensagem, cor_m = "! PRIORIDADE: ESTADO CRÍTICO DE VIDA !", VERDE
+        mensagem, cor_mensagem = "! PRIORIDADE: ESTADO CRÍTICO DE VIDA !", VERDE
     elif dados["estado_jogador"] == "PENALIZADO":
-        mensagem, cor_m = "!!! SISTEMAS DE ARMAS DESATIVADOS !!!", VERMELHO
+        mensagem, cor_mensagem = "!!! SISTEMAS DE ARMAS DESATIVADOS !!!", VERMELHO
     elif dados["estado_jogador"] == "REATIVANDO":
-        mensagem, cor_m = "REATIVANDO SISTEMAS...", CIANO
+        mensagem, cor_mensagem = "REATIVANDO SISTEMAS...", CIANO
     elif dados["fase"] >= 9:
-        mensagem, cor_m = "ALERTA: RASTRO DA NAVE MÃE DETECTADO!", VERMELHO
+        mensagem, cor_mensagem = "ALERTA: RASTRO DA NAVE MÃE DETECTADO!", VERMELHO
     elif dados["tempo_zona"] >= 2:
-        mensagem, cor_m = "AVISO: VOCÊ ESTÁ NA ZONA DE CONFORTO!", AMARELO
+        mensagem, cor_mensagem = "AVISO: VOCÊ ESTÁ NA ZONA DE CONFORTO!", AMARELO
     if mensagem:
-        texto = fonte_pequena.render(mensagem, True, cor_m)
+        texto = fonte_pequena.render(mensagem, True, cor_mensagem)
         tela.blit(texto, (LARGURA // 2 - texto.get_width() // 2, 25))
     if dados["mensagem_tempo"] > 0:
         dados["mensagem_tempo"] -= delta_tempo
@@ -209,8 +209,8 @@ def desenhar_avisos(tela, dados, delta_tempo):
 
     # Linha da Zona de Conforto (independente de avisos)
     if dados["tempo_zona"] >= 2:
-        alpha = int(80 + 60 * math.sin(time.time() * 3))
-        s = pygame.Surface((LARGURA, 2))
-        s.set_alpha(alpha)
-        s.fill(AMARELO)
-        tela.blit(s, (0, dados["zona_y_limite"]))
+        transparencia = int(80 + 60 * math.sin(time.time() * 3))
+        superficie_linha = pygame.Surface((LARGURA, 2))
+        superficie_linha.set_alpha(transparencia)
+        superficie_linha.fill(AMARELO)
+        tela.blit(superficie_linha, (0, dados["zona_y_limite"]))

@@ -61,9 +61,9 @@ def atualizar_lasers(dados):          # devolve True se o Boss foi destruído
 
         # 3. Colisão com Naves Azuis
         if not acertou:
-            for patrulheiros in dados["patrulheiros"][:]:
-                if retangulo_laser.colliderect(pygame.Rect(patrulheiros["x"] - 15, patrulheiros["y"] - 15, 30, 30)):
-                    dados["patrulheiros"].remove(patrulheiros)
+            for patrulheiro in dados["patrulheiros"][:]:
+                if retangulo_laser.colliderect(pygame.Rect(patrulheiro["x"] - 15, patrulheiro["y"] - 15, 30, 30)):
+                    dados["patrulheiros"].remove(patrulheiro)
                     dados["pontos"] += 40 if laser.get("plasma", False) else 20
                     acertou = True
                     break

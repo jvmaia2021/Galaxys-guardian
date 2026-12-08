@@ -19,11 +19,11 @@ def levar_dano(dados):
 def mover_jogador(dados, estado_jogo):    # setas e WASD, e o limite da tela
     if estado_jogo == 'JOGANDO':  # <--- ESTA É A TRAVA
         teclas = pygame.key.get_pressed()
-        v = 8
-        if teclas[pygame.K_LEFT] or teclas[pygame.K_a]:  dados["nave_x"] -= v
-        if teclas[pygame.K_RIGHT] or teclas[pygame.K_d]: dados["nave_x"] += v
-        if teclas[pygame.K_UP] or teclas[pygame.K_w]:    dados["nave_y"] -= v
-        if teclas[pygame.K_DOWN] or teclas[pygame.K_s]:  dados["nave_y"] += v
+        velocidade = 8
+        if teclas[pygame.K_LEFT] or teclas[pygame.K_a]:  dados["nave_x"] -= velocidade
+        if teclas[pygame.K_RIGHT] or teclas[pygame.K_d]: dados["nave_x"] += velocidade
+        if teclas[pygame.K_UP] or teclas[pygame.K_w]:    dados["nave_y"] -= velocidade
+        if teclas[pygame.K_DOWN] or teclas[pygame.K_s]:  dados["nave_y"] += velocidade
 
         # Mantenha o limite da tela e a lógica da zona de conforto aqui dentro também!
         dados["nave_x"] = max(20, min(LARGURA - 20, dados["nave_x"]))

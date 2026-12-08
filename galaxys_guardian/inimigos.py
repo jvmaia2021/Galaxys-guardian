@@ -50,43 +50,43 @@ def atualizar_patrulheiro(dados, triangulo_jogador):
     if dados["fase"] >= 2 and not dados["nave_mae"]["ativo"] and len(dados["patrulheiros"]) < 3:
         if random.random() < 0.01: dados["patrulheiros"].append(criar_patrulheiro(dados["fase"]))
 
-    for n in dados["patrulheiros"][:]:
-        n["x"] += n["velocidade_x"]
-        diff_y = dados["nave_y"] - n["y"]
-        if abs(diff_y) > 5: n["y"] += (1.5 + (dados["fase"] * 0.2)) if diff_y > 0 else -(
+    for patrulheiro in dados["patrulheiros"][:]:
+        patrulheiro["x"] += patrulheiro["velocidade_x"]
+        diferenca_y = dados["nave_y"] - patrulheiro["y"]
+        if abs(diferenca_y) > 5: patrulheiro["y"] += (1.5 + (dados["fase"] * 0.2)) if diferenca_y > 0 else -(
                 1.5 + (dados["fase"] * 0.2))
-        if triangulo_jogador.colliderect(pygame.Rect(n["x"] - 15, n["y"] - 15, 30, 30)):
+        if triangulo_jogador.colliderect(pygame.Rect(patrulheiro["x"] - 15, patrulheiro["y"] - 15, 30, 30)):
             levar_dano(dados)
-            dados["patrulheiros"].remove(n)
-        elif n["x"] > LARGURA + 150 or n["x"] < -150:
-            dados["patrulheiros"].remove(n)
+            dados["patrulheiros"].remove(patrulheiro)
+        elif patrulheiro["x"] > LARGURA + 150 or patrulheiro["x"] < -150:
+            dados["patrulheiros"].remove(patrulheiro)
 
 def atualizar_sentinela(dados, triangulo_jogador):
-    for r in dados["sentinelas"][:]:
+    for sentinela in dados["sentinelas"][:]:
         dx = 0
-        dy = r["velocidade_y"]
+        dy = sentinela["velocidade_y"]
 
         # Movimento descendente
-        r["y"] += dy
+        sentinela["y"] += dy
 
         # Perseguição horizontal suave
-        diff_x = dados["nave_x"] - r["x"]
-        if abs(diff_x) > 5:
-            dx = 1 if diff_x > 0 else -1
-            r["x"] += dx
+        diferenca_x = dados["nave_x"] - sentinela["x"]
+        if abs(diferenca_x) > 5:
+            dx = 1 if diferenca_x > 0 else -1
+            sentinela["x"] += dx
 
         # Guarda a direção para o desenho
-        r["dx"] = dx
-        r["dy"] = dy
+        sentinela["dx"] = dx
+        sentinela["dy"] = dy
 
         # Colisão com o jogador
-        if triangulo_jogador.colliderect(pygame.Rect(r["x"] - 12, r["y"] - 12, 24, 24)):
+        if triangulo_jogador.colliderect(pygame.Rect(sentinela["x"] - 12, sentinela["y"] - 12, 24, 24)):
             dados["tiros"] = max(0, dados["tiros"] - 15)
-            dados["sentinelas"].remove(r)
+            dados["sentinelas"].remove(sentinela)
 
         # Saiu da tela
-        elif r["y"] > ALTURA + 40:
-            dados["sentinelas"].remove(r)
+        elif sentinela["y"] > ALTURA + 40:
+            dados["sentinelas"].remove(sentinela)
 
 def atualizar_nave_mae(dados, delta_tempo, triangulo_jogador):
     if dados["nave_mae"]["ativo"]:
@@ -137,18 +137,18 @@ def desenhar_inimigos(tela, dados):  # asteroides, azuis e roxas
     for asteroide in dados["asteroides"]:
         pygame.draw.rect(tela, VERMELHO, (asteroide["x"], asteroide["y"], asteroide["tamanho"], asteroide["tamanho"]))
         pygame.draw.rect(tela, BRANCO, (asteroide["x"], asteroide["y"], asteroide["tamanho"], asteroide["tamanho"]), 1)
-    for n in dados["patrulheiros"]:
-        desenhar_triangulo(tela, AZUL, (n["x"], n["y"]), 15, "DIREITA" if n["direcao"] == 1 else "ESQUERDA")
-    for r in dados["sentinelas"]:
+    for patrulheiro in dados["patrulheiros"]:
+        desenhar_triangulo(tela, AZUL, (patrulheiro["x"], patrulheiro["y"]), 15, "DIREITA" if patrulheiro["direcao"] == 1 else "ESQUERDA")
+    for sentinela in dados["sentinelas"]:
         # Decide a direção visual com base no movimento
-        if abs(r.get("dx", 0)) > abs(r.get("dy", 1)):
-            direcao = "DIREITA" if r.get("dx", 0) > 0 else "ESQUERDA"
+        if abs(sentinela.get("dx", 0)) > abs(sentinela.get("dy", 1)):
+            direcao = "DIREITA" if sentinela.get("dx", 0) > 0 else "ESQUERDA"
         else:
             direcao = "CIMA"
         desenhar_triangulo(
             tela,
             ROXO,
-            (int(r["x"]), int(r["y"])),
+            (int(sentinela["x"]), int(sentinela["y"])),
             12,
             direcao
         )
@@ -157,14 +157,14 @@ def desenhar_nave_mae(tela, dados, estado_jogo):      # nave, barra de vida e at
     # Boss (visível em JOGANDO e VITORIA_ESPERA)
     if dados["nave_mae"]["ativo"] and (estado_jogo == 'JOGANDO' or estado_jogo == 'VITORIA_ESPERA'):
         # Efeito de pulso (regeneração)
-        alpha_nave_mae = 255
+        transparencia_nave_mae = 255
         if dados["nave_mae"]["pulsando"]:
-            alpha_nave_mae = int(200 + 55 * math.sin(time.time() * 8))
+            transparencia_nave_mae = int(200 + 55 * math.sin(time.time() * 8))
 
-        nave_mae_surface = pygame.Surface((100, 100))
-        nave_mae_surface.set_alpha(alpha_nave_mae)
-        nave_mae_surface.fill(ROXO)
-        tela.blit(nave_mae_surface, (dados["nave_mae"]["x"], dados["nave_mae"]["y"]))
+        nave_mae_superficie = pygame.Surface((100, 100))
+        nave_mae_superficie.set_alpha(transparencia_nave_mae)
+        nave_mae_superficie.fill(ROXO)
+        tela.blit(nave_mae_superficie, (dados["nave_mae"]["x"], dados["nave_mae"]["y"]))
 
         if not dados["nave_mae"]["nucleo_quebrado"]:
             pygame.draw.rect(
@@ -186,4 +186,4 @@ def desenhar_nave_mae(tela, dados, estado_jogo):      # nave, barra de vida e at
             VERDE,
             (barra_x, barra_y, largura_total * (dados["nave_mae"]["vida"] / dados["nave_mae"]["maximo_vidas"]), 8)
         )
-        for a in dados["ataques_nave_mae"]: pygame.draw.circle(tela, VERMELHO, (int(a["x"]), int(a["y"])), 7)
+        for ataque in dados["ataques_nave_mae"]: pygame.draw.circle(tela, VERMELHO, (int(ataque["x"]), int(ataque["y"])), 7)
