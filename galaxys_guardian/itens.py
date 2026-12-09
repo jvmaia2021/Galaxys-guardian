@@ -1,3 +1,5 @@
+"""Define regras configuraçções e comportamentos dos itens do jogo"""
+
 import random
 
 import pygame
@@ -6,14 +8,13 @@ from config import LARGURA, ALTURA
 from config import BRANCO, AMARELO, VERDE, CIANO, LARANJA, ROSA
 
 def criar_item(dados, emergencia_vida=False):
-    # 1. Se for emergência (vidas <= 2), prioridade total para Vida
+    """Define regras de surgimento dos itens e retorna o item criado"""
+
     if emergencia_vida:
         return {"x": random.randint(50, LARGURA - 50), "y": -50, "velocidade": 4, "tipo_item": "VIDA"}
 
-    # 2. Criamos a lista de possibilidades (opcoes)
-    opcoes = ["PONTOS", "TIRO"]  # Itens que sempre podem cair
+    opcoes = ["PONTOS", "TIRO"]
 
-    # 3. Adicionamos os outros APENAS se não estiverem lotados
     if dados["vidas"] < dados["maximo_vidas"]:
         opcoes.append("VIDA")
 
@@ -23,25 +24,29 @@ def criar_item(dados, emergencia_vida=False):
     if dados["plasma_tiros"] < 10:
         opcoes.append("PLASMA")
 
-    # 4. Sorteia um dos itens permitidos
     tipo_item = random.choice(opcoes)
 
     return {"x": random.randint(50, LARGURA - 50), "y": -50, "velocidade": 4, "tipo_item": tipo_item}
 
 
-def atualizar_itens(dados, retangulo_jogador):             # move, confere a batida, apaga
-    # Itens
+def atualizar_itens(dados, retangulo_jogador):
+    """define regras de comportamento e colisão dos itens"""
+
     for item in dados["itens"][:]:
         item["y"] += item["velocidade"]
         if retangulo_jogador.colliderect(pygame.Rect(item["x"], item["y"], 20, 20)):
             if item["tipo_item"] == "VIDA":
                 dados["vidas"] = min(dados["maximo_vidas"], dados["vidas"] + 1)
+
             elif item["tipo_item"] == "TIRO":
                 dados["tiros"] += 15
+
             elif item["tipo_item"] == "PONTOS":
                 dados["pontos"] += 80
+
             elif item["tipo_item"] == "ESCUDO":
                 dados["escudo"] = min(15, dados["escudo"] + 5)
+
             elif item["tipo_item"] == "PLASMA":
                 dados["plasma_tiros"] = 10
                 dados["mensagem_texto"] = "AMPLIFICADOR DE PLASMA ATIVADO!"
@@ -53,20 +58,26 @@ def atualizar_itens(dados, retangulo_jogador):             # move, confere a bat
         elif item["y"] > ALTURA:
             dados["itens"].remove(item)
 
-def desenhar_itens(tela, dados):                # o quadrado colorido com o núcleo branco
+def desenhar_itens(tela, dados):
+    """Desenha itens de acordo com sua categoria"""
+
     for item in dados["itens"]:
         if item["tipo_item"] == "VIDA":
             cor = VERDE
+
         elif item["tipo_item"] == "PONTOS":
             cor = AMARELO
+
         elif item["tipo_item"] == "ESCUDO":
             cor = LARANJA
+
         elif item["tipo_item"] == "TIRO":
             cor = CIANO
+
         elif item["tipo_item"] == "PLASMA":
             cor = ROSA
+
         pygame.draw.rect(tela, cor, (item["x"], item["y"], 20, 20))
-        # Núcleo branco central (identidade visual clássica)
         pygame.draw.rect(
             tela,
             BRANCO,

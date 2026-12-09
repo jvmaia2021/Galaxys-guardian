@@ -1,8 +1,10 @@
-# --- Versão do Jogo ---
+"""Concentra as constantes que funcionam como configurações para todo o jogo"""
+
+# --- Versão do jogo ---
 VERSAO = "26.1.1-beta"
 TITULO = f"Galaxy's Guardian: versão {VERSAO}"
 
-# --- Proporções ---
+# --- Proporções de tela ---
 LARGURA = 800
 ALTURA = 600
 
