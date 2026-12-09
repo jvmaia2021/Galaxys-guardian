@@ -1,3 +1,5 @@
+"""Configurações e funções das telas de fundo, carregamento e mensagens"""
+
 import sys
 import random
 import time
@@ -9,7 +11,7 @@ pygame.font.init()
 from config import ALTURA, LARGURA, VERSAO
 from config import BRANCO, PRETO, VERDE, AMARELO, CIANO, VERMELHO, LARANJA, AZUL
 
-# --- Fontes ---
+# --- Configurações e Dicas ---
 fonte_pequena = pygame.font.SysFont("arial", 22, bold=True)
 fonte_media = pygame.font.SysFont("arial", 35, bold=True)
 fonte_grande = pygame.font.SysFont("arial", 60, bold=True)
@@ -49,62 +51,64 @@ DICAS = [
     "Naves azuis podem mudar de nome em breve!",
     "O espaço aqui parece tão vazio, alguém deveria mudar isso..."
 ]
+
+# --- Funções ---
 def gerenciar_fundo_organico(tela):
+    """Gerencia o fundo das telas e define movimento de naves de ambientação"""
+
     agora = time.time()
-    # Spawn controlado: chance baixa e respeitando tempo
     if agora > dados_fundo["proximo_surgimento"] and len(dados_fundo["naves"]) == 0:
         if random.random() < 0.05:
-            # Cria a branca (líder)
             lider = {"x": -50, "y": random.randint(100, 500), "angulo": random.uniform(-0.5, 0.5), "cor": BRANCO, "velocidade": 3}
+
             dados_fundo["naves"].append(lider)
-            # Cria 1 ou 2 azuis seguindo
+
             for i in range(random.randint(1, 2)):
                 dados_fundo["naves"].append(
                     {"x": -80 - (i * 30), "y": lider["y"], "angulo": lider["angulo"], "cor": AZUL, "velocidade": 3, "atraso": True})
+
             dados_fundo["proximo_surgimento"] = agora + random.randint(10, 20)  # Demora para aparecer de novo
 
     for nave_fundo in dados_fundo["naves"][:]:
-        # Movimento com leve curva (ajuste de rota)
         nave_fundo["angulo"] += random.uniform(-0.02, 0.02)
         nave_fundo["x"] += math.cos(nave_fundo["angulo"]) * nave_fundo["velocidade"]
         nave_fundo["y"] += math.sin(nave_fundo["angulo"]) * nave_fundo["velocidade"]
-
-        # Desenho com rotação (usando math.degrees para converter o ângulo)
-        # Como o seu desenhar_triangulo é fixo, podemos usar uma versão simples aqui:
         pontos = [
             (nave_fundo["x"] + math.cos(nave_fundo["angulo"]) * 10, nave_fundo["y"] + math.sin(nave_fundo["angulo"]) * 10),
             (nave_fundo["x"] + math.cos(nave_fundo["angulo"] + 2.5) * 7, nave_fundo["y"] + math.sin(nave_fundo["angulo"] + 2.5) * 7),
             (nave_fundo["x"] + math.cos(nave_fundo["angulo"] - 2.5) * 7, nave_fundo["y"] + math.sin(nave_fundo["angulo"] - 2.5) * 7)
         ]
+
         pygame.draw.polygon(tela, nave_fundo["cor"], pontos)
 
-        # Remove apenas se sair muito da tela
         if nave_fundo["x"] > LARGURA + 200 or nave_fundo["x"] < -200 or nave_fundo["y"] > ALTURA + 200 or nave_fundo["y"] < -200:
             dados_fundo["naves"].remove(nave_fundo)
 
 
 def mostrar_carregamento(tela):
+    """Define o Layout da tela de carregamento"""
+
     relogio_carregamento = pygame.time.Clock()
     estrelas_carregamento = [
         {"x": random.randint(0, LARGURA), "y": random.randint(0, ALTURA), "velocidade": random.randint(1, 3)}
         for _ in range(40)
     ]
-    dica = random.choice(DICAS)  # INICIALIZAR AQUI
-    ultimo_troca_dica = time.time()  # INICIALIZAR AQUI
+    dica = random.choice(DICAS)
+    ultimo_troca_dica = time.time()
     progresso = 0
     esperando = True
+
     while esperando:
-        tempo_atual = time.time()  # MOVER PARA DENTRO DO LOOP
+        tempo_atual = time.time()
         for evento in pygame.event.get():
             if evento.type == pygame.QUIT:
                 pygame.quit()
                 sys.exit()
+
             if progresso >= 100 and evento.type == pygame.KEYDOWN: esperando = False
 
         tela.fill(PRETO)
-
         gerenciar_fundo_organico(tela)
-
         largura_barra, altura_barra = 300, 20
         barra_x, barra_y = LARGURA // 2 - largura_barra // 2, ALTURA // 2
         pygame.draw.rect(tela, BRANCO, (barra_x, barra_y, largura_barra, altura_barra), 2)
@@ -115,16 +119,26 @@ def mostrar_carregamento(tela):
             if estrela["y"] > ALTURA:
                 estrela["y"] = 0
                 estrela["x"] = random.randint(0, LARGURA)
+
             pygame.draw.circle(tela, BRANCO, (estrela["x"], estrela["y"]), 1)
 
         if progresso < 100:
-            texto_status = fonte_media.render("RECALIBRANDO SISTEMAS...", True, BRANCO)
+            texto_status = fonte_media.render(
+                "RECALIBRANDO SISTEMAS...",
+                True, BRANCO
+            )
             progresso += 0.6
+
         else:
-            texto_status = fonte_media.render("DECOLAGEM AUTORIZADA!", True, VERDE)
-            texto_tecla = fonte_pequena.render("PRESSIONE QUALQUER TECLA", True, BRANCO)
+            texto_status = fonte_media.render(
+                "DECOLAGEM AUTORIZADA!",
+                True, VERDE
+            )
+            texto_tecla = fonte_pequena.render(
+                "PRESSIONE QUALQUER TECLA",
+                True, BRANCO
+            )
             tela.blit(texto_tecla, (LARGURA // 2 - texto_tecla.get_width() // 2, barra_y + 80))
-            # Trocar dica a cada 5 segundos após carregar
             if tempo_atual - ultimo_troca_dica >= 3:
                 dica = random.choice(DICAS)
                 ultimo_troca_dica = tempo_atual
@@ -136,12 +150,22 @@ def mostrar_carregamento(tela):
         relogio_carregamento.tick(60)
 
 def desenhar_inicio(tela):
-    titulo = fonte_grande.render("GALAXY'S GUARDIAN", True, BRANCO)
+    """Define o layout da tela de inicio"""
+
+    titulo = fonte_grande.render(
+        "GALAXY'S GUARDIAN",
+        True, BRANCO
+    )
     tela.blit(titulo, (LARGURA // 2 - titulo.get_width() // 2, 220))
-    subtitulo = fonte_pequena.render("PRESSIONE ESPAÇO PARA INICIAR", True, AMARELO)
+    subtitulo = fonte_pequena.render(
+        "PRESSIONE ESPAÇO PARA INICIAR",
+        True, AMARELO
+    )
     tela.blit(subtitulo, (LARGURA // 2 - subtitulo.get_width() // 2, 320))
 
 def desenhar_vitoria(tela, dados):
+    """Define o Layout da tela de vitória"""
+
     titulo = fonte_grande.render("VITÓRIA!", True, VERDE)
     tela.blit(titulo, (LARGURA // 2 - titulo.get_width() // 2, 130))
     subtitulo = fonte_media.render(
@@ -159,55 +183,108 @@ def desenhar_vitoria(tela, dados):
         True, AMARELO
     )
     tela.blit(texto_mensagem_dois, (LARGURA // 2 - texto_mensagem_dois.get_width() // 2, 280))
-    texto_pontos = fonte_pequena.render(f"PONTUAÇÃO FINAL: {int(dados['pontos'])}", True, BRANCO)
+    texto_pontos = fonte_pequena.render(
+        f"PONTUAÇÃO FINAL: {int(dados['pontos'])}",
+        True, BRANCO
+    )
     tela.blit(texto_pontos, (LARGURA // 2 - texto_pontos.get_width() // 2, 330))
-    texto_voltar = fonte_pequena.render("PRESSIONE QUALQUER TECLA PARA VOLTAR AO INÍCIO", True, CIANO)
+    texto_voltar = fonte_pequena.render(
+        "PRESSIONE QUALQUER TECLA PARA VOLTAR AO INÍCIO",
+        True, CIANO
+    )
     tela.blit(texto_voltar, (LARGURA // 2 - texto_voltar.get_width() // 2, 390))
 
 def desenhar_derrota(tela, dados):
-    titulo = fonte_grande.render("MISSÃO FRACASSADA", True, VERMELHO)
+    """Define o Layout da tela de derrota"""
+
+    titulo = fonte_grande.render(
+        "MISSÃO FRACASSADA",
+        True, VERMELHO
+    )
     tela.blit(titulo, (LARGURA // 2 - titulo.get_width() // 2, 150))
-    subtitulo = fonte_media.render("Hoje não foi um bom dia para os", True, BRANCO)
+    subtitulo = fonte_media.render(
+        "Hoje não foi um bom dia para os",
+        True, BRANCO
+    )
     tela.blit(subtitulo, (LARGURA // 2 - subtitulo.get_width() // 2, 230))
-    texto_nome = fonte_media.render("Guardiões da Galáxia.", True, BRANCO)
+    texto_nome = fonte_media.render(
+        "Guardiões da Galáxia.",
+        True, BRANCO
+    )
     tela.blit(texto_nome, (LARGURA // 2 - texto_nome.get_width() // 2, 270))
-    texto_mensagem_um = fonte_pequena.render("Mas não desista. Retorne à sua nave", True, BRANCO)
+    texto_mensagem_um = fonte_pequena.render(
+        "Mas não desista. Retorne à sua nave",
+        True, BRANCO
+    )
     tela.blit(texto_mensagem_um, (LARGURA // 2 - texto_mensagem_um.get_width() // 2, 320))
-    texto_mensagem_dois = fonte_pequena.render("e tente novamente.", True, BRANCO)
+    texto_mensagem_dois = fonte_pequena.render(
+        "e tente novamente.",
+        True, BRANCO
+    )
     tela.blit(texto_mensagem_dois, (LARGURA // 2 - texto_mensagem_dois.get_width() // 2, 350))
-    texto_pontos = fonte_pequena.render(f"PONTUAÇÃO FINAL: {int(dados['pontos'])}", True, VERMELHO)
+    texto_pontos = fonte_pequena.render(
+        f"PONTUAÇÃO FINAL: {int(dados['pontos'])}",
+        True, VERMELHO
+    )
     tela.blit(texto_pontos, (LARGURA // 2 - texto_pontos.get_width() // 2, 400))
-    texto_voltar = fonte_pequena.render("PRESSIONE QUALQUER TECLA PARA RECOMEÇAR", True, AMARELO)
+    texto_voltar = fonte_pequena.render(
+        "PRESSIONE QUALQUER TECLA PARA RECOMEÇAR",
+        True, AMARELO
+    )
     tela.blit(texto_voltar, (LARGURA // 2 - texto_voltar.get_width() // 2, 450))
 
 def desenhar_painel(tela, dados):
-    tela.blit(fonte_pequena.render(f"PONTOS: {int(dados['pontos'])}", True, AMARELO), (15, 15))
-    tela.blit(fonte_pequena.render(f"VIDAS: {dados['vidas']}", True, VERDE), (15, 45))
-    tela.blit(fonte_pequena.render(f"LASER: {dados['tiros']}", True, CIANO), (15, 75))
-    if dados["escudo"] > 0: tela.blit(fonte_pequena.render(f"ESCUDO: {dados['escudo']}", True, LARANJA), (15, 105))
-    tela.blit(fonte_pequena.render(f"FASE: {dados['fase']}", True, BRANCO), (LARGURA - 110, 15))
+    """Desenha o painel com as informações da partida durande o jogo"""
+
+    tela.blit(fonte_pequena.render(
+        f"PONTOS: {int(dados['pontos'])}",
+        True, AMARELO), (15, 15)
+    )
+    tela.blit(fonte_pequena.render(
+        f"VIDAS: {dados['vidas']}",
+        True, VERDE), (15, 45)
+    )
+    tela.blit(fonte_pequena.render(
+        f"LASER: {dados['tiros']}",
+        True, CIANO), (15, 75)
+    )
+    if dados["escudo"] > 0: tela.blit(fonte_pequena.render(
+        f"ESCUDO: {dados['escudo']}",
+        True, LARANJA), (15, 105)
+    )
+    tela.blit(fonte_pequena.render(
+        f"FASE: {dados['fase']}",
+        True, BRANCO), (LARGURA - 110, 15)
+    )
 
 def desenhar_avisos(tela, dados, delta_tempo):
+    """Gerencia e desenha todos os avisos durante a partida"""
+
     mensagem, cor_mensagem = None, BRANCO
     if dados["vidas"] <= 2:
         mensagem, cor_mensagem = "! PRIORIDADE: ESTADO CRÍTICO DE VIDA !", VERDE
+
     elif dados["estado_jogador"] == "PENALIZADO":
         mensagem, cor_mensagem = "!!! SISTEMAS DE ARMAS DESATIVADOS !!!", VERMELHO
+
     elif dados["estado_jogador"] == "REATIVANDO":
         mensagem, cor_mensagem = "REATIVANDO SISTEMAS...", CIANO
+
     elif dados["fase"] >= 9:
         mensagem, cor_mensagem = "ALERTA: RASTRO DA NAVE MÃE DETECTADO!", VERMELHO
+
     elif dados["tempo_zona"] >= 2:
         mensagem, cor_mensagem = "AVISO: VOCÊ ESTÁ NA ZONA DE CONFORTO!", AMARELO
+
     if mensagem:
         texto = fonte_pequena.render(mensagem, True, cor_mensagem)
         tela.blit(texto, (LARGURA // 2 - texto.get_width() // 2, 25))
+
     if dados["mensagem_tempo"] > 0:
         dados["mensagem_tempo"] -= delta_tempo
         texto = fonte_pequena.render(dados["mensagem_texto"], True, dados["mensagem_cor"])
         tela.blit(texto, (LARGURA // 2 - texto.get_width() // 2, 55))
 
-    # Linha da Zona de Conforto (independente de avisos)
     if dados["tempo_zona"] >= 2:
         transparencia = int(80 + 60 * math.sin(time.time() * 3))
         superficie_linha = pygame.Surface((LARGURA, 2))
