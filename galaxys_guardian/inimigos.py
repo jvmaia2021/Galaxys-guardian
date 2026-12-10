@@ -1,6 +1,5 @@
 """Agrupa as funções que controlam comportamento dos inimigos"""
 
-
 import random
 import time
 import math
@@ -13,7 +12,7 @@ from efeitos import desenhar_triangulo
 from jogador import levar_dano
 
 def criar_asteroide(fase=1):
-
+    """Define tamanho e velocidade dos asteroides, retorna o asteroide com suas caracteristicas especificas"""
 
     velocidade_progressiva = 4 + (fase * 0.8)
     variacao_tamanho = random.randint(0, 7)
@@ -24,7 +23,8 @@ def criar_asteroide(fase=1):
 
 
 def criar_patrulheiro(fase=1):
-
+    """Define direção e altura de surgimento dos patrulherios pelas laterais,
+    retorna o patrulheiro com suas caracteristicas"""
 
     direcao = random.choice([1, -1])
     x_inicial = -100 if direcao == 1 else LARGURA + 100
@@ -37,7 +37,7 @@ def criar_patrulheiro(fase=1):
 
 
 def criar_sentinela(fase=1):
-
+    """Define a velocidade dos sentinelas e retorna o sentinela com suas caracteristicas"""
 
     velocidade_progressiva = 2 + (fase * 0.17)
 
@@ -49,7 +49,8 @@ def criar_sentinela(fase=1):
     }
 
 def atualizar_asteroides(dados, retangulo_jogador):
-
+    """Atualiza a posição dos asteroides, verifica colisões com o jogador e
+recria os asteroides que saem da tela."""
 
     if not dados["nave_mae"]["ativo"]:
         for asteroide in dados["asteroides"]:
@@ -61,7 +62,8 @@ def atualizar_asteroides(dados, retangulo_jogador):
                 asteroide.update(criar_asteroide(dados["fase"]))
 
 def atualizar_patrulheiro(dados, retangulo_jogador):
-
+    """Controla a movimentação e a geração dos patrulheiros, verifica colisões
+com o jogador e remove os que saem dos limites da tela."""
 
     if dados["fase"] >= 2 and not dados["nave_mae"]["ativo"] and len(dados["patrulheiros"]) < 3:
         if random.random() < 0.01: dados["patrulheiros"].append(criar_patrulheiro(dados["fase"]))
@@ -80,7 +82,8 @@ def atualizar_patrulheiro(dados, retangulo_jogador):
             dados["patrulheiros"].remove(patrulheiro)
 
 def atualizar_sentinela(dados, retangulo_jogador):
-
+    """Controla a movimentação, regeneração e pulsação da nave-mãe, além de
+atualizar seus ataques e verificar colisões com o jogador."""
 
     for sentinela in dados["sentinelas"][:]:
         dx = 0
@@ -103,7 +106,8 @@ def atualizar_sentinela(dados, retangulo_jogador):
             dados["sentinelas"].remove(sentinela)
 
 def atualizar_nave_mae(dados, delta_tempo, retangulo_jogador):
-
+    """Controla a movimentação, regeneração e pulsação da nave-mãe, além de
+    atualizar seus ataques e verificar colisões com o jogador."""
 
     if dados["nave_mae"]["ativo"]:
         if dados["nave_mae"]["y"] < 60:
@@ -144,14 +148,15 @@ def atualizar_nave_mae(dados, delta_tempo, retangulo_jogador):
                 dados["ataques_nave_mae"].remove(ataque)
 
 def disparar_ataque_nave_mae(dados):
-
+    """Cria uma sequência de projéteis com diferentes trajetórias horizontais
+para formar o padrão de ataque da nave-mãe."""
 
     for i in range(-2, 3):
         dados["ataques_nave_mae"].append(
             {"x": dados["nave_mae"]["x"] + 50, "y": dados["nave_mae"]["y"] + 100, "velocidade_y": 7, "velocidade_x_nave_mae": i * 2})
 
-def desenhar_inimigos(tela, dados):  # asteroides, azuis e roxas
-
+def desenhar_inimigos(tela, dados):
+    """Desenha os asteroides, patrulheiros e sentinelas na tela."""
 
     for asteroide in dados["asteroides"]:
         pygame.draw.rect(tela, VERMELHO, (asteroide["x"], asteroide["y"], asteroide["tamanho"], asteroide["tamanho"]))
@@ -176,7 +181,8 @@ def desenhar_inimigos(tela, dados):  # asteroides, azuis e roxas
         )
 
 def desenhar_nave_mae(tela, dados, estado_jogo):
-
+    """Desenha a nave-mãe, seu núcleo, sua barra de vida e seus projéteis,
+considerando o estado atual do jogo."""
 
     if dados["nave_mae"]["ativo"] and (estado_jogo == 'JOGANDO' or estado_jogo == 'VITORIA_ESPERA'):
         transparencia_nave_mae = 255
