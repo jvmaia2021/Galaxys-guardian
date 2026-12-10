@@ -27,6 +27,10 @@ Cada arquivo importa só o que usa, sem "import *". A ordem é sempre a mesma, e
 2. Bibliotecas instaladas (pygame).
 3. Arquivos do jogo, nesta ordem: config, efeitos, itens, jogador, inimigos, combate, telas.
 
-## Comentários
+## Documentação e comentários
 
-As regras de comentário entram na versão 26.1.2.
+1. Todo arquivo começa com uma docstring de uma linha dizendo o que ele reúne.
+2. Toda função tem uma docstring logo abaixo do def, em uma frase, dizendo o que ela faz. Se a função devolve algo, a docstring diz o quê. Depois da docstring vem uma linha em branco.
+3. O código de cada arquivo é dividido em seções no formato `# --- Título ---`, só com a primeira letra maiúscula.
+4. Não há comentários soltos no meio do código: os nomes e as docstrings devem bastar. Quando o motivo de um trecho não for óbvio, ele ganha um comentário curto na linha de cima, explicando o porquê.
+5. Comentários e docstrings não citam números de linha, versões antigas ou instruções de tutorial, e precisam ser atualizados junto com o código que descrevem.

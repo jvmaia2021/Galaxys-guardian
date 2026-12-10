@@ -1,5 +1,5 @@
 # Galaxy's Guardian 
-Versão atual: 26.1.1-beta
+Versão atual: 26.1.2-beta
 
 Jogo de nave em Python com [Pygame](https://www.pygame.org/). Desvie de asteroides, derrube naves inimigas, junte itens e chegue à fase 10 para enfrentar a Nave-Mãe.
 
@@ -26,11 +26,11 @@ python galaxys_guardian/main.py
 
 ## Como jogar
 
-- Você começa com 5 vidas, 10 lasers e 5 escudo.
+- Você começa com 5 vidas, 10 lasers e 5 de escudo.
 - A cada 50 pontos você sobe de fase. Na fase 10 os asteroides param e a Nave-Mãe aparece.
 - Asteroides que passam por você dão pontos; destruí-los dá mais.
 - **Naves azuis** atravessam a tela pela lateral e perseguem você.
-- **Sentinelas (Naves roxas)** descem devagar e roubam seus lasers se encostarem. Só o laser de plasma as destrói.
+- **Sentinelas (naves roxas)** descem devagar e roubam seus lasers se encostarem. Só o laser de plasma as destrói.
 - **Zona de Conforto:** ficar muito tempo na parte de baixo da tela desativa suas armas e vai tirando seus pontos.
 - **Escudo:** absorve um impacto no lugar de uma vida, mas custa 20 pontos.
 - **Nave-Mãe:** ao perder metade da vida, solta vários itens.
@@ -50,20 +50,20 @@ python galaxys_guardian/main.py
 ```
 galaxys_guardian/
 ├── config.py      # tamanho da tela, cores e versão
-├── efeitos.py     # partículas e desenho de triângulos
+├── efeitos.py     # desenho de triângulos
 ├── itens.py       # itens que caem
 ├── jogador.py     # nave, tiro e Zona de Conforto
-├── inimigos.py    # asteroides, naves, Sentinelas e Nave-Mãe
+├── inimigos.py    # asteroides, patrulheiros, Sentinelas e Nave-Mãe
 ├── combate.py     # lasers e colisões
-├── telas.py       # fontes, dicas, telas e HUD
-└── main.py        # o loop principal
+├── telas.py       # fontes, dicas, telas e painel
+└── main.py        # o loop principal e as partículas
 ```
 
 ## Próximos passos
 
+- Atualizar telas, fontes e o visual dos inimigos
 - Corrigir bugs conhecidos
-- Atualizar telas e fontes
-- Padronizar comentários
+- Reorganizar partes do código em funções menores e reutilizáveis
 - Tela de pausa, recorde salvo e sons
 - Sprites no lugar das formas geométricas (apesar de gostar da estética geométrica)
 

@@ -1,5 +1,27 @@
 # Histórico de versões
 
+## 26.1.2-beta (2026-12-10)
+
+Versão de documentação e organização do código. Nenhuma mudança de jogabilidade.
+
+### Alterado
+
+- Comentários antigos removidos de todos os arquivos.
+- Todos os arquivos e funções documentados com docstrings.
+- Arquivos divididos em seções no formato `# --- Título ---`.
+- Imports do main.py reorganizados na ordem definida no PADROES.md.
+- Chamadas longas de texto quebradas em várias linhas e espaçamento padronizado entre blocos.
+- PADROES.md atualizado com as regras de documentação e comentários.
+
+### Problemas conhecidos
+
+- A Zona de Conforto permanece ativada mesmo após a pontuação zerar.
+- O fundo com naves só aparece na tela de carregamento.
+- O estado REATIVANDO nunca acontece, então a mensagem "REATIVANDO SISTEMAS" nunca aparece.
+- A Sentinela desce com a ponta virada para cima.
+- A nave do jogador atravessa a Nave-Mãe sem levar dano.
+- A pontuação final pode mudar durante a explosão de vitória ou derrota, porque itens e asteroides continuam se movendo fora da tela.
+
 ## 26.1.1-beta (2026-12-08)
 
 Versão de correções e organização do código. Nenhuma novidade de jogabilidade.
