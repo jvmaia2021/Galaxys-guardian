@@ -11,6 +11,7 @@ from config import BRANCO, VERMELHO, AZUL, VERDE, ROXO
 from efeitos import desenhar_triangulo
 from jogador import levar_dano
 
+# --- Funções ---
 def criar_asteroide(fase=1):
     """Define tamanho e velocidade dos asteroides, retorna o asteroide com suas caracteristicas especificas"""
 
