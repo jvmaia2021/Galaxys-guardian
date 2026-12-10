@@ -7,6 +7,7 @@ import pygame
 from config import LARGURA, ALTURA
 from config import BRANCO, AMARELO, VERDE, CIANO, LARANJA, ROSA
 
+# --- Funções ---
 def criar_item(dados, emergencia_vida=False):
     """Define regras de surgimento dos itens e retorna o item criado"""
 

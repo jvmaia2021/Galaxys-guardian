@@ -1,4 +1,4 @@
-"""Agrupa as funções que controlam comportamento dos inimigos"""
+"""Agrupa as funções de combate"""
 
 import random
 
@@ -7,7 +7,10 @@ import pygame
 from config import BRANCO, CIANO, ROSA
 from inimigos import criar_asteroide
 
+# --- Funções ---
 def soltar_itens_nave_mae(dados):
+    """Define a mecânica de destrução do núcleo da nave-mãe durante a batalha final"""
+
     dados["nave_mae"]["nucleo_quebrado"] = True
     numero_itens = random.randint(3, 6)
     espacamento = 35
@@ -24,13 +27,14 @@ def soltar_itens_nave_mae(dados):
     dados["mensagem_tempo"] = 2
 
 def atualizar_lasers(dados):
+    """Confere a posição dos lasers e colisões entre os inimigos, retorna a nave-mãe destruída"""
+
     nave_mae_destruida = False
     for laser in dados["lasers"][:]:
         laser["y"] -= laser["velocidade"]
         retangulo_laser = pygame.Rect(laser["x"] - 2, laser["y"], 4, 15)
         acertou = False
 
-        # 1. Colisão com o Boss
         if dados["nave_mae"]["ativo"] and retangulo_laser.colliderect(
                 pygame.Rect(dados["nave_mae"]["x"], dados["nave_mae"]["y"], 100, 100)):
             dano = 3 if laser.get("plasma", False) else 1
@@ -83,6 +87,8 @@ def atualizar_lasers(dados):
     return nave_mae_destruida
 
 def desenhar_lasers(tela, dados):
+    """Define as caracteristicas dos lasers"""
+
     for laser in dados["lasers"]:
         cor_laser = ROSA if laser.get("plasma", False) else CIANO
         pygame.draw.rect(tela, cor_laser, (laser["x"] - 2, laser["y"], 4, 15))

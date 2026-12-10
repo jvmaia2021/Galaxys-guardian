@@ -6,6 +6,8 @@ from config import LARGURA, ALTURA
 from config import BRANCO, AMARELO, CIANO, LARANJA, ROSA
 from efeitos import desenhar_triangulo
 
+# --- Funções ---
+
 def levar_dano(dados):
     """Controla a forma como uma colisão penalisa o jogador"""
 

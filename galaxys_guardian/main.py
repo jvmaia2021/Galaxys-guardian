@@ -19,7 +19,7 @@ from combate import atualizar_lasers, desenhar_lasers
 from telas import mostrar_carregamento
 from telas import desenhar_painel, desenhar_avisos, desenhar_vitoria, desenhar_derrota,desenhar_inicio
 
-# --- Configurações iniciais ---
+# --- Configurações de display---
 pygame.init()
 tela = pygame.display.set_mode((LARGURA, ALTURA))
 pygame.display.set_caption(f"{TITULO}")
