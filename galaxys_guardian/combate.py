@@ -1,4 +1,4 @@
-"""Agrupa as funções de combate"""
+"""Reúne as funções responsáveis pelo combate."""
 
 import random
 
@@ -9,7 +9,7 @@ from inimigos import criar_asteroide
 
 # --- Funções ---
 def soltar_itens_nave_mae(dados):
-    """Define a mecânica de destrução do núcleo da nave-mãe durante a batalha final"""
+    """Quebra o núcleo da nave-mãe e libera itens aleatórios ao redor dela."""
 
     dados["nave_mae"]["nucleo_quebrado"] = True
     numero_itens = random.randint(3, 6)
@@ -27,7 +27,7 @@ def soltar_itens_nave_mae(dados):
     dados["mensagem_tempo"] = 2
 
 def atualizar_lasers(dados):
-    """Confere a posição dos lasers e colisões entre os inimigos, retorna a nave-mãe destruída"""
+    """Move os lasers e verifica colisões. Retorna True se a nave-mãe for destruída."""
 
     nave_mae_destruida = False
     for laser in dados["lasers"][:]:
@@ -87,7 +87,7 @@ def atualizar_lasers(dados):
     return nave_mae_destruida
 
 def desenhar_lasers(tela, dados):
-    """Define as caracteristicas dos lasers"""
+    """Desenha os lasers na tela, diferenciando os disparos de plasma."""
 
     for laser in dados["lasers"]:
         cor_laser = ROSA if laser.get("plasma", False) else CIANO

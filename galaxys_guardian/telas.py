@@ -1,4 +1,4 @@
-"""Configurações e funções das telas de fundo, carregamento e mensagens"""
+"""Reúne as funções responsáveis pelas telas e elementos visuais da interface."""
 
 import sys
 import random
@@ -11,7 +11,7 @@ pygame.font.init()
 from config import ALTURA, LARGURA, VERSAO
 from config import BRANCO, PRETO, VERDE, AMARELO, CIANO, VERMELHO, LARANJA, AZUL
 
-# --- Configurações e Dicas ---
+# --- Configurações e dicas ---
 fonte_pequena = pygame.font.SysFont("arial", 22, bold=True)
 fonte_media = pygame.font.SysFont("arial", 35, bold=True)
 fonte_grande = pygame.font.SysFont("arial", 60, bold=True)
@@ -54,7 +54,7 @@ DICAS = [
 
 # --- Funções ---
 def gerenciar_fundo_organico(tela):
-    """Gerencia o fundo das telas e define movimento de naves de ambientação"""
+    """Atualiza e desenha as naves decorativas do fundo."""
 
     agora = time.time()
     if agora > dados_fundo["proximo_surgimento"] and len(dados_fundo["naves"]) == 0:
@@ -67,7 +67,7 @@ def gerenciar_fundo_organico(tela):
                 dados_fundo["naves"].append(
                     {"x": -80 - (i * 30), "y": lider["y"], "angulo": lider["angulo"], "cor": AZUL, "velocidade": 3, "atraso": True})
 
-            dados_fundo["proximo_surgimento"] = agora + random.randint(10, 20)  # Demora para aparecer de novo
+            dados_fundo["proximo_surgimento"] = agora + random.randint(10, 20)
 
     for nave_fundo in dados_fundo["naves"][:]:
         nave_fundo["angulo"] += random.uniform(-0.02, 0.02)
@@ -86,7 +86,7 @@ def gerenciar_fundo_organico(tela):
 
 
 def mostrar_carregamento(tela):
-    """Define o Layout da tela de carregamento"""
+    """Exibe a animação de carregamento e aguarda a confirmação do jogador."""
 
     relogio_carregamento = pygame.time.Clock()
     estrelas_carregamento = [
@@ -150,7 +150,7 @@ def mostrar_carregamento(tela):
         relogio_carregamento.tick(60)
 
 def desenhar_inicio(tela):
-    """Define o layout da tela de inicio"""
+    """Desenha a tela inicial com o título e a instrução para começar a partida."""
 
     titulo = fonte_grande.render(
         "GALAXY'S GUARDIAN",
@@ -164,7 +164,7 @@ def desenhar_inicio(tela):
     tela.blit(subtitulo, (LARGURA // 2 - subtitulo.get_width() // 2, 320))
 
 def desenhar_vitoria(tela, dados):
-    """Define o Layout da tela de vitória"""
+    """Desenha a tela de vitória com a pontuação final da partida."""
 
     titulo = fonte_grande.render("VITÓRIA!", True, VERDE)
     tela.blit(titulo, (LARGURA // 2 - titulo.get_width() // 2, 130))
@@ -195,7 +195,7 @@ def desenhar_vitoria(tela, dados):
     tela.blit(texto_voltar, (LARGURA // 2 - texto_voltar.get_width() // 2, 390))
 
 def desenhar_derrota(tela, dados):
-    """Define o Layout da tela de derrota"""
+    """Desenha a tela de derrota com a pontuação final da partida."""
 
     titulo = fonte_grande.render(
         "MISSÃO FRACASSADA",
@@ -234,7 +234,7 @@ def desenhar_derrota(tela, dados):
     tela.blit(texto_voltar, (LARGURA // 2 - texto_voltar.get_width() // 2, 450))
 
 def desenhar_painel(tela, dados):
-    """Desenha o painel com as informações da partida durande o jogo"""
+    """Desenha o painel com a pontuação, vidas, munição, escudo e fase atual."""
 
     tela.blit(fonte_pequena.render(
         f"PONTOS: {int(dados['pontos'])}",
@@ -258,7 +258,7 @@ def desenhar_painel(tela, dados):
     )
 
 def desenhar_avisos(tela, dados, delta_tempo):
-    """Gerencia e desenha todos os avisos durante a partida"""
+    """Exibe avisos da partida e atualiza a duração das mensagens temporárias."""
 
     mensagem, cor_mensagem = None, BRANCO
     if dados["vidas"] <= 2:

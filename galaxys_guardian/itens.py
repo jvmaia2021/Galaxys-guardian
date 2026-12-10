@@ -1,4 +1,4 @@
-"""Define regras configuraçções e comportamentos dos itens do jogo"""
+"""Reúne as funções de criação, atualização e desenho dos itens."""
 
 import random
 
@@ -9,7 +9,7 @@ from config import BRANCO, AMARELO, VERDE, CIANO, LARANJA, ROSA
 
 # --- Funções ---
 def criar_item(dados, emergencia_vida=False):
-    """Define regras de surgimento dos itens e retorna o item criado"""
+    """Cria um item aleatório ou um item de vida em situações de emergência."""
 
     if emergencia_vida:
         return {"x": random.randint(50, LARGURA - 50), "y": -50, "velocidade": 4, "tipo_item": "VIDA"}
@@ -31,7 +31,7 @@ def criar_item(dados, emergencia_vida=False):
 
 
 def atualizar_itens(dados, retangulo_jogador):
-    """define regras de comportamento e colisão dos itens"""
+    """Move os itens, aplica seus efeitos após a coleta e remove os que saem da tela."""
 
     for item in dados["itens"][:]:
         item["y"] += item["velocidade"]
@@ -60,7 +60,7 @@ def atualizar_itens(dados, retangulo_jogador):
             dados["itens"].remove(item)
 
 def desenhar_itens(tela, dados):
-    """Desenha itens de acordo com sua categoria"""
+    """Desenha os itens na tela com cores correspondentes a cada categoria."""
 
     for item in dados["itens"]:
         if item["tipo_item"] == "VIDA":

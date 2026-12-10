@@ -1,4 +1,4 @@
-"""Loop principal do jogo"""
+"""Inicializa o jogo e executa seu loop principal."""
 
 import random
 import time
@@ -19,14 +19,14 @@ from combate import atualizar_lasers, desenhar_lasers
 from telas import mostrar_carregamento
 from telas import desenhar_painel, desenhar_avisos, desenhar_vitoria, desenhar_derrota,desenhar_inicio
 
-# --- Configurações de display---
+# --- Configurações de display ---
 pygame.init()
 tela = pygame.display.set_mode((LARGURA, ALTURA))
 pygame.display.set_caption(f"{TITULO}")
 
 # --- Padrão de início ---
 def reiniciar_jogo():
-    """Define e retorna o padrão inicial das variáveis, listas e dicíonários essenciais"""
+    """Cria e retorna o estado inicial de uma nova partida."""
 
     return {
         "nave_x": LARGURA // 2, "nave_y": ALTURA // 2,
@@ -69,7 +69,7 @@ TEMPO_ITEM = pygame.USEREVENT + 1
 pygame.time.set_timer(TEMPO_ITEM, 10000)
 TEMPO_ATAQUE_NAVE_MAE = pygame.USEREVENT + 2
 
-# --- Loop principal  ---
+# --- Loop principal ---
 while True:
     agora = time.time()
     delta_tempo = relogio.get_time() / 1000

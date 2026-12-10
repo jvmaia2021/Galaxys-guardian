@@ -1,4 +1,4 @@
-"""Agrupa as funções que controlam comportamento do jogador"""
+"""Reúne as funções que controlam o comportamento do jogador."""
 
 import pygame
 
@@ -9,7 +9,7 @@ from efeitos import desenhar_triangulo
 # --- Funções ---
 
 def levar_dano(dados):
-    """Controla a forma como uma colisão penalisa o jogador"""
+    """Aplica o dano recebido, consumindo escudo ou vida e descontando pontos."""
 
     if dados["estado_jogador"] == "NORMAL":
         if dados["escudo"] > 0:
@@ -21,7 +21,7 @@ def levar_dano(dados):
 
 
 def mover_jogador(dados, estado_jogo):
-    """Gerencia o deslocamneto do jogador"""
+    """Move o jogador conforme as teclas pressionadas, respeitando os limites da tela."""
 
     if estado_jogo == 'JOGANDO':
         teclas = pygame.key.get_pressed()
@@ -38,7 +38,7 @@ def mover_jogador(dados, estado_jogo):
         dados["nave_y"] = max(20, min(ALTURA - 20, dados["nave_y"]))
 
 def atirar(dados, evento):
-    """Controla o comportamento dos tiros do jogador e quando ele pode ou não atirar"""
+    """Dispara um laser quando há munição disponível e o jogador não está penalizado."""
 
     if evento.key == pygame.K_SPACE and dados["tiros"] > 0 and dados["estado_jogador"] != "PENALIZADO":
         dados["lasers"].append({
@@ -54,7 +54,7 @@ def atirar(dados, evento):
             dados["plasma_tiros"] -= 1
 
 def atualizar_zona(dados, delta_tempo):
-    """Controla o comportamento da Zona de Conforto e como ela iterage com o jogador"""
+    """Controla a permanência do jogador na zona de conforto e aplica ou remove penalidades."""
 
     if dados["nave_y"] > dados["zona_y_limite"]:
         dados["tempo_zona"] += delta_tempo
@@ -78,7 +78,7 @@ def atualizar_zona(dados, delta_tempo):
                 dados["tempo_fora_zona"] = 0
 
 def desenhar_jogador(tela, dados, agora):
-    """Desenha a nave do jogador e a aura circular em volta da nave dependendo das condições atuais de jogo"""
+    """Desenha a nave do jogador e suas auras de proteção e munição."""
 
     cor_jogador = BRANCO
     if dados["estado_jogador"] != "NORMAL" and (int(agora * 10) % 2 == 0):

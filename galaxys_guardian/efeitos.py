@@ -1,10 +1,10 @@
-"""Agrupa as funções de desenho"""
+"""Reúne as funções responsáveis pelos efeitos visuais."""
 
 import pygame
 
-# --- Funções de Desenho ---
+# --- Funções de desenho ---
 def desenhar_triangulo(tela, cor, centro, tamanho, direcao="CIMA"):
-    """Define as regras para desenhar triângulos"""
+    """Desenha um triângulo com orientação, cor e tamanho definidos."""
 
     x, y = centro
     if direcao == "CIMA":

@@ -1,4 +1,4 @@
-"""Concentra as constantes que funcionam como configurações para todo o jogo"""
+"""Reúne as constantes de configuração utilizadas em todo o jogo."""
 
 # --- Versão do jogo ---
 VERSAO = "26.1.1-beta"
