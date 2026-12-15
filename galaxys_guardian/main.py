@@ -7,15 +7,16 @@ import sys
 import pygame
 
 from config import LARGURA, ALTURA, TITULO
-from config import ROSA, ROXO, PRETO, BRANCO
+from config import ROXO, PRETO, BRANCO
 from efeitos import desenhar_triangulo
 from itens import criar_item, atualizar_itens, desenhar_itens
 from jogador import mover_jogador, atirar, atualizar_zona, desenhar_jogador
-from inimigos import criar_asteroide, criar_sentinela
+from inimigos import criar_sentinela
 from inimigos import atualizar_nave_mae, atualizar_asteroides, atualizar_sentinela, atualizar_patrulheiro
 from inimigos import desenhar_inimigos, desenhar_nave_mae
 from inimigos import disparar_ataque_nave_mae
 from combate import atualizar_lasers, desenhar_lasers
+from estado import reiniciar_jogo
 from telas import mostrar_carregamento
 from telas import desenhar_painel, desenhar_avisos, desenhar_vitoria, desenhar_derrota,desenhar_inicio
 
@@ -24,43 +25,8 @@ pygame.init()
 tela = pygame.display.set_mode((LARGURA, ALTURA))
 pygame.display.set_caption(f"{TITULO}")
 
-# --- Padrão de início ---
-def reiniciar_jogo():
-    """Cria e retorna o estado inicial de uma nova partida."""
-
-    return {
-        "nave_x": LARGURA // 2, "nave_y": ALTURA // 2,
-        "vidas": 5, "pontos": 0, "fase": 1, "tiros": 10, "escudo": 5,
-        "maximo_vidas": 5,
-        "nave_mae": {
-            "x": LARGURA // 2 - 50,
-            "y": -150,
-            "vida": 100,
-            "maximo_vidas": 100,
-            "ativo": False,
-            "velocidade_x_nave_mae": 5,
-            "derrotado": False,
-            "nucleo_quebrado": False,
-            "pulsando": False,
-            "pulso_tempo": 0,
-            "regeneracao": False
-        },
-        "asteroides": [],
-        "patrulheiros": [], "itens": [], "lasers": [], "ataques_nave_mae": [], "particulas": [], "sentinelas": [],
-        "tempo_zona": 0,
-        "tempo_fora_zona": 0,
-        "estado_jogador": "NORMAL",
-        "zona_y_limite": ALTURA - 80,
-        "plasma_tiros": 0,
-        "mensagem_tempo": 0,
-        "mensagem_texto": "",
-        "mensagem_cor": ROSA,
-
-    }
-
 # --- Define o estado inicial ---
 dados = reiniciar_jogo()
-dados["fim_tempo"] = 0
 estrelas = [{"x": random.randint(0, LARGURA), "y": random.randint(0, ALTURA), "velocidade": random.randint(1, 3)} for _ in range(50)]
 relogio = pygame.time.Clock()
 estado_jogo = 'INICIO'
@@ -93,7 +59,6 @@ while True:
             if estado_jogo == 'INICIO' and evento.key == pygame.K_SPACE:
                 mostrar_carregamento(tela)
                 dados = reiniciar_jogo()
-                dados["asteroides"] = [criar_asteroide(dados["fase"]) for _ in range(4)]
                 estado_jogo = 'JOGANDO'
 
             elif estado_jogo in ['DERROTA', 'VITORIA']:
