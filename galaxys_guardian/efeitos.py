@@ -39,7 +39,8 @@ def criar_estrelas(predefinicoes):
         estrelas.append({
             "x": posicao_x,
             "y": posicao_y,
-            "velocidade": velocidade
+            "velocidade": velocidade,
+            "cor": predefinicoes["cor"]
         })
 
     return estrelas
@@ -49,6 +50,7 @@ def desenhar_triangulo(tela, cor, centro, tamanho, direcao="CIMA"):
     """Desenha um triângulo com orientação, cor e tamanho definidos."""
 
     x, y = centro
+
     if direcao == "CIMA":
         coordenadas = [(x, y - tamanho), (x - tamanho, y + tamanho), (x + tamanho, y + tamanho)]
 
@@ -57,6 +59,18 @@ def desenhar_triangulo(tela, cor, centro, tamanho, direcao="CIMA"):
 
     elif direcao == "ESQUERDA":
         coordenadas = [(x - tamanho, y), (x + tamanho, y - tamanho), (x + tamanho, y + tamanho)]
+
     pygame.draw.polygon(tela, cor, coordenadas)
 
-# --- Funções de atualização e desenho ---
+
+# --- Funções de desenho e atualização de esfeitos ---
+def desenhar_estrelas (tela, estrelas):
+    """Desenha circulos com velocidade e posição definidos."""
+
+    for estrela in estrelas:
+        estrela["y"] += estrela["velocidade"]
+        if estrela["y"] > ALTURA:
+            estrela["y"] = 0
+            estrela["x"] = random.randint(0, LARGURA)
+
+        pygame.draw.circle(tela, estrela["cor"], (estrela["x"], estrela["y"]), 1)

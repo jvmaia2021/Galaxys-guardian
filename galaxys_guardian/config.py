@@ -80,4 +80,5 @@ predefinicao_estrelas = {
     "posicao_y_maxima": ALTURA,
     "velocidade_minima": 1,
     "velocidade_maxima": 3,
+    "cor": BRANCO
 }

@@ -10,7 +10,7 @@ from config import LARGURA, ALTURA, TITULO
 from config import ROXO, PRETO, BRANCO
 from config import particula_fogo_derrota, particula_fogo_vitoria, particula_estouro_derrota, particula_estouro_vitoria
 from config import predefinicao_estrelas
-from efeitos import desenhar_triangulo, criar_particulas, criar_estrelas
+from efeitos import desenhar_triangulo, criar_particulas, criar_estrelas, desenhar_estrelas
 from itens import criar_item, atualizar_itens, desenhar_itens
 from jogador import mover_jogador, atirar, atualizar_zona, desenhar_jogador
 from inimigos import criar_sentinela
@@ -45,13 +45,7 @@ while True:
     delta_tempo = relogio.get_time() / 1000
 
     tela.fill(PRETO)
-    for estrela in estrelas:
-        estrela["y"] += estrela["velocidade"]
-        if estrela["y"] > ALTURA:
-            estrela["y"] = 0
-            estrela["x"] = random.randint(0, LARGURA)
-
-        pygame.draw.circle(tela, BRANCO, (estrela["x"], estrela["y"]), 1)
+    desenhar_estrelas(tela, estrelas)
 
     for evento in pygame.event.get():
         if evento.type == pygame.QUIT:
