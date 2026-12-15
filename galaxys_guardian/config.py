@@ -69,3 +69,15 @@ particula_fogo_derrota = {
     "tempo_vida_minimo":29,
     "cor": BRANCO
 }
+
+# --- Predefinicções de estrelas ---
+
+predefinicao_estrelas = {
+    "quantidade": 50,
+    "posicao_x_minima": 0,
+    "posicao_x_maxima": LARGURA,
+    "posicao_y_minima": 0,
+    "posicao_y_maxima": ALTURA,
+    "velocidade_minima": 1,
+    "velocidade_maxima": 3,
+}

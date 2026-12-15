@@ -26,19 +26,25 @@ def criar_particulas(predefinicoes, dados, posicao_x, posicao_y):
             "cor": predefinicoes["cor"]
         })
 
-def criar_estrelas():
+def criar_estrelas(predefinicoes):
+    """Recebe as predefiniciões de estrelas, devolve as estrela à lista"""
+
     estrelas = []
 
-    for _ in range(50):
+    for _ in range(predefinicoes["quantidade"]):
+        posicao_x = random.randint(predefinicoes["posicao_x_minima"], predefinicoes["posicao_x_maxima"])
+        posicao_y = random.randint(predefinicoes["posicao_y_minima"], predefinicoes["posicao_y_maxima"])
+        velocidade = random.randint(predefinicoes["velocidade_minima"], predefinicoes["velocidade_maxima"])
+
         estrelas.append({
-            "x": random.randint(0, LARGURA),
-            "y": random.randint(0, ALTURA),
-            "velocidade": random.randint(1, 3)
+            "x": posicao_x,
+            "y": posicao_y,
+            "velocidade": velocidade
         })
 
     return estrelas
 
-# --- Funções de desenho ---
+# --- Funções de desenho poligonos ---
 def desenhar_triangulo(tela, cor, centro, tamanho, direcao="CIMA"):
     """Desenha um triângulo com orientação, cor e tamanho definidos."""
 
@@ -53,3 +59,4 @@ def desenhar_triangulo(tela, cor, centro, tamanho, direcao="CIMA"):
         coordenadas = [(x - tamanho, y), (x + tamanho, y - tamanho), (x + tamanho, y + tamanho)]
     pygame.draw.polygon(tela, cor, coordenadas)
 
+# --- Funções de atualização e desenho ---
