@@ -74,3 +74,14 @@ def desenhar_estrelas (tela, estrelas):
             estrela["x"] = random.randint(0, LARGURA)
 
         pygame.draw.circle(tela, estrela["cor"], (estrela["x"], estrela["y"]), 1)
+
+def desenhar_particulas(tela, dados):
+    """Desenha circulos com velocidade e direção definidos."""
+
+    for particula in dados["particulas"][:]:
+        particula["x"] += particula.get("velocidade_x", 0)
+        particula["y"] += particula.get("velocidade_y", 0)
+        particula["tempo_vida"] -= 1
+        pygame.draw.circle(tela, particula["cor"], (int(particula["x"]), int(particula["y"])), 2)
+        if particula["tempo_vida"] <= 0:
+            dados["particulas"].remove(particula)

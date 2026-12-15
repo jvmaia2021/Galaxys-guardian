@@ -10,7 +10,8 @@ from config import LARGURA, ALTURA, TITULO
 from config import ROXO, BRANCO
 from config import predefinicao_estrelas
 from config import particula_fogo_derrota, particula_fogo_vitoria, particula_estouro_derrota, particula_estouro_vitoria
-from efeitos import desenhar_triangulo, criar_particulas, criar_estrelas
+from efeitos import desenhar_triangulo, desenhar_particulas
+from efeitos import criar_particulas, criar_estrelas
 from itens import criar_item, atualizar_itens, desenhar_itens
 from jogador import mover_jogador, atirar, atualizar_zona, desenhar_jogador
 from inimigos import criar_sentinela
@@ -110,13 +111,7 @@ while True:
             dados["particulas"].clear()
             criar_particulas(particula_estouro_derrota, dados, dados["nave_x"], dados["nave_y"])
 
-    for particula in dados["particulas"][:]:
-        particula["x"] += particula.get("velocidade_x", 0)
-        particula["y"] += particula.get("velocidade_y", 0)
-        particula["tempo_vida"] -= 1
-        pygame.draw.circle(tela, particula.get("cor", BRANCO), (int(particula["x"]), int(particula["y"])), 2)
-        if particula["tempo_vida"] <= 0:
-            dados["particulas"].remove(particula)
+    desenhar_particulas(tela,dados)
 
     if estado_jogo in ['VITORIA_ESPERA', 'DERROTA_ESPERA']:
         dados["fim_tempo"] -= delta_tempo
