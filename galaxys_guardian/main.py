@@ -45,7 +45,7 @@ def reiniciar_jogo():
             "pulso_tempo": 0,
             "regeneracao": False
         },
-        "asteroides": [criar_asteroide(1) for _ in range(4)],
+        "asteroides": [],
         "patrulheiros": [], "itens": [], "lasers": [], "ataques_nave_mae": [], "particulas": [], "sentinelas": [],
         "tempo_zona": 0,
         "tempo_fora_zona": 0,
@@ -93,6 +93,7 @@ while True:
             if estado_jogo == 'INICIO' and evento.key == pygame.K_SPACE:
                 mostrar_carregamento(tela)
                 dados = reiniciar_jogo()
+                dados["asteroides"] = [criar_asteroide(dados["fase"]) for _ in range(4)]
                 estado_jogo = 'JOGANDO'
 
             elif estado_jogo in ['DERROTA', 'VITORIA']:
@@ -188,7 +189,10 @@ while True:
         if dados["fim_tempo"] <= 0:
             estado_jogo = 'VITORIA' if estado_jogo == 'VITORIA_ESPERA' else 'DERROTA'
 
-    if estado_jogo == 'JOGANDO':
+    if estado_jogo == 'INICIO':
+        desenhar_inicio(tela)
+
+    elif estado_jogo == 'JOGANDO':
         desenhar_avisos(tela, dados, delta_tempo)
         desenhar_jogador(tela, dados, agora)
         desenhar_inimigos(tela, dados)
@@ -196,9 +200,6 @@ while True:
         desenhar_nave_mae(tela, dados, estado_jogo)
         desenhar_lasers(tela, dados)
         desenhar_painel(tela, dados)
-
-    elif estado_jogo == 'INICIO':
-        desenhar_inicio(tela)
 
     elif estado_jogo == 'VITORIA':
         desenhar_vitoria(tela, dados)
