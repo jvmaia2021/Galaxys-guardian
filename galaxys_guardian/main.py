@@ -7,10 +7,10 @@ import sys
 import pygame
 
 from config import LARGURA, ALTURA, TITULO
-from config import ROXO, PRETO, BRANCO
-from config import particula_fogo_derrota, particula_fogo_vitoria, particula_estouro_derrota, particula_estouro_vitoria
+from config import ROXO, BRANCO
 from config import predefinicao_estrelas
-from efeitos import desenhar_triangulo, criar_particulas, criar_estrelas, desenhar_estrelas
+from config import particula_fogo_derrota, particula_fogo_vitoria, particula_estouro_derrota, particula_estouro_vitoria
+from efeitos import desenhar_triangulo, criar_particulas, criar_estrelas
 from itens import criar_item, atualizar_itens, desenhar_itens
 from jogador import mover_jogador, atirar, atualizar_zona, desenhar_jogador
 from inimigos import criar_sentinela
@@ -19,7 +19,7 @@ from inimigos import desenhar_inimigos, desenhar_nave_mae
 from inimigos import disparar_ataque_nave_mae
 from combate import atualizar_lasers, desenhar_lasers
 from estado import reiniciar_jogo
-from telas import mostrar_carregamento
+from telas import mostrar_carregamento, desenhar_fundo
 from telas import desenhar_painel, desenhar_avisos, desenhar_vitoria, desenhar_derrota,desenhar_inicio
 
 # --- Configurações de display ---
@@ -44,8 +44,7 @@ while True:
     agora = time.time()
     delta_tempo = relogio.get_time() / 1000
 
-    tela.fill(PRETO)
-    desenhar_estrelas(tela, estrelas)
+    desenhar_fundo(tela,estrelas)
 
     for evento in pygame.event.get():
         if evento.type == pygame.QUIT:

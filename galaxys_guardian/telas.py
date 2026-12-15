@@ -10,6 +10,7 @@ pygame.font.init()
 
 from config import ALTURA, LARGURA, VERSAO
 from config import BRANCO, PRETO, VERDE, AMARELO, CIANO, VERMELHO, LARANJA, AZUL
+from  efeitos import desenhar_estrelas
 
 # --- Configurações e dicas ---
 fonte_pequena = pygame.font.SysFont("arial", 22, bold=True)
@@ -53,6 +54,13 @@ DICAS = [
 ]
 
 # --- Funções ---
+
+def desenhar_fundo(tela, estrelas):
+    """Exibe o fundo preto com estrelas"""
+
+    tela.fill(PRETO)
+    desenhar_estrelas(tela, estrelas)
+
 def gerenciar_fundo_organico(tela):
     """Atualiza e desenha as naves decorativas do fundo."""
 
