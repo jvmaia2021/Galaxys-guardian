@@ -31,7 +31,9 @@ particula_estouro_vitoria = {
     "velocidade_minima_y": -3,
     "tempo_vida_maximo": 60,
     "tempo_vida_minimo": 30,
-    "cor" : ROXO
+    "cor" : ROXO,
+    "raio": 2,
+    "espessura": 0
 }
 
 particula_estouro_derrota = {
@@ -43,7 +45,9 @@ particula_estouro_derrota = {
     "velocidade_minima_y":-4,
     "tempo_vida_maximo":50,
     "tempo_vida_minimo":30,
-    "cor" : BRANCO
+    "cor" : BRANCO,
+    "raio": 2,
+    "espessura": 0
 }
 
 particula_fogo_vitoria = {
@@ -55,7 +59,9 @@ particula_fogo_vitoria = {
     "velocidade_minima_y":-5,
     "tempo_vida_maximo":40,
     "tempo_vida_minimo":39,
-    "cor": ROXO
+    "cor": ROXO,
+    "raio": 2,
+    "espessura": 0
 }
 
 particula_fogo_derrota = {
@@ -67,7 +73,9 @@ particula_fogo_derrota = {
     "velocidade_minima_y":-3,
     "tempo_vida_maximo":30,
     "tempo_vida_minimo":29,
-    "cor": BRANCO
+    "cor": BRANCO,
+    "raio": 2,
+    "espessura": 0
 }
 
 # --- Predefinicções de estrelas ---
@@ -80,5 +88,27 @@ predefinicao_estrelas = {
     "posicao_y_maxima": ALTURA,
     "velocidade_minima": 1,
     "velocidade_maxima": 3,
-    "cor": BRANCO
+    "cor": BRANCO,
+    "raio": 1,
+    "espessura": 0
+}
+
+# --- Predefinições de auras ---
+
+predefinicao_aura_plasma = {
+    "cor": ROSA,
+    "raio": 28,
+    "espessura": 2
+}
+
+predefinicao_aura_tiro = {
+    "cor": CIANO,
+    "raio": 28,
+    "espessura": 2
+}
+
+predefinicao_aura_escudo = {
+    "cor": LARANJA,
+    "raio": 32,
+    "espessura": 2
 }

@@ -23,7 +23,9 @@ def criar_particulas(predefinicoes, dados, posicao_x, posicao_y):
             "velocidade_x": velocidade_x,
             "velocidade_y": velocidade_y,
             "tempo_vida": tempo_vida,
-            "cor": predefinicoes["cor"]
+            "cor": predefinicoes["cor"],
+            "raio": predefinicoes["raio"],
+            "espessura": predefinicoes["espessura"]
         })
 
 def criar_estrelas(predefinicoes):
@@ -40,7 +42,9 @@ def criar_estrelas(predefinicoes):
             "x": posicao_x,
             "y": posicao_y,
             "velocidade": velocidade,
-            "cor": predefinicoes["cor"]
+            "cor": predefinicoes["cor"],
+            "raio": predefinicoes["raio"],
+            "espessura": predefinicoes["espessura"]
         })
 
     return estrelas
@@ -62,6 +66,16 @@ def desenhar_triangulo(tela, cor, centro, tamanho, direcao="CIMA"):
 
     pygame.draw.polygon(tela, cor, coordenadas)
 
+def desenhar_circulo (tela, circulo):
+    """Desenha um circulo com as predefinições."""
+
+    cor = circulo["cor"]
+    cordenada_x = circulo["x"]
+    cordenada_y = circulo["y"]
+    raio = circulo["raio"]
+    espessura = circulo["espessura"]
+
+    pygame.draw.circle(tela, cor, (cordenada_x, cordenada_y), raio, espessura)
 
 # --- Funções de desenho e atualização de esfeitos ---
 def desenhar_estrelas (tela, estrelas):
@@ -73,15 +87,15 @@ def desenhar_estrelas (tela, estrelas):
             estrela["y"] = 0
             estrela["x"] = random.randint(0, LARGURA)
 
-        pygame.draw.circle(tela, estrela["cor"], (estrela["x"], estrela["y"]), 1)
+        desenhar_circulo(tela, estrela)
 
-def desenhar_particulas(tela, dados):
+def desenhar_particulas(tela, particulas):
     """Desenha circulos com velocidade e direção definidos."""
 
-    for particula in dados["particulas"][:]:
+    for particula in particulas["particulas"][:]:
         particula["x"] += particula.get("velocidade_x", 0)
         particula["y"] += particula.get("velocidade_y", 0)
         particula["tempo_vida"] -= 1
-        pygame.draw.circle(tela, particula["cor"], (int(particula["x"]), int(particula["y"])), 2)
+        desenhar_circulo(tela, particula)
         if particula["tempo_vida"] <= 0:
-            dados["particulas"].remove(particula)
+            particulas["particulas"].remove(particula)

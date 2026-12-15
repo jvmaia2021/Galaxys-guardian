@@ -3,8 +3,9 @@
 import pygame
 
 from config import LARGURA, ALTURA
-from config import BRANCO, AMARELO, CIANO, LARANJA, ROSA
-from efeitos import desenhar_triangulo
+from config import BRANCO, AMARELO, LARANJA
+from config import predefinicao_aura_escudo, predefinicao_aura_tiro, predefinicao_aura_plasma
+from efeitos import desenhar_triangulo, desenhar_circulo
 
 # --- Funções ---
 
@@ -85,11 +86,38 @@ def desenhar_jogador(tela, dados, agora):
         cor_jogador = AMARELO
 
     if dados["escudo"] > 0:
-        pygame.draw.circle(tela, LARANJA, (int(dados["nave_x"]), int(dados["nave_y"])), 32, 2)
+        escudos = {
+            "cor": predefinicao_aura_escudo["cor"],
+            "x": int(dados["nave_x"]),
+            "y": int(dados["nave_y"]),
+            "raio": predefinicao_aura_escudo["raio"],
+            "espessura": predefinicao_aura_escudo["espessura"]
+        }
+
+        desenhar_circulo(tela, escudos)
 
     if dados["tiros"] > 0:
-        aura_cor = ROSA if dados["plasma_tiros"] > 0 else CIANO
-        pygame.draw.circle(tela, aura_cor, (int(dados["nave_x"]), int(dados["nave_y"])), 28, 2)
+        if dados["plasma_tiros"] > 0:
+            plasmas = {
+                "cor": predefinicao_aura_plasma["cor"],
+                "x": int(dados["nave_x"]),
+                "y": int(dados["nave_y"]),
+                "raio": predefinicao_aura_plasma["raio"],
+                "espessura": predefinicao_aura_plasma["espessura"]
+            }
+
+            desenhar_circulo(tela, plasmas)
+
+        else:
+            tiros = {
+                "cor": predefinicao_aura_tiro["cor"],
+                "x": int(dados["nave_x"]),
+                "y": int(dados["nave_y"]),
+                "raio": predefinicao_aura_tiro["raio"],
+                "espessura": predefinicao_aura_tiro["espessura"]
+            }
+
+            desenhar_circulo(tela, tiros)
 
     desenhar_triangulo(
         tela,
