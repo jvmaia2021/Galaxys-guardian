@@ -1,4 +1,4 @@
-"""Reúne as constantes de configuração utilizadas em todo o jogo."""
+"""Reúne as constantes de configuração e predefinições utilizadas em todo o jogo."""
 
 # --- Versão do jogo ---
 VERSAO = "26.1.2-beta"
@@ -19,3 +19,53 @@ CIANO = (0, 255, 255)
 ROXO = (150, 0, 255)
 LARANJA = (255, 165, 0)
 ROSA = (255, 182, 193)
+
+# --- Predefinições de particulas ---
+
+particula_estouro_vitoria = {
+    "quantidade": 70,
+    "variacao_centro": 50,
+    "velocidade_maxima_x": 3,
+    "velocidade_minima_x": -3,
+    "velocidade_maxima_y": 3,
+    "velocidade_minima_y": -3,
+    "tempo_vida_maximo": 60,
+    "tempo_vida_minimo": 30,
+    "cor" : ROXO
+}
+
+particula_estouro_derrota = {
+    "quantidade": 50,
+    "variacao_centro": 0,
+    "velocidade_maxima_x":4,
+    "velocidade_minima_x":-4,
+    "velocidade_maxima_y":4,
+    "velocidade_minima_y":-4,
+    "tempo_vida_maximo":50,
+    "tempo_vida_minimo":30,
+    "cor" : BRANCO
+}
+
+particula_fogo_vitoria = {
+    "quantidade": 3,
+    "variacao_centro": 50,
+    "velocidade_maxima_x":5,
+    "velocidade_minima_x":-5,
+    "velocidade_maxima_y":5,
+    "velocidade_minima_y":-5,
+    "tempo_vida_maximo":40,
+    "tempo_vida_minimo":39,
+    "cor": ROXO
+}
+
+particula_fogo_derrota = {
+    "quantidade": 3,
+    "variacao_centro": 0,
+    "velocidade_maxima_x":3,
+    "velocidade_minima_x":-3,
+    "velocidade_maxima_y":3,
+    "velocidade_minima_y":-3,
+    "tempo_vida_maximo":30,
+    "tempo_vida_minimo":29,
+    "cor": BRANCO
+}

@@ -8,6 +8,7 @@ import pygame
 
 from config import LARGURA, ALTURA, TITULO
 from config import ROXO, PRETO, BRANCO
+from config import particula_fogo_derrota, particula_fogo_vitoria, particula_estouro_derrota, particula_estouro_vitoria
 from efeitos import desenhar_triangulo, criar_particulas
 from itens import criar_item, atualizar_itens, desenhar_itens
 from jogador import mover_jogador, atirar, atualizar_zona, desenhar_jogador
@@ -93,7 +94,7 @@ while True:
             pygame.time.set_timer(TEMPO_ATAQUE_NAVE_MAE, 0)
             dados["fim_tempo"] = 2.5
             dados["particulas"].clear()
-            criar_particulas(70,dados, dados["nave_mae"]["x"] + 50, dados["nave_mae"]["y"] + 50, random.uniform(-3, 3,),random.uniform(-3, 3), random.randint(30, 60), ROXO)
+            criar_particulas(particula_estouro_vitoria, dados, dados["nave_mae"]["x"], dados["nave_mae"]["y"])
 
         atualizar_itens(dados, retangulo_jogador)
         if dados["vidas"] <= 0 and estado_jogo == 'JOGANDO':
@@ -101,7 +102,7 @@ while True:
             pygame.time.set_timer(TEMPO_ATAQUE_NAVE_MAE, 0)
             dados["fim_tempo"] = 2.0
             dados["particulas"].clear()
-            criar_particulas(50, dados, dados["nave_x"], dados["nave_y"], random.uniform(-4, 4), random.uniform(-4, 4), random.randint(30, 50), BRANCO)
+            criar_particulas(particula_estouro_derrota, dados, dados["nave_x"], dados["nave_y"])
 
     tela.fill(PRETO)
     for estrela in estrelas:
@@ -121,12 +122,12 @@ while True:
         dados["fim_tempo"] -= delta_tempo
         if estado_jogo == 'DERROTA_ESPERA':
 
-            criar_particulas(3, dados, dados["nave_x"], dados["nave_y"], random.uniform(-3, 3), random.uniform(-3, 3), 30, BRANCO)
+            criar_particulas(particula_fogo_derrota, dados, dados["nave_x"], dados["nave_y"])
 
             desenhar_triangulo(tela, BRANCO, (dados["nave_x"], dados["nave_y"]), 14, "CIMA")
 
         elif estado_jogo == 'VITORIA_ESPERA':
-            criar_particulas(3, dados, dados["nave_mae"]["x"] + 50, dados["nave_mae"]["y"] + 50, random.uniform(-5, 5), random.uniform(-5, 5), 40, ROXO)
+            criar_particulas(particula_fogo_vitoria, dados, dados["nave_mae"]["x"], dados["nave_mae"]["y"])
 
             pygame.draw.rect(tela, ROXO, (dados["nave_mae"]["x"], dados["nave_mae"]["y"], 100, 100))
 

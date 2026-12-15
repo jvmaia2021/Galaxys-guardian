@@ -1,18 +1,26 @@
 """Reúne as funções responsáveis pelos efeitos visuais."""
+import random
 
 import pygame
 
 # --- Funções de criação ---
 
-def criar_particulas(quantidade, dados, posicao_x, posicao_y, velocidade_x, velocidade_y, tempo_vida, cor):
-    for _ in range(quantidade):
+def criar_particulas(predefinicoes, dados, posicao_x, posicao_y):
+    """Recebe as predefiniciões de particulas, devolve as particulas ao dicionário"""
+
+    for _ in range(predefinicoes["quantidade"]):
+
+        velocidade_x = random.uniform(predefinicoes["velocidade_minima_x"], predefinicoes["velocidade_maxima_x"])
+        velocidade_y = random.uniform(predefinicoes["velocidade_minima_y"], predefinicoes["velocidade_maxima_y"])
+        tempo_vida = random.uniform(predefinicoes["tempo_vida_minimo"], predefinicoes["tempo_vida_maximo"])
+
         dados["particulas"].append({
-            "x": posicao_x,
-            "y": posicao_y,
+            "x": posicao_x + predefinicoes["variacao_centro"],
+            "y": posicao_y + predefinicoes["variacao_centro"],
             "velocidade_x": velocidade_x,
             "velocidade_y": velocidade_y,
             "tempo_vida": tempo_vida,
-            "cor": cor
+            "cor": predefinicoes["cor"]
         })
 
 
