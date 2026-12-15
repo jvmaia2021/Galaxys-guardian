@@ -8,7 +8,7 @@ import pygame
 
 from config import LARGURA, ALTURA, TITULO
 from config import ROXO, PRETO, BRANCO
-from efeitos import desenhar_triangulo
+from efeitos import desenhar_triangulo, criar_particulas
 from itens import criar_item, atualizar_itens, desenhar_itens
 from jogador import mover_jogador, atirar, atualizar_zona, desenhar_jogador
 from inimigos import criar_sentinela
@@ -93,10 +93,7 @@ while True:
             pygame.time.set_timer(TEMPO_ATAQUE_NAVE_MAE, 0)
             dados["fim_tempo"] = 2.5
             dados["particulas"].clear()
-            for _ in range(70):
-                dados["particulas"].append({"x": dados["nave_mae"]["x"] + 50, "y": dados["nave_mae"]["y"] + 50,
-                    "velocidade_x": random.uniform(-3, 3), "velocidade_y": random.uniform(-3, 3),
-                    "tempo_vida": random.randint(30, 60), "cor": ROXO})
+            criar_particulas(70,dados, dados["nave_mae"]["x"] + 50, dados["nave_mae"]["y"] + 50, random.uniform(-3, 3,),random.uniform(-3, 3), random.randint(30, 60), ROXO)
 
         atualizar_itens(dados, retangulo_jogador)
         if dados["vidas"] <= 0 and estado_jogo == 'JOGANDO':
@@ -104,15 +101,7 @@ while True:
             pygame.time.set_timer(TEMPO_ATAQUE_NAVE_MAE, 0)
             dados["fim_tempo"] = 2.0
             dados["particulas"].clear()
-            for _ in range(50):
-                dados["particulas"].append({
-                    "x": dados["nave_x"],
-                    "y": dados["nave_y"],
-                    "velocidade_x": random.uniform(-4, 4),
-                    "velocidade_y": random.uniform(-4, 4),
-                    "tempo_vida": random.randint(30, 50),
-                    "cor": BRANCO
-                })
+            criar_particulas(50, dados, dados["nave_x"], dados["nave_y"], random.uniform(-4, 4), random.uniform(-4, 4), random.randint(30, 50), BRANCO)
 
     tela.fill(PRETO)
     for estrela in estrelas:
@@ -132,22 +121,12 @@ while True:
         dados["fim_tempo"] -= delta_tempo
         if estado_jogo == 'DERROTA_ESPERA':
 
-            for _ in range(3):
-                dados["particulas"].append({
-                    "x": dados["nave_x"], "y": dados["nave_y"],
-                    "velocidade_x": random.uniform(-3, 3), "velocidade_y": random.uniform(-3, 3),
-                    "tempo_vida": 30, "cor": BRANCO
-                })
+            criar_particulas(3, dados, dados["nave_x"], dados["nave_y"], random.uniform(-3, 3), random.uniform(-3, 3), 30, BRANCO)
 
             desenhar_triangulo(tela, BRANCO, (dados["nave_x"], dados["nave_y"]), 14, "CIMA")
 
         elif estado_jogo == 'VITORIA_ESPERA':
-            for _ in range(3):
-                dados["particulas"].append({
-                    "x": dados["nave_mae"]["x"] + 50, "y": dados["nave_mae"]["y"] + 50,
-                    "velocidade_x": random.uniform(-5, 5), "velocidade_y": random.uniform(-5, 5),
-                    "tempo_vida": 40, "cor": ROXO
-                })
+            criar_particulas(3, dados, dados["nave_mae"]["x"] + 50, dados["nave_mae"]["y"] + 50, random.uniform(-5, 5), random.uniform(-5, 5), 40, ROXO)
 
             pygame.draw.rect(tela, ROXO, (dados["nave_mae"]["x"], dados["nave_mae"]["y"], 100, 100))
 
