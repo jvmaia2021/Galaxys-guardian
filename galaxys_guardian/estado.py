@@ -26,8 +26,8 @@ def reiniciar_jogo():
             "pulso_tempo": 0,
             "regeneracao": False
         },
-        "asteroides": [],
-        "patrulheiros": [], "itens": [], "lasers": [], "ataques_nave_mae": [], "particulas": [], "sentinelas": [],
+        "particulas": [],
+        "patrulheiros": [], "itens": [], "lasers": [], "ataques_nave_mae": [],"asteroides": [], "sentinelas": [],
         "tempo_zona": 0,
         "fim_tempo": 0,
         "tempo_fora_zona": 0,

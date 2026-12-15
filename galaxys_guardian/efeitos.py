@@ -1,7 +1,10 @@
 """Reúne as funções responsáveis pelos efeitos visuais."""
+
 import random
 
 import pygame
+
+from config import LARGURA, ALTURA
 
 # --- Funções de criação ---
 
@@ -23,6 +26,17 @@ def criar_particulas(predefinicoes, dados, posicao_x, posicao_y):
             "cor": predefinicoes["cor"]
         })
 
+def criar_estrelas():
+    estrelas = []
+
+    for _ in range(50):
+        estrelas.append({
+            "x": random.randint(0, LARGURA),
+            "y": random.randint(0, ALTURA),
+            "velocidade": random.randint(1, 3)
+        })
+
+    return estrelas
 
 # --- Funções de desenho ---
 def desenhar_triangulo(tela, cor, centro, tamanho, direcao="CIMA"):

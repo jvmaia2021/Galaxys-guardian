@@ -9,7 +9,7 @@ import pygame
 from config import LARGURA, ALTURA, TITULO
 from config import ROXO, PRETO, BRANCO
 from config import particula_fogo_derrota, particula_fogo_vitoria, particula_estouro_derrota, particula_estouro_vitoria
-from efeitos import desenhar_triangulo, criar_particulas
+from efeitos import desenhar_triangulo, criar_particulas, criar_estrelas
 from itens import criar_item, atualizar_itens, desenhar_itens
 from jogador import mover_jogador, atirar, atualizar_zona, desenhar_jogador
 from inimigos import criar_sentinela
@@ -28,7 +28,9 @@ pygame.display.set_caption(f"{TITULO}")
 
 # --- Define o estado inicial ---
 dados = reiniciar_jogo()
-estrelas = [{"x": random.randint(0, LARGURA), "y": random.randint(0, ALTURA), "velocidade": random.randint(1, 3)} for _ in range(50)]
+
+estrelas = criar_estrelas()
+
 relogio = pygame.time.Clock()
 estado_jogo = 'INICIO'
 
@@ -40,6 +42,13 @@ TEMPO_ATAQUE_NAVE_MAE = pygame.USEREVENT + 2
 while True:
     agora = time.time()
     delta_tempo = relogio.get_time() / 1000
+
+    tela.fill(PRETO)
+    for estrela in estrelas:
+        estrela["y"] += estrela["velocidade"]
+        if estrela["y"] > ALTURA: estrela["y"] = 0
+        pygame.draw.circle(tela, BRANCO, (estrela["x"], estrela["y"]), 1)
+
     for evento in pygame.event.get():
         if evento.type == pygame.QUIT:
             pygame.quit()
@@ -103,12 +112,6 @@ while True:
             dados["fim_tempo"] = 2.0
             dados["particulas"].clear()
             criar_particulas(particula_estouro_derrota, dados, dados["nave_x"], dados["nave_y"])
-
-    tela.fill(PRETO)
-    for estrela in estrelas:
-        estrela["y"] += estrela["velocidade"]
-        if estrela["y"] > ALTURA: estrela["y"] = 0
-        pygame.draw.circle(tela, BRANCO, (estrela["x"], estrela["y"]), 1)
 
     for particula in dados["particulas"][:]:
         particula["x"] += particula.get("velocidade_x", 0)
