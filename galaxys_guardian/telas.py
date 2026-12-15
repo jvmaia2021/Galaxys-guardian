@@ -56,7 +56,7 @@ DICAS = [
 # --- Funções ---
 
 def desenhar_fundo(tela, estrelas):
-    """Exibe o fundo preto com estrelas"""
+    """Exibe o fundo com estrelas."""
 
     tela.fill(PRETO)
     desenhar_estrelas(tela, estrelas)
@@ -93,14 +93,13 @@ def gerenciar_fundo_organico(tela):
             dados_fundo["naves"].remove(nave_fundo)
 
 
-def mostrar_carregamento(tela):
+def mostrar_carregamento(tela,estrelas):
     """Exibe a animação de carregamento e aguarda a confirmação do jogador."""
 
     relogio_carregamento = pygame.time.Clock()
-    estrelas_carregamento = [
-        {"x": random.randint(0, LARGURA), "y": random.randint(0, ALTURA), "velocidade": random.randint(1, 3)}
-        for _ in range(40)
-    ]
+    #estrelas_carregamento = [
+     #   {"x": random.randint(0, LARGURA), "y": random.randint(0, ALTURA), "velocidade": random.randint(1, 3)}
+      #  for _ in range(40)]
     dica = random.choice(DICAS)
     ultimo_troca_dica = time.time()
     progresso = 0
@@ -115,20 +114,20 @@ def mostrar_carregamento(tela):
 
             if progresso >= 100 and evento.type == pygame.KEYDOWN: esperando = False
 
-        tela.fill(PRETO)
+        desenhar_fundo(tela,estrelas)
         gerenciar_fundo_organico(tela)
         largura_barra, altura_barra = 300, 20
         barra_x, barra_y = LARGURA // 2 - largura_barra // 2, ALTURA // 2
         pygame.draw.rect(tela, BRANCO, (barra_x, barra_y, largura_barra, altura_barra), 2)
         pygame.draw.rect(tela, VERDE, (barra_x + 2, barra_y + 2, min(progresso, 100) * 2.96, altura_barra - 4))
 
-        for estrela in estrelas_carregamento:
-            estrela["y"] += estrela["velocidade"]
-            if estrela["y"] > ALTURA:
-                estrela["y"] = 0
-                estrela["x"] = random.randint(0, LARGURA)
+        #for estrela in estrelas_carregamento:
+         #   estrela["y"] += estrela["velocidade"]
+          #  if estrela["y"] > ALTURA:
+           #     estrela["y"] = 0
+            #    estrela["x"] = random.randint(0, LARGURA)
 
-            pygame.draw.circle(tela, BRANCO, (estrela["x"], estrela["y"]), 1)
+            #pygame.draw.circle(tela, BRANCO, (estrela["x"], estrela["y"]), 1)
 
         if progresso < 100:
             texto_status = fonte_media.render(

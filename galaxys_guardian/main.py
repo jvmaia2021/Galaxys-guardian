@@ -44,7 +44,7 @@ while True:
     agora = time.time()
     delta_tempo = relogio.get_time() / 1000
 
-    desenhar_fundo(tela,estrelas)
+    desenhar_fundo(tela, estrelas)
 
     for evento in pygame.event.get():
         if evento.type == pygame.QUIT:
@@ -64,7 +64,7 @@ while True:
 
         elif evento.type == pygame.KEYDOWN:
             if estado_jogo == 'INICIO' and evento.key == pygame.K_SPACE:
-                mostrar_carregamento(tela)
+                mostrar_carregamento(tela,estrelas)
                 dados = reiniciar_jogo()
                 estado_jogo = 'JOGANDO'
 
