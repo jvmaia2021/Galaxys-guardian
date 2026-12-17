@@ -48,6 +48,15 @@ def criar_sentinela(fase=1):
         "velocidade_x": 0
     }
 
+def sortear_sentinela(dados):
+    """"""
+    chance_sentinela = 0.001 if dados["nave_mae"]["ativo"] else 0.0005
+    if random.random() < chance_sentinela:
+        dados["sentinelas"].append(criar_sentinela(dados["fase"]))
+        dados["mensagem_texto"] = "CUIDADO: SENTINELA DETECTADA!"
+        dados["mensagem_cor"] = ROXO
+        dados["mensagem_tempo"] = 2
+
 def atualizar_asteroides(dados, retangulo_jogador):
     """Move os asteroides, verifica colisões e reposiciona os que saem da tela."""
 

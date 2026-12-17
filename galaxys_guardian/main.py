@@ -14,7 +14,7 @@ from efeitos import desenhar_triangulo, desenhar_particulas
 from efeitos import criar_particulas, criar_estrelas
 from itens import criar_item, atualizar_itens, desenhar_itens
 from jogador import mover_jogador, atirar, atualizar_zona, desenhar_jogador
-from inimigos import criar_sentinela
+from inimigos import sortear_sentinela
 from inimigos import atualizar_nave_mae, atualizar_asteroides, atualizar_sentinela, atualizar_patrulheiro
 from inimigos import desenhar_inimigos, desenhar_nave_mae
 from inimigos import disparar_ataque_nave_mae
@@ -88,14 +88,10 @@ while True:
         atualizar_sentinela(dados, retangulo_jogador)
 
         if estado_jogo == 'JOGANDO':
-            chance_sentinela = 0.001 if dados["nave_mae"]["ativo"] else 0.0005
-            if random.random() < chance_sentinela:
-                dados["sentinelas"].append(criar_sentinela(dados["fase"]))
-                dados["mensagem_texto"] = "CUIDADO: SENTINELA DETECTADA!"
-                dados["mensagem_cor"] = ROXO
-                dados["mensagem_tempo"] = 2
+            sortear_sentinela(dados)
 
         atualizar_nave_mae(dados, delta_tempo, retangulo_jogador)
+
         if atualizar_lasers(dados) and estado_jogo == 'JOGANDO':
             estado_jogo = 'VITORIA_ESPERA'
             pygame.time.set_timer(TEMPO_ATAQUE_NAVE_MAE, 0)
