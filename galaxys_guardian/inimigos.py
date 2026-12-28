@@ -190,7 +190,7 @@ def desenhar_nave_mae(tela, dados, estado_jogo):
     if estado_jogo == 'VITORIA_ESPERA':
         pygame.draw.rect(tela, ROXO, (dados["nave_mae"]["x"], dados["nave_mae"]["y"], 100, 100))
 
-    else:
+    if dados["nave_mae"]["ativo"] == True:
         transparencia_nave_mae = 255
         if dados["nave_mae"]["pulsando"]:
             transparencia_nave_mae = int(200 + 55 * math.sin(time.time() * 8))
