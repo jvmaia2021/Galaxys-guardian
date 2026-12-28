@@ -46,6 +46,7 @@ while True:
     delta_tempo = relogio.get_time() / 1000
 
     desenhar_fundo(tela, estrelas)
+    desenhar_particulas(tela,dados)
 
     for evento in pygame.event.get():
         if evento.type == pygame.QUIT:
@@ -71,6 +72,18 @@ while True:
 
             elif estado_jogo in ['DERROTA', 'VITORIA']:
                 estado_jogo = 'INICIO'
+
+    if estado_jogo == 'INICIO':
+        desenhar_inicio(tela)
+
+    elif estado_jogo == 'JOGANDO':
+        desenhar_avisos(tela, dados, delta_tempo)
+        desenhar_jogador(tela, dados, agora)
+        desenhar_inimigos(tela, dados)
+        desenhar_itens(tela, dados)
+        desenhar_nave_mae(tela, dados, estado_jogo)
+        desenhar_lasers(tela, dados)
+        desenhar_painel(tela, dados)
 
     if estado_jogo in ['JOGANDO', 'VITORIA_ESPERA', 'DERROTA_ESPERA']:
         mover_jogador(dados, estado_jogo)
@@ -100,14 +113,13 @@ while True:
             criar_particulas(particula_estouro_vitoria, dados, dados["nave_mae"]["x"], dados["nave_mae"]["y"])
 
         atualizar_itens(dados, retangulo_jogador)
+
         if dados["vidas"] <= 0 and estado_jogo == 'JOGANDO':
             estado_jogo = 'DERROTA_ESPERA'
             pygame.time.set_timer(TEMPO_ATAQUE_NAVE_MAE, 0)
             dados["fim_tempo"] = 2.0
             dados["particulas"].clear()
             criar_particulas(particula_estouro_derrota, dados, dados["nave_x"], dados["nave_y"])
-
-    desenhar_particulas(tela,dados)
 
     if estado_jogo in ['VITORIA_ESPERA', 'DERROTA_ESPERA']:
         dados["fim_tempo"] -= delta_tempo
@@ -124,18 +136,6 @@ while True:
 
         if dados["fim_tempo"] <= 0:
             estado_jogo = 'VITORIA' if estado_jogo == 'VITORIA_ESPERA' else 'DERROTA'
-
-    if estado_jogo == 'INICIO':
-        desenhar_inicio(tela)
-
-    elif estado_jogo == 'JOGANDO':
-        desenhar_avisos(tela, dados, delta_tempo)
-        desenhar_jogador(tela, dados, agora)
-        desenhar_inimigos(tela, dados)
-        desenhar_itens(tela, dados)
-        desenhar_nave_mae(tela, dados, estado_jogo)
-        desenhar_lasers(tela, dados)
-        desenhar_painel(tela, dados)
 
     elif estado_jogo == 'VITORIA':
         desenhar_vitoria(tela, dados)

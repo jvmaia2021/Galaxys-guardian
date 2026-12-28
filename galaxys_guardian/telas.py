@@ -6,11 +6,12 @@ import time
 import math
 
 import pygame
-pygame.font.init()
 
 from config import ALTURA, LARGURA, VERSAO
 from config import BRANCO, PRETO, VERDE, AMARELO, CIANO, VERMELHO, LARANJA, AZUL
 from  efeitos import desenhar_estrelas
+
+pygame.font.init()
 
 # --- Configurações e dicas ---
 fonte_pequena = pygame.font.SysFont("arial", 22, bold=True)

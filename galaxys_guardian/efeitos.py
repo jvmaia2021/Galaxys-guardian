@@ -89,13 +89,13 @@ def desenhar_estrelas (tela, estrelas):
 
         desenhar_circulo(tela, estrela)
 
-def desenhar_particulas(tela, particulas):
+def desenhar_particulas(tela, dados):
     """Desenha circulos com velocidade e direção definidos."""
 
-    for particula in particulas["particulas"][:]:
+    for particula in dados["particulas"][:]:
         particula["x"] += particula.get("velocidade_x", 0)
         particula["y"] += particula.get("velocidade_y", 0)
         particula["tempo_vida"] -= 1
         desenhar_circulo(tela, particula)
         if particula["tempo_vida"] <= 0:
-            particulas["particulas"].remove(particula)
+            dados["particulas"].remove(particula)

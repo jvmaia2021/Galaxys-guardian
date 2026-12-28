@@ -58,7 +58,7 @@ particula_fogo_vitoria = {
     "velocidade_maxima_y":5,
     "velocidade_minima_y":-5,
     "tempo_vida_maximo":40,
-    "tempo_vida_minimo":39,
+    "tempo_vida_minimo":40,
     "cor": ROXO,
     "raio": 2,
     "espessura": 0
@@ -72,12 +72,25 @@ particula_fogo_derrota = {
     "velocidade_maxima_y":3,
     "velocidade_minima_y":-3,
     "tempo_vida_maximo":30,
-    "tempo_vida_minimo":29,
+    "tempo_vida_minimo":30,
     "cor": BRANCO,
     "raio": 2,
     "espessura": 0
 }
 
+particula_impacto_nave_mae = {
+    "quantidade": 3,
+    "variacao_centro": 0,
+    "velocidade_maxima_x":2,
+    "velocidade_minima_x":-2,
+    "velocidade_maxima_y":2,
+    "velocidade_minima_y":-2,
+    "tempo_vida_maximo":30,
+    "tempo_vida_minimo":30,
+    "cor": BRANCO,
+    "raio": 2,
+    "espessura": 0
+}
 # --- Predefinicções de estrelas ---
 
 predefinicao_estrelas = {
