@@ -107,8 +107,7 @@ while True:
 
         if estado_jogo == 'JOGANDO':
             sortear_sentinela(dados)
-
-        atualizar_nave_mae(dados, delta_tempo, retangulo_jogador)
+            atualizar_nave_mae(dados, delta_tempo, retangulo_jogador)
 
         if atualizar_lasers(dados) and estado_jogo == 'JOGANDO':
             estado_jogo = 'VITORIA_ESPERA'
@@ -136,7 +135,7 @@ while True:
 
         elif estado_jogo == 'VITORIA_ESPERA':
             criar_particulas(particula_fogo_vitoria, dados, dados["nave_mae"]["x"], dados["nave_mae"]["y"])
-            pygame.draw.rect(tela, ROXO, (dados["nave_mae"]["x"], dados["nave_mae"]["y"], 100, 100))
+            desenhar_nave_mae(tela, dados, estado_jogo)
 
         if dados["fim_tempo"] <= 0:
             estado_jogo = 'VITORIA' if estado_jogo == 'VITORIA_ESPERA' else 'DERROTA'

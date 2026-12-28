@@ -185,9 +185,12 @@ def desenhar_inimigos(tela, dados):
         )
 
 def desenhar_nave_mae(tela, dados, estado_jogo):
-    """Desenha a nave-mãe, seu núcleo, sua barra de vida e seus projéteis"""
+    """Desenha a nave-mãe, seu núcleo, sua barra de vida, seus projéteis e sua explosão"""
 
-    if dados["nave_mae"]["ativo"] and (estado_jogo == 'JOGANDO' or estado_jogo == 'VITORIA_ESPERA'):
+    if estado_jogo == 'VITORIA_ESPERA':
+        pygame.draw.rect(tela, ROXO, (dados["nave_mae"]["x"], dados["nave_mae"]["y"], 100, 100))
+
+    else:
         transparencia_nave_mae = 255
         if dados["nave_mae"]["pulsando"]:
             transparencia_nave_mae = int(200 + 55 * math.sin(time.time() * 8))
