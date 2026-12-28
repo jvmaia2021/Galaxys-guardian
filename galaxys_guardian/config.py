@@ -22,7 +22,7 @@ ROSA = (255, 182, 193)
 
 # --- Predefinições de Jogo ---
 
-PREDEFINICOES_INICIO = {
+PREDEFINICOES_JOGO = {
 
 }
 
@@ -30,6 +30,8 @@ PREDEFINICOES_JOGABILIDADE = {
     "vidas_emergencia" : 2,
     "fase_final" : 10,
     "pontos_fase" : 50,
+    "fim_tempo_vitoria" : 2.5,
+    "fim_tempo_derrota" : 2.0,
 }
 
 PREDEFINICOES_JOGADOR = {

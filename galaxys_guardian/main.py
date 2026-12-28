@@ -7,12 +7,13 @@ import sys
 import pygame
 
 from config import LARGURA, ALTURA, TITULO
-from config import ROXO, BRANCO
+from config import BRANCO
 from config import predefinicao_estrelas
 from config import particula_fogo_derrota, particula_fogo_vitoria, particula_estouro_derrota, particula_estouro_vitoria
 from config import PREDEFINICOES_JOGABILIDADE, PREDEFINICOES_JOGADOR
 from efeitos import desenhar_triangulo, desenhar_particulas
 from efeitos import criar_particulas, criar_estrelas
+from efeitos import mudanca_tela
 from itens import criar_item, atualizar_itens, desenhar_itens
 from jogador import mover_jogador, atirar, atualizar_zona, desenhar_jogador
 from inimigos import sortear_sentinela
@@ -113,9 +114,7 @@ while True:
             estado_jogo = 'VITORIA_ESPERA'
             pygame.time.set_timer(TEMPO_ATAQUE_NAVE_MAE, 0)
 
-            dados["fim_tempo"] = 2.5
-            dados["particulas"].clear()
-            criar_particulas(particula_estouro_vitoria, dados, dados["nave_mae"]["x"], dados["nave_mae"]["y"])
+            mudanca_tela(PREDEFINICOES_JOGABILIDADE["fim_tempo_vitoria"], particula_estouro_vitoria, dados, dados["nave_mae"]["x"], dados["nave_mae"]["y"])
 
         atualizar_itens(dados, retangulo_jogador)
 
@@ -123,9 +122,7 @@ while True:
             estado_jogo = 'DERROTA_ESPERA'
             pygame.time.set_timer(TEMPO_ATAQUE_NAVE_MAE, 0)
 
-            dados["fim_tempo"] = 2.0
-            dados["particulas"].clear()
-            criar_particulas(particula_estouro_derrota, dados, dados["nave_x"], dados["nave_y"])
+            mudanca_tela(PREDEFINICOES_JOGABILIDADE["fim_tempo_derrota"], particula_estouro_derrota, dados, dados["nave_x"], dados["nave_y"])
 
     if estado_jogo in ['VITORIA_ESPERA', 'DERROTA_ESPERA']:
         dados["fim_tempo"] -= delta_tempo

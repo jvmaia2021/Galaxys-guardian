@@ -99,3 +99,10 @@ def desenhar_particulas(tela, dados):
         desenhar_circulo(tela, particula)
         if particula["tempo_vida"] <= 0:
             dados["particulas"].remove(particula)
+
+def mudanca_tela(predefinicao_tempo, predefinicao_particulas, dados, posicao_x, posicao_y):
+    """"""
+
+    dados["fim_tempo"] = predefinicao_tempo
+    dados["particulas"].clear()
+    criar_particulas(predefinicao_particulas, dados, posicao_x, posicao_y)
