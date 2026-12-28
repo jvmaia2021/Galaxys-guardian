@@ -3,8 +3,9 @@
 import pygame
 
 from config import LARGURA, ALTURA
-from config import BRANCO, AMARELO, LARANJA
+from config import BRANCO, AMARELO
 from config import predefinicao_aura_escudo, predefinicao_aura_tiro, predefinicao_aura_plasma
+from config import PREDEFINICOES_JOGADOR
 from efeitos import desenhar_triangulo, desenhar_circulo
 
 # --- Funções ---
@@ -81,9 +82,9 @@ def atualizar_zona(dados, delta_tempo):
 def desenhar_jogador(tela, dados, agora):
     """Desenha a nave do jogador e suas auras de proteção e munição."""
 
-    cor_jogador = BRANCO
+    cor_jogador = PREDEFINICOES_JOGADOR["cor_jogador"]
     if dados["estado_jogador"] != "NORMAL" and (int(agora * 10) % 2 == 0):
-        cor_jogador = AMARELO
+        cor_jogador = PREDEFINICOES_JOGADOR["cor_jogador_penalizado"]
 
     if dados["escudo"] > 0:
         escudos = {
@@ -123,6 +124,6 @@ def desenhar_jogador(tela, dados, agora):
         tela,
         cor_jogador,
         (dados["nave_x"], dados["nave_y"]),
-        14,
+        PREDEFINICOES_JOGADOR["tamanho_jogador"],
         "CIMA"
     )

@@ -20,6 +20,27 @@ ROXO = (150, 0, 255)
 LARANJA = (255, 165, 0)
 ROSA = (255, 182, 193)
 
+# --- Predefinições de Jogo ---
+
+PREDEFINICOES_INICIO = {
+
+}
+
+PREDEFINICOES_JOGABILIDADE = {
+    "vidas_emergencia" : 2,
+    "fase_final" : 10,
+    "pontos_fase" : 50,
+}
+
+PREDEFINICOES_JOGADOR = {
+    "centro_jogador_colisao" : 12,
+    "largura_jogador_colisao" : 24,
+    "altura_jogador_colisao" : 24,
+    "tamanho_jogador" : 14,
+    "cor_jogador": BRANCO,
+    "cor_jogador_penalizado" : AMARELO
+}
+
 # --- Predefinições de particulas ---
 
 particula_estouro_vitoria = {
