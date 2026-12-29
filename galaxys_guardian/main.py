@@ -90,7 +90,9 @@ while True:
     if estado_jogo in ['JOGANDO', 'VITORIA_ESPERA', 'DERROTA_ESPERA']:
         mover_jogador(dados, estado_jogo)
         atualizar_zona(dados, delta_tempo)
-        subir_fase(dados, TEMPO_ATAQUE_NAVE_MAE)
+
+        if subir_fase(dados) and estado_jogo == 'JOGANDO' :
+            pygame.time.set_timer(TEMPO_ATAQUE_NAVE_MAE, PREDEFINICOES_JOGO["tempo_fase"])
 
         retangulo_jogador = pygame.Rect(
             dados["nave_x"] - PREDEFINICOES_JOGADOR["centro_jogador_colisao"],
@@ -152,3 +154,4 @@ while True:
 
     pygame.display.flip()
     relogio.tick(60)
+

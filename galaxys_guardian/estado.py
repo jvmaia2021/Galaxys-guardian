@@ -1,6 +1,4 @@
-"""Cria o estado inicial de uma partida"""
-
-import pygame
+"""Cria o estado inicial de uma partida."""
 
 from config import PREDEFINICOES_JOGO, PREDEFINICOES_JOGADOR
 from config import PREDEFINICAO_NAVE_MAE
@@ -60,7 +58,7 @@ def reiniciar_jogo():
 
     return dados
 
-def subir_fase (dados, tempo):
+def subir_fase(dados):
     """"""
 
     if dados["fase"] < PREDEFINICOES_JOGO["fase_final"] and dados["pontos"] >= dados["fase"] * \
@@ -68,5 +66,8 @@ def subir_fase (dados, tempo):
         dados["fase"] += 1
         if dados["fase"] == PREDEFINICOES_JOGO["fase_final"]:
             dados["nave_mae"]["ativo"] = True
-            pygame.time.set_timer(tempo, PREDEFINICOES_JOGO["tempo_fase"])
             dados["asteroides"].clear()
+
+            return True
+
+    return False
