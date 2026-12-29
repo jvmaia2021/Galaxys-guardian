@@ -1,6 +1,9 @@
 """Cria o estado inicial de uma partida"""
 
+import pygame
+
 from config import LARGURA, ALTURA, ROSA
+from config import PREDEFINICOES_JOGABILIDADE
 from inimigos import criar_asteroide
 
 
@@ -43,3 +46,12 @@ def reiniciar_jogo():
     dados["asteroides"] = [criar_asteroide(dados["fase"]) for _ in range(4)]
 
     return dados
+
+def subir_fase (dados, TEMPO_ATAQUE_NAVE_MAE):
+    if dados["fase"] < PREDEFINICOES_JOGABILIDADE["fase_final"] and dados["pontos"] >= dados["fase"] * \
+            PREDEFINICOES_JOGABILIDADE["pontos_fase"]:
+        dados["fase"] += 1
+        if dados["fase"] == PREDEFINICOES_JOGABILIDADE["fase_final"]:
+            dados["nave_mae"]["ativo"] = True
+            pygame.time.set_timer(TEMPO_ATAQUE_NAVE_MAE, 1000)
+            dados["asteroides"].clear()

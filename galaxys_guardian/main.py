@@ -21,7 +21,7 @@ from inimigos import atualizar_nave_mae, atualizar_asteroides, atualizar_sentine
 from inimigos import desenhar_inimigos, desenhar_nave_mae
 from inimigos import disparar_ataque_nave_mae
 from combate import atualizar_lasers, desenhar_lasers
-from estado import reiniciar_jogo
+from estado import reiniciar_jogo, subir_fase
 from telas import mostrar_carregamento, desenhar_fundo
 from telas import desenhar_painel, desenhar_avisos, desenhar_vitoria, desenhar_derrota,desenhar_inicio
 
@@ -90,12 +90,7 @@ while True:
     if estado_jogo in ['JOGANDO', 'VITORIA_ESPERA', 'DERROTA_ESPERA']:
         mover_jogador(dados, estado_jogo)
         atualizar_zona(dados, delta_tempo)
-        if dados["fase"] < PREDEFINICOES_JOGABILIDADE["fase_final"] and dados["pontos"] >= dados["fase"] * PREDEFINICOES_JOGABILIDADE["pontos_fase"]:
-            dados["fase"] += 1
-            if dados["fase"] == PREDEFINICOES_JOGABILIDADE["fase_final"]:
-                dados["nave_mae"]["ativo"] = True
-                pygame.time.set_timer(TEMPO_ATAQUE_NAVE_MAE, 1000)
-                dados["asteroides"].clear()
+        subir_fase(dados, TEMPO_ATAQUE_NAVE_MAE)
 
         retangulo_jogador = pygame.Rect(
             dados["nave_x"] - PREDEFINICOES_JOGADOR["centro_jogador_colisao"],
@@ -114,7 +109,13 @@ while True:
             estado_jogo = 'VITORIA_ESPERA'
             pygame.time.set_timer(TEMPO_ATAQUE_NAVE_MAE, 0)
 
-            mudanca_tela(PREDEFINICOES_JOGABILIDADE["fim_tempo_vitoria"], particula_estouro_vitoria, dados, dados["nave_mae"]["x"], dados["nave_mae"]["y"])
+            mudanca_tela(
+                PREDEFINICOES_JOGABILIDADE["fim_tempo_vitoria"],
+                particula_estouro_vitoria,
+                dados,
+                dados["nave_mae"]["x"],
+                dados["nave_mae"]["y"]
+            )
 
         atualizar_itens(dados, retangulo_jogador)
 
@@ -122,7 +123,13 @@ while True:
             estado_jogo = 'DERROTA_ESPERA'
             pygame.time.set_timer(TEMPO_ATAQUE_NAVE_MAE, 0)
 
-            mudanca_tela(PREDEFINICOES_JOGABILIDADE["fim_tempo_derrota"], particula_estouro_derrota, dados, dados["nave_x"], dados["nave_y"])
+            mudanca_tela(
+                PREDEFINICOES_JOGABILIDADE["fim_tempo_derrota"],
+                particula_estouro_derrota,
+                dados,
+                dados["nave_x"],
+                dados["nave_y"]
+            )
 
     if estado_jogo in ['VITORIA_ESPERA', 'DERROTA_ESPERA']:
         dados["fim_tempo"] -= delta_tempo
