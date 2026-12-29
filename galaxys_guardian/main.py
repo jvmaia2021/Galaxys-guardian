@@ -75,18 +75,6 @@ while True:
             elif estado_jogo in ['DERROTA', 'VITORIA']:
                 estado_jogo = 'INICIO'
 
-    if estado_jogo == 'INICIO':
-        desenhar_inicio(tela)
-
-    elif estado_jogo == 'JOGANDO':
-        desenhar_avisos(tela, dados, delta_tempo)
-        desenhar_jogador(tela, dados, agora)
-        desenhar_inimigos(tela, dados)
-        desenhar_itens(tela, dados)
-        desenhar_nave_mae(tela, dados, estado_jogo)
-        desenhar_lasers(tela, dados)
-        desenhar_painel(tela, dados)
-
     if estado_jogo in ['JOGANDO', 'VITORIA_ESPERA', 'DERROTA_ESPERA']:
         mover_jogador(dados, estado_jogo)
         atualizar_zona(dados, delta_tempo)
@@ -133,6 +121,18 @@ while True:
                 dados["nave_y"]
             )
 
+    if estado_jogo == 'INICIO':
+        desenhar_inicio(tela)
+
+    elif estado_jogo == 'JOGANDO':
+        desenhar_avisos(tela, dados, delta_tempo)
+        desenhar_jogador(tela, dados, agora)
+        desenhar_inimigos(tela, dados)
+        desenhar_itens(tela, dados)
+        desenhar_nave_mae(tela, dados, estado_jogo)
+        desenhar_lasers(tela, dados)
+        desenhar_painel(tela, dados)
+
     if estado_jogo in ['VITORIA_ESPERA', 'DERROTA_ESPERA']:
         dados["fim_tempo"] -= delta_tempo
         if estado_jogo == 'DERROTA_ESPERA':
@@ -145,6 +145,7 @@ while True:
 
         if dados["fim_tempo"] <= 0:
             estado_jogo = 'VITORIA' if estado_jogo == 'VITORIA_ESPERA' else 'DERROTA'
+
 
     elif estado_jogo == 'VITORIA':
         desenhar_vitoria(tela, dados)
