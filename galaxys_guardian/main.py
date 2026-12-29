@@ -50,6 +50,8 @@ while True:
     desenhar_fundo(tela, estrelas)
     desenhar_particulas(tela,dados)
 
+# --- Eventos ---
+
     for evento in pygame.event.get():
         if evento.type == pygame.QUIT:
             pygame.quit()
@@ -76,62 +78,62 @@ while True:
                 estado_jogo = 'INICIO'
 
     if estado_jogo in ['JOGANDO', 'VITORIA_ESPERA', 'DERROTA_ESPERA']:
-        mover_jogador(dados, estado_jogo)
-        atualizar_zona(dados, delta_tempo)
-
-        if subir_fase(dados) and estado_jogo == 'JOGANDO' :
-            pygame.time.set_timer(TEMPO_ATAQUE_NAVE_MAE, PREDEFINICOES_JOGO["tempo_fase"])
-
         retangulo_jogador = pygame.Rect(
             dados["nave_x"] - PREDEFINICOES_JOGADOR["centro_jogador_colisao"],
             dados["nave_y"] - PREDEFINICOES_JOGADOR["centro_jogador_colisao"],
             PREDEFINICOES_JOGADOR["largura_jogador_colisao"],
             PREDEFINICOES_JOGADOR["altura_jogador_colisao"])
+        mover_jogador(dados, estado_jogo)
         atualizar_asteroides(dados, retangulo_jogador)
         atualizar_patrulheiro(dados, retangulo_jogador)
         atualizar_sentinela(dados, retangulo_jogador)
+        atualizar_itens(dados, retangulo_jogador)
+        atualizar_zona(dados, delta_tempo)
 
         if estado_jogo == 'JOGANDO':
             sortear_sentinela(dados)
             atualizar_nave_mae(dados, delta_tempo, retangulo_jogador)
 
-        if atualizar_lasers(dados) and estado_jogo == 'JOGANDO':
-            estado_jogo = 'VITORIA_ESPERA'
-            pygame.time.set_timer(TEMPO_ATAQUE_NAVE_MAE, 0)
+            if subir_fase(dados) :
+                pygame.time.set_timer(TEMPO_ATAQUE_NAVE_MAE, PREDEFINICOES_JOGO["tempo_fase"])
 
-            mudanca_tela(
-                PREDEFINICOES_JOGO["fim_tempo_vitoria"],
-                particula_estouro_vitoria,
-                dados,
-                dados["nave_mae"]["x"],
-                dados["nave_mae"]["y"]
-            )
+            if atualizar_lasers(dados):
+                estado_jogo = 'VITORIA_ESPERA'
+                pygame.time.set_timer(TEMPO_ATAQUE_NAVE_MAE, 0)
 
-        atualizar_itens(dados, retangulo_jogador)
+                mudanca_tela(
+                    PREDEFINICOES_JOGO["fim_tempo_vitoria"],
+                    particula_estouro_vitoria,
+                    dados,
+                    dados["nave_mae"]["x"],
+                    dados["nave_mae"]["y"]
+                )
 
-        if dados["vidas"] <= 0 and estado_jogo == 'JOGANDO':
-            estado_jogo = 'DERROTA_ESPERA'
-            pygame.time.set_timer(TEMPO_ATAQUE_NAVE_MAE, 0)
+            if dados["vidas"] <= 0:
+                estado_jogo = 'DERROTA_ESPERA'
+                pygame.time.set_timer(TEMPO_ATAQUE_NAVE_MAE, 0)
 
-            mudanca_tela(
-                PREDEFINICOES_JOGO["fim_tempo_derrota"],
-                particula_estouro_derrota,
-                dados,
-                dados["nave_x"],
-                dados["nave_y"]
-            )
+                mudanca_tela(
+                    PREDEFINICOES_JOGO["fim_tempo_derrota"],
+                    particula_estouro_derrota,
+                    dados,
+                    dados["nave_x"],
+                    dados["nave_y"]
+                )
+
+# --- Desenho ---
 
     if estado_jogo == 'INICIO':
         desenhar_inicio(tela)
 
     elif estado_jogo == 'JOGANDO':
+        desenhar_painel(tela, dados)
         desenhar_avisos(tela, dados, delta_tempo)
         desenhar_jogador(tela, dados, agora)
-        desenhar_inimigos(tela, dados)
-        desenhar_itens(tela, dados)
         desenhar_nave_mae(tela, dados, estado_jogo)
         desenhar_lasers(tela, dados)
-        desenhar_painel(tela, dados)
+        desenhar_itens(tela, dados)
+        desenhar_inimigos(tela, dados)
 
     if estado_jogo in ['VITORIA_ESPERA', 'DERROTA_ESPERA']:
         dados["fim_tempo"] -= delta_tempo
