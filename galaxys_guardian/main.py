@@ -10,7 +10,7 @@ from config import LARGURA, ALTURA, TITULO
 from config import BRANCO
 from config import predefinicao_estrelas
 from config import particula_fogo_derrota, particula_fogo_vitoria, particula_estouro_derrota, particula_estouro_vitoria
-from config import PREDEFINICOES_JOGABILIDADE, PREDEFINICOES_JOGADOR
+from config import PREDEFINICOES_JOGO, PREDEFINICOES_JOGADOR
 from efeitos import desenhar_triangulo, desenhar_particulas
 from efeitos import criar_particulas, criar_estrelas
 from efeitos import mudanca_tela
@@ -57,7 +57,7 @@ while True:
 
         if estado_jogo == 'JOGANDO':
             if evento.type == TEMPO_ITEM:
-                novo_item = criar_item(dados, emergencia_vida=(dados["vidas"] <= PREDEFINICOES_JOGABILIDADE["vidas_emergencia"]))
+                novo_item = criar_item(dados, emergencia_vida=(dados["vidas"] <= PREDEFINICOES_JOGO["vidas_emergencia"]))
                 dados["itens"].append(novo_item)
 
             if evento.type == TEMPO_ATAQUE_NAVE_MAE and dados["nave_mae"]["ativo"]:
@@ -110,7 +110,7 @@ while True:
             pygame.time.set_timer(TEMPO_ATAQUE_NAVE_MAE, 0)
 
             mudanca_tela(
-                PREDEFINICOES_JOGABILIDADE["fim_tempo_vitoria"],
+                PREDEFINICOES_JOGO["fim_tempo_vitoria"],
                 particula_estouro_vitoria,
                 dados,
                 dados["nave_mae"]["x"],
@@ -124,7 +124,7 @@ while True:
             pygame.time.set_timer(TEMPO_ATAQUE_NAVE_MAE, 0)
 
             mudanca_tela(
-                PREDEFINICOES_JOGABILIDADE["fim_tempo_derrota"],
+                PREDEFINICOES_JOGO["fim_tempo_derrota"],
                 particula_estouro_derrota,
                 dados,
                 dados["nave_x"],

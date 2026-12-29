@@ -23,15 +23,16 @@ ROSA = (255, 182, 193)
 # --- Predefinições de Jogo ---
 
 PREDEFINICOES_JOGO = {
-
-}
-
-PREDEFINICOES_JOGABILIDADE = {
     "vidas_emergencia" : 2,
     "fase_final" : 10,
     "pontos_fase" : 50,
     "fim_tempo_vitoria" : 2.5,
     "fim_tempo_derrota" : 2.0,
+    "zona_y_limite": ALTURA - 80,
+    "mensagem_cor": ROSA,
+    "pontos": 0,
+    "fase": 1,
+    "tempo_fase" : 1000
 }
 
 PREDEFINICOES_JOGADOR = {
@@ -40,7 +41,23 @@ PREDEFINICOES_JOGADOR = {
     "altura_jogador_colisao" : 24,
     "tamanho_jogador" : 14,
     "cor_jogador": BRANCO,
-    "cor_jogador_penalizado" : AMARELO
+    "cor_jogador_penalizado" : AMARELO,
+    "x_jogador": LARGURA // 2,
+    "y_jogador": ALTURA // 2,
+    "vidas_jogador_inicial": 5,
+    "vidas_jogador_maximo": 5,
+    "tiros": 10,
+    "plasma_tiros": 0,
+    "escudos": 5,
+}
+
+# --- Predefinições de inimigos ---
+PREDEFINICAO_NAVE_MAE = {
+    "x_nave_mae": LARGURA // 2 - 50,
+    "y_nave_mae": -150,
+    "velocidade_x_nave_mae": 5,
+    "vida_nave_mae": 100,
+    "maximo_vidas_nave_mae": 100,
 }
 
 # --- Predefinições de particulas ---
