@@ -21,6 +21,7 @@ fonte_grande = pygame.font.SysFont("arial", 60, bold=True)
 dados_fundo = {"naves": [], "proximo_surgimento": time.time() + 5}
 
 DICAS = [
+    # --- Dicas ---
     "DICA: O escudo consome 20 pontos por impacto!",
     "DICA: Você fica imune enquanto recupera os sistemas.",
     "DICA: A linha da zona de conforto aparece após 2 segundos.",
@@ -29,29 +30,33 @@ DICAS = [
     "DICA: Quadrados verdes recuperam sua vida.",
     "DICA: A Nave-mãe tem um núcleo!",
     "DICA: Quadrados amarelos te dão mais pontos!",
-    "Alguém realmente lê isso?",
     "DICA: Quadrados cianos recarregam seus lasers.",
     "DICA: As Sentinelas não são suas amigas!",
-    "Vamos salvar a galáxia?",
-    "Nós somos os vilões?",
-    "Quem é esse tal de Mestre Yoga?",
-    "Já não existe uma franquia com esse nome?",
     "DICA: É mais fácil ganhar se você não bater!",
     "DICA: As naves que vêm da lateral são inimigas!",
     "DICA: A cada 50 pontos você sobe de fase!",
-    "Existem gatos galácticos?",
     "DICA: Aperte espaço para atirar!",
-    "Fui atingido! Alguém me ouve?",
     "DICA: Saia da Zona de Conforto.",
     "DICA: A Zona de Conforto tira seus pontos!",
-    "De quem foi essa maldita ideia?",
-    "A Zona de Conforto não faz sentido!",
+
+    # --- Comentários do desenvolvedor ---
     f"Você está jogando a versão {VERSAO}",
+    "Alguém realmente lê isso?",
+    "Já não existe uma franquia com esse nome?",
     "Não adicionamos nada na última atualização!",
     "Este foi o primeiro jogo do criador, aproveite!",
     "Versões beta podem conter erros!",
     "Naves azuis podem mudar de nome em breve!",
-    "O espaço aqui parece tão vazio, alguém deveria mudar isso..."
+    "Quem é esse tal de Mestre Yoga?",
+    "Existem gatos galácticos?",
+    "O espaço aqui parece tão vazio, alguém deveria mudar isso...",
+
+    # --- Contribuições para a história do jogo ---
+    "Vamos salvar a galáxia?",
+    "Nós somos os vilões?",
+    "Fui atingido! Alguém me ouve?",
+    "De quem foi essa maldita ideia?",
+    "A Zona de Conforto não faz sentido!"
 ]
 
 # --- Funções ---

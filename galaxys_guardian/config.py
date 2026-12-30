@@ -32,7 +32,7 @@ PREDEFINICOES_JOGO = {
     "mensagem_cor": ROSA,
     "pontos": 0,
     "fase": 1,
-    "tempo_fase" : 1000
+    "intervalo_ataque_nave_mae" : 1000
 }
 
 PREDEFINICOES_JOGADOR = {

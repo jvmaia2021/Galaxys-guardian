@@ -1,6 +1,5 @@
 """Inicializa o jogo e executa seu loop principal."""
 
-import random
 import time
 import sys
 
@@ -13,7 +12,7 @@ from config import particula_fogo_derrota, particula_fogo_vitoria, particula_est
 from config import PREDEFINICOES_JOGO, PREDEFINICOES_JOGADOR
 from efeitos import desenhar_triangulo, desenhar_particulas
 from efeitos import criar_particulas, criar_estrelas
-from efeitos import mudanca_tela
+from efeitos import preparar_explosao_final
 from itens import criar_item, atualizar_itens, desenhar_itens
 from jogador import mover_jogador, atirar, atualizar_zona, desenhar_jogador
 from inimigos import sortear_sentinela
@@ -47,10 +46,7 @@ while True:
     agora = time.time()
     delta_tempo = relogio.get_time() / 1000
 
-    desenhar_fundo(tela, estrelas)
-    desenhar_particulas(tela,dados)
-
-# --- Eventos ---
+    # --- Eventos ---
 
     for evento in pygame.event.get():
         if evento.type == pygame.QUIT:
@@ -94,14 +90,14 @@ while True:
             sortear_sentinela(dados)
             atualizar_nave_mae(dados, delta_tempo, retangulo_jogador)
 
-            if subir_fase(dados) :
-                pygame.time.set_timer(TEMPO_ATAQUE_NAVE_MAE, PREDEFINICOES_JOGO["tempo_fase"])
+            if subir_fase(dados):
+                pygame.time.set_timer(TEMPO_ATAQUE_NAVE_MAE, PREDEFINICOES_JOGO["intervalo_ataque_nave_mae"])
 
             if atualizar_lasers(dados):
                 estado_jogo = 'VITORIA_ESPERA'
                 pygame.time.set_timer(TEMPO_ATAQUE_NAVE_MAE, 0)
 
-                mudanca_tela(
+                preparar_explosao_final(
                     PREDEFINICOES_JOGO["fim_tempo_vitoria"],
                     particula_estouro_vitoria,
                     dados,
@@ -113,43 +109,46 @@ while True:
                 estado_jogo = 'DERROTA_ESPERA'
                 pygame.time.set_timer(TEMPO_ATAQUE_NAVE_MAE, 0)
 
-                mudanca_tela(
+                preparar_explosao_final(
                     PREDEFINICOES_JOGO["fim_tempo_derrota"],
                     particula_estouro_derrota,
                     dados,
                     dados["nave_x"],
                     dados["nave_y"]
                 )
+        elif estado_jogo in ['VITORIA_ESPERA', 'DERROTA_ESPERA']:
+            dados["fim_tempo"] -= delta_tempo
 
-# --- Desenho ---
+            if dados["fim_tempo"] <= 0:
+                estado_jogo = 'VITORIA' if estado_jogo == 'VITORIA_ESPERA' else 'DERROTA'
+
+    # --- Desenho ---
+
+    desenhar_fundo(tela, estrelas)
+    desenhar_particulas(tela,dados)
 
     if estado_jogo == 'INICIO':
         desenhar_inicio(tela)
 
-    elif estado_jogo == 'JOGANDO':
-        desenhar_painel(tela, dados)
-        desenhar_avisos(tela, dados, delta_tempo)
-        desenhar_jogador(tela, dados, agora)
-        desenhar_nave_mae(tela, dados, estado_jogo)
-        desenhar_lasers(tela, dados)
-        desenhar_itens(tela, dados)
+    if estado_jogo == 'JOGANDO':
         desenhar_inimigos(tela, dados)
+        desenhar_itens(tela, dados)
+        desenhar_lasers(tela, dados)
+        desenhar_nave_mae(tela, dados, estado_jogo)
+        desenhar_jogador(tela, dados, agora)
+        desenhar_avisos(tela, dados, delta_tempo)
+        desenhar_painel(tela, dados)
 
     if estado_jogo in ['VITORIA_ESPERA', 'DERROTA_ESPERA']:
-        dados["fim_tempo"] -= delta_tempo
-        if estado_jogo == 'DERROTA_ESPERA':
-            criar_particulas(particula_fogo_derrota, dados, dados["nave_x"], dados["nave_y"])
-            desenhar_triangulo(tela, BRANCO, (dados["nave_x"], dados["nave_y"]), PREDEFINICOES_JOGADOR["tamanho_jogador"], "CIMA")
-
-        elif estado_jogo == 'VITORIA_ESPERA':
+        if estado_jogo == 'VITORIA_ESPERA':
             criar_particulas(particula_fogo_vitoria, dados, dados["nave_mae"]["x"], dados["nave_mae"]["y"])
             desenhar_nave_mae(tela, dados, estado_jogo)
 
-        if dados["fim_tempo"] <= 0:
-            estado_jogo = 'VITORIA' if estado_jogo == 'VITORIA_ESPERA' else 'DERROTA'
+        elif estado_jogo == 'DERROTA_ESPERA':
+            criar_particulas(particula_fogo_derrota, dados, dados["nave_x"], dados["nave_y"])
+            desenhar_triangulo(tela, BRANCO, (dados["nave_x"], dados["nave_y"]), PREDEFINICOES_JOGADOR["tamanho_jogador"], "CIMA")
 
-
-    elif estado_jogo == 'VITORIA':
+    if estado_jogo == 'VITORIA':
         desenhar_vitoria(tela, dados)
 
     elif estado_jogo == 'DERROTA':
