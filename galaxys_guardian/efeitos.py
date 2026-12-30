@@ -8,8 +8,8 @@ from config import LARGURA, ALTURA
 
 # --- Funções de criação ---
 
-def criar_particulas(predefinicoes, dados, posicao_x, posicao_y):
-    """Recebe as predefiniciões de particulas, devolve as particulas ao dicionário"""
+def criar_particulas(dados, predefinicoes, posicao_x, posicao_y):
+    """Recebe as predefinições de partículas, devolve as partículas ao dicionário."""
 
     for _ in range(predefinicoes["quantidade"]):
 
@@ -29,7 +29,7 @@ def criar_particulas(predefinicoes, dados, posicao_x, posicao_y):
         })
 
 def criar_estrelas(predefinicoes):
-    """Recebe as predefiniciões de estrelas, devolve as estrela à lista"""
+    """Recebe as predefinições de estrelas, devolve as estrelas à lista."""
 
     estrelas = []
 
@@ -49,7 +49,7 @@ def criar_estrelas(predefinicoes):
 
     return estrelas
 
-# --- Funções de desenho poligonos ---
+# --- Funções de desenho polígonos ---
 def desenhar_triangulo(tela, cor, centro, tamanho, direcao="CIMA"):
     """Desenha um triângulo com orientação, cor e tamanho definidos."""
 
@@ -66,20 +66,20 @@ def desenhar_triangulo(tela, cor, centro, tamanho, direcao="CIMA"):
 
     pygame.draw.polygon(tela, cor, coordenadas)
 
-def desenhar_circulo (tela, circulo):
-    """Desenha um circulo com as predefinições."""
+def desenhar_circulo(tela, circulo):
+    """Desenha um círculo com as predefinições."""
 
     cor = circulo["cor"]
-    cordenada_x = circulo["x"]
-    cordenada_y = circulo["y"]
+    coordenada_x = circulo["x"]
+    coordenada_y = circulo["y"]
     raio = circulo["raio"]
     espessura = circulo["espessura"]
 
-    pygame.draw.circle(tela, cor, (cordenada_x, cordenada_y), raio, espessura)
+    pygame.draw.circle(tela, cor, (coordenada_x, coordenada_y), raio, espessura)
 
-# --- Funções de desenho e atualização de esfeitos ---
-def desenhar_estrelas (tela, estrelas):
-    """Desenha circulos com velocidade e posição definidos."""
+# --- Funções de desenho e atualização de efeitos ---
+def desenhar_estrelas(tela, estrelas):
+    """Desenha círculos com velocidade e posição definidos."""
 
     for estrela in estrelas:
         estrela["y"] += estrela["velocidade"]
@@ -90,7 +90,7 @@ def desenhar_estrelas (tela, estrelas):
         desenhar_circulo(tela, estrela)
 
 def desenhar_particulas(tela, dados):
-    """Desenha circulos com velocidade e direção definidos."""
+    """Desenha círculos com velocidade e direção definidos."""
 
     for particula in dados["particulas"][:]:
         particula["x"] += particula.get("velocidade_x", 0)
@@ -100,9 +100,9 @@ def desenhar_particulas(tela, dados):
         if particula["tempo_vida"] <= 0:
             dados["particulas"].remove(particula)
 
-def preparar_explosao_final(predefinicao_tempo, predefinicao_particulas, dados, posicao_x, posicao_y):
-    """"""
+def preparar_explosao_final(dados, predefinicao_tempo, predefinicao_particulas, posicao_x, posicao_y):
+    """Limpa as partículas existentes e cria as partículas de explosão após o final da partida."""
 
     dados["fim_tempo"] = predefinicao_tempo
     dados["particulas"].clear()
-    criar_particulas(predefinicao_particulas, dados, posicao_x, posicao_y)
+    criar_particulas(dados, predefinicao_particulas, posicao_x, posicao_y)

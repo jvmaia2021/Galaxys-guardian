@@ -9,7 +9,7 @@ import pygame
 
 from config import ALTURA, LARGURA, VERSAO
 from config import BRANCO, PRETO, VERDE, AMARELO, CIANO, VERMELHO, LARANJA, AZUL
-from  efeitos import desenhar_estrelas
+from efeitos import desenhar_estrelas
 
 pygame.font.init()
 
@@ -23,12 +23,12 @@ dados_fundo = {"naves": [], "proximo_surgimento": time.time() + 5}
 DICAS = [
     # --- Dicas ---
     "DICA: O escudo consome 20 pontos por impacto!",
-    "DICA: Você fica imune enquanto recupera os sistemas.",
+    "DICA: Você fica imune enquanto suas armas estão desativadas.",
     "DICA: A linha da zona de conforto aparece após 2 segundos.",
-    "DICA: No nível 10, a Nave-mãe destruirá você em segundos!",
+    "DICA: No nível 10, a Nave-Mãe destruirá você em segundos!",
     "DICA: Guarde lasers para as naves azuis rápidas.",
     "DICA: Quadrados verdes recuperam sua vida.",
-    "DICA: A Nave-mãe tem um núcleo!",
+    "DICA: A Nave-Mãe tem um núcleo!",
     "DICA: Quadrados amarelos te dão mais pontos!",
     "DICA: Quadrados cianos recarregam seus lasers.",
     "DICA: As Sentinelas não são suas amigas!",
@@ -41,22 +41,52 @@ DICAS = [
 
     # --- Comentários do desenvolvedor ---
     f"Você está jogando a versão {VERSAO}",
-    "Alguém realmente lê isso?",
-    "Já não existe uma franquia com esse nome?",
+    "Esta foi a última versão publicada em 2026.",
     "Não adicionamos nada na última atualização!",
     "Este foi o primeiro jogo do criador, aproveite!",
     "Versões beta podem conter erros!",
+    "Encontrou um erro? Conte-nos no GitHub!",
+    "Contribua com este projeto no GitHub!",
+    "A primeira versão deste jogo foi feita em 2025.",
+    "Nos inspiramos na estética de Arcade durante o desenvolvimento",
+    
+    # --- Comentários sobre as próximas atualizações ---
     "Naves azuis podem mudar de nome em breve!",
-    "Quem é esse tal de Mestre Yoga?",
-    "Existem gatos galácticos?",
     "O espaço aqui parece tão vazio, alguém deveria mudar isso...",
+    "Você está jogando com o visual clássico.",
+    "Deveríamos ter mais naves inimigas?",
+    "As fases podem ficar mais longas!",
+    "Não temos mais energia?",
+    "Uma Sentinela desativou... meus escudos?!",
+
+    # --- Referências do desenvolvedor ---
+    "Alguém realmente lê isso?",
+    "Saia do lado negro da força!",
+    "Quem é esse tal de Mestre Yoga?",
+    "Este jogo não foi feito pelo Notch!",
+    "Existem gatos galácticos?",
+    "Já não existe uma franquia com esse nome?",
+    "Nenhum Shai-Hulud foi ferido durante o desenvolvimento deste jogo!",
+    "Ouvi falar sobre uma tal dimensão das caixas...",
+    "Não desista de virar o Iceberg!",
+    "Não use teclados eletrônicos contra alienígenas.",
+    "Meteoros de quantônio podem te deixar gigante!",
+    "Arma ou ferramenta?",
+    "1 hora aqui custa 7 anos lá fora!",
+    "Uma planta em uma bota pode mover planetas!",
 
     # --- Contribuições para a história do jogo ---
     "Vamos salvar a galáxia?",
     "Nós somos os vilões?",
     "Fui atingido! Alguém me ouve?",
     "De quem foi essa maldita ideia?",
-    "A Zona de Conforto não faz sentido!"
+    "A Zona de Conforto não faz sentido!",
+    "Localização indeterminada...",
+    "A Nave-Mãe parece estar se recuperando!",
+    "Não detectamos a presença de nativos...",
+    "Nave abatida! Mas por quê?",
+    "Quem pilota essas coisas?",
+    "A ordem é seguir para as coordenadas indicadas!",
 ]
 
 # --- Funções ---
@@ -99,7 +129,7 @@ def gerenciar_fundo_organico(tela):
             dados_fundo["naves"].remove(nave_fundo)
 
 
-def mostrar_carregamento(tela,estrelas):
+def mostrar_carregamento(tela, estrelas):
     """Exibe a animação de carregamento e aguarda a confirmação do jogador."""
 
     relogio_carregamento = pygame.time.Clock()
@@ -117,7 +147,7 @@ def mostrar_carregamento(tela,estrelas):
 
             if progresso >= 100 and evento.type == pygame.KEYDOWN: esperando = False
 
-        desenhar_fundo(tela,estrelas)
+        desenhar_fundo(tela, estrelas)
         gerenciar_fundo_organico(tela)
         largura_barra, altura_barra = 300, 20
         barra_x, barra_y = LARGURA // 2 - largura_barra // 2, ALTURA // 2

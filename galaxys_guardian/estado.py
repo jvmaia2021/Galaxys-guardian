@@ -1,9 +1,8 @@
-"""Cria o estado inicial de uma partida."""
+"""Reúne as funções do estado inicial de uma partida e da lógica para subir de fase."""
 
-from config import PREDEFINICOES_JOGO, PREDEFINICOES_JOGADOR
+from config import PREDEFINICAO_JOGO, PREDEFINICAO_JOGADOR
 from config import PREDEFINICAO_NAVE_MAE
 from inimigos import criar_asteroide
-
 
 # --- Padrão de início ---
 
@@ -11,15 +10,15 @@ def reiniciar_jogo():
     """Cria e retorna o estado inicial de uma nova partida."""
 
     dados = {
-        "nave_x": PREDEFINICOES_JOGADOR["x_jogador"],
-        "nave_y": PREDEFINICOES_JOGADOR["y_jogador"],
-        "vidas": PREDEFINICOES_JOGADOR["vidas_jogador_inicial"],
-        "maximo_vidas": PREDEFINICOES_JOGADOR["vidas_jogador_maximo"],
-        "pontos": PREDEFINICOES_JOGO["pontos"],
-        "fase": PREDEFINICOES_JOGO["fase"],
-        "tiros": PREDEFINICOES_JOGADOR["tiros"],
-        "plasma_tiros": PREDEFINICOES_JOGADOR["plasma_tiros"],
-        "escudo": PREDEFINICOES_JOGADOR["escudos"],
+        "nave_x": PREDEFINICAO_JOGADOR["x_jogador"],
+        "nave_y": PREDEFINICAO_JOGADOR["y_jogador"],
+        "vidas": PREDEFINICAO_JOGADOR["vidas_jogador_inicial"],
+        "maximo_vidas": PREDEFINICAO_JOGADOR["vidas_jogador_maximo"],
+        "pontos": PREDEFINICAO_JOGO["pontos"],
+        "fase": PREDEFINICAO_JOGO["fase"],
+        "tiros": PREDEFINICAO_JOGADOR["tiros"],
+        "plasma_tiros": PREDEFINICAO_JOGADOR["plasma_tiros"],
+        "escudo": PREDEFINICAO_JOGADOR["escudo"],
         "estado_jogador": "NORMAL",
 
         "nave_mae": {
@@ -45,12 +44,12 @@ def reiniciar_jogo():
         "itens": [],
         "lasers": [],
 
-        "zona_y_limite": PREDEFINICOES_JOGO["zona_y_limite"],
+        "zona_y_limite": PREDEFINICAO_JOGO["zona_y_limite"],
         "tempo_zona": 0,
         "fim_tempo": 0,
         "tempo_fora_zona": 0,
         "mensagem_tempo": 0,
-        "mensagem_cor": PREDEFINICOES_JOGO["mensagem_cor"],
+        "mensagem_cor": PREDEFINICAO_JOGO["mensagem_cor"],
         "mensagem_texto": "",
     }
 
@@ -59,12 +58,12 @@ def reiniciar_jogo():
     return dados
 
 def subir_fase(dados):
-    """"""
+    """Verifica as condições para subir de fase e retorna verdadeiro quando são atingidas."""
 
-    if dados["fase"] < PREDEFINICOES_JOGO["fase_final"] and dados["pontos"] >= dados["fase"] * \
-            PREDEFINICOES_JOGO["pontos_fase"]:
+    if dados["fase"] < PREDEFINICAO_JOGO["fase_final"] and dados["pontos"] >= dados["fase"] * \
+            PREDEFINICAO_JOGO["pontos_fase"]:
         dados["fase"] += 1
-        if dados["fase"] == PREDEFINICOES_JOGO["fase_final"]:
+        if dados["fase"] == PREDEFINICAO_JOGO["fase_final"]:
             dados["nave_mae"]["ativo"] = True
             dados["asteroides"].clear()
 

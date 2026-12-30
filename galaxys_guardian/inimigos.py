@@ -49,7 +49,8 @@ def criar_sentinela(fase=1):
     }
 
 def sortear_sentinela(dados):
-    """"""
+    """Faz um sorteio para que uma sentinela apareça."""
+
     chance_sentinela = 0.001 if dados["nave_mae"]["ativo"] else 0.0005
     if random.random() < chance_sentinela:
         dados["sentinelas"].append(criar_sentinela(dados["fase"]))
@@ -133,7 +134,7 @@ def atualizar_nave_mae(dados, delta_tempo, retangulo_jogador):
                     dados["nave_mae"]["vida"] = min(dados["nave_mae"]["maximo_vidas"], dados["nave_mae"]["vida"] + regeneracao)
                     dados["nave_mae"]["pulsando"] = True
                     dados["nave_mae"]["pulso_tempo"] = 2.0
-                    dados["mensagem_texto"] = "A Nave-mãe parece estar se recuperando..."
+                    dados["mensagem_texto"] = "A Nave-Mãe parece estar se recuperando..."
                     dados["mensagem_cor"] = VERDE
                     dados["mensagem_tempo"] = 2.5
 
@@ -185,12 +186,12 @@ def desenhar_inimigos(tela, dados):
         )
 
 def desenhar_nave_mae(tela, dados, estado_jogo):
-    """Desenha a nave-mãe, seu núcleo, sua barra de vida, seus projéteis e sua explosão"""
+    """Desenha a nave-mãe, seu núcleo, sua barra de vida, seus projéteis e sua explosão."""
 
     if estado_jogo == 'VITORIA_ESPERA':
         pygame.draw.rect(tela, ROXO, (dados["nave_mae"]["x"], dados["nave_mae"]["y"], 100, 100))
 
-    if dados["nave_mae"]["ativo"] == True:
+    elif dados["nave_mae"]["ativo"] and estado_jogo == 'JOGANDO':
         transparencia_nave_mae = 255
         if dados["nave_mae"]["pulsando"]:
             transparencia_nave_mae = int(200 + 55 * math.sin(time.time() * 8))

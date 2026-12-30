@@ -4,8 +4,8 @@ import random
 
 import pygame
 
+from config import BRANCO, CIANO, ROSA, PREDEFINICAO_PARTICULA_IMPACTO_NAVE_MAE
 from efeitos import criar_particulas
-from config import BRANCO, CIANO, ROSA,particula_impacto_nave_mae
 from inimigos import criar_asteroide
 
 # --- Funções ---
@@ -47,7 +47,7 @@ def atualizar_lasers(dados):
             dados["pontos"] += 2
             acertou = True
             for _ in range(3):
-                criar_particulas(particula_impacto_nave_mae, dados, laser["x"], laser["y"])
+                criar_particulas(dados, PREDEFINICAO_PARTICULA_IMPACTO_NAVE_MAE, laser["x"], laser["y"])
 
             if dados["nave_mae"]["vida"] <= 0:
                 nave_mae_destruida = True

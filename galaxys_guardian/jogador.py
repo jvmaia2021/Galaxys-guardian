@@ -3,9 +3,8 @@
 import pygame
 
 from config import LARGURA, ALTURA
-from config import BRANCO, AMARELO
-from config import predefinicao_aura_escudo, predefinicao_aura_tiro, predefinicao_aura_plasma
-from config import PREDEFINICOES_JOGADOR
+from config import PREDEFINICAO_AURA_ESCUDO, PREDEFINICAO_AURA_TIRO, PREDEFINICAO_AURA_PLASMA
+from config import PREDEFINICAO_JOGADOR
 from efeitos import desenhar_triangulo, desenhar_circulo
 
 # --- Funções ---
@@ -82,17 +81,17 @@ def atualizar_zona(dados, delta_tempo):
 def desenhar_jogador(tela, dados, agora):
     """Desenha a nave do jogador e suas auras de proteção e munição."""
 
-    cor_jogador = PREDEFINICOES_JOGADOR["cor_jogador"]
+    cor_jogador = PREDEFINICAO_JOGADOR["cor_jogador"]
     if dados["estado_jogador"] != "NORMAL" and (int(agora * 10) % 2 == 0):
-        cor_jogador = PREDEFINICOES_JOGADOR["cor_jogador_penalizado"]
+        cor_jogador = PREDEFINICAO_JOGADOR["cor_jogador_penalizado"]
 
     if dados["escudo"] > 0:
         escudos = {
-            "cor": predefinicao_aura_escudo["cor"],
+            "cor": PREDEFINICAO_AURA_ESCUDO["cor"],
             "x": int(dados["nave_x"]),
             "y": int(dados["nave_y"]),
-            "raio": predefinicao_aura_escudo["raio"],
-            "espessura": predefinicao_aura_escudo["espessura"]
+            "raio": PREDEFINICAO_AURA_ESCUDO["raio"],
+            "espessura": PREDEFINICAO_AURA_ESCUDO["espessura"]
         }
 
         desenhar_circulo(tela, escudos)
@@ -100,22 +99,22 @@ def desenhar_jogador(tela, dados, agora):
     if dados["tiros"] > 0:
         if dados["plasma_tiros"] > 0:
             plasmas = {
-                "cor": predefinicao_aura_plasma["cor"],
+                "cor": PREDEFINICAO_AURA_PLASMA["cor"],
                 "x": int(dados["nave_x"]),
                 "y": int(dados["nave_y"]),
-                "raio": predefinicao_aura_plasma["raio"],
-                "espessura": predefinicao_aura_plasma["espessura"]
+                "raio": PREDEFINICAO_AURA_PLASMA["raio"],
+                "espessura": PREDEFINICAO_AURA_PLASMA["espessura"]
             }
 
             desenhar_circulo(tela, plasmas)
 
         else:
             tiros = {
-                "cor": predefinicao_aura_tiro["cor"],
+                "cor": PREDEFINICAO_AURA_TIRO["cor"],
                 "x": int(dados["nave_x"]),
                 "y": int(dados["nave_y"]),
-                "raio": predefinicao_aura_tiro["raio"],
-                "espessura": predefinicao_aura_tiro["espessura"]
+                "raio": PREDEFINICAO_AURA_TIRO["raio"],
+                "espessura": PREDEFINICAO_AURA_TIRO["espessura"]
             }
 
             desenhar_circulo(tela, tiros)
@@ -124,6 +123,6 @@ def desenhar_jogador(tela, dados, agora):
         tela,
         cor_jogador,
         (dados["nave_x"], dados["nave_y"]),
-        PREDEFINICOES_JOGADOR["tamanho_jogador"],
+        PREDEFINICAO_JOGADOR["tamanho_jogador"],
         "CIMA"
     )
