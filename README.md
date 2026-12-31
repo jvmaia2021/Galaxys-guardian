@@ -1,5 +1,5 @@
 # Galaxy's Guardian 
-Versão atual: 26.1.2-beta
+Versão atual: 26.1.3-beta
 
 Jogo de nave em Python com [Pygame](https://www.pygame.org/). Desvie de asteroides, derrube naves inimigas, junte itens e chegue à fase 10 para enfrentar a Nave-Mãe.
 
@@ -49,21 +49,21 @@ python galaxys_guardian/main.py
 
 ```
 galaxys_guardian/
-├── config.py      # tamanho da tela, cores e versão
-├── efeitos.py     # desenho de triângulos
+├── config.py      # tamanho da tela, cores, versão e predefinições do jogo
+├── efeitos.py     # desenho de polígonos, partículas e estrelas
 ├── itens.py       # itens que caem
 ├── jogador.py     # nave, tiro e Zona de Conforto
 ├── inimigos.py    # asteroides, patrulheiros, Sentinelas e Nave-Mãe
 ├── combate.py     # lasers e colisões
 ├── telas.py       # fontes, dicas, telas e painel
-└── main.py        # o loop principal e as partículas
+├── estado.py      # início da partida e subida de fase
+└── main.py        # o loop principal
 ```
 
 ## Próximos passos
 
-- Atualizar telas, fontes e o visual dos inimigos
+- Atualizar telas, fontes, nomenclaturas e o visual dos inimigos
 - Corrigir bugs conhecidos
-- Reorganizar partes do código em funções menores e reutilizáveis
 - Tela de pausa, recorde salvo e sons
 - Sprites no lugar das formas geométricas (apesar de gostar da estética geométrica)
 
@@ -71,7 +71,7 @@ galaxys_guardian/
 
 O jogo usa versão por ano e número, no formato `AA.N`:
 
-- `26.1` é a primeira versão de 2026, `26.2` a seguinte, e assim por diante.
+- `26.1` foi a primeira versão de 2026, e `27.1` é a primeira de 2027.
 - Uma correção de bugs entre versões vira `26.1.1`, `26.1.2`...
 - O sufixo indica o estágio: `-dev` (em construção), `-beta` (jogável, com bugs conhecidos) e sem sufixo (estável).
 

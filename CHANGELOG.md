@@ -1,5 +1,36 @@
 # Histórico de versões
 
+## 26.1.3-beta (2026-12-30)
+
+Versão de organização do código e correções. Nenhuma mudança de jogabilidade.
+
+### Alterado
+
+- O main.py agora só inicializa o jogo e roda o loop, dividido em três partes: eventos, atualização e desenho.
+- Novo arquivo estado.py, com a criação da partida (reiniciar_jogo) e a subida de fase (subir_fase).
+- As configurações do jogo foram reunidas no config.py, em predefinições: jogo, jogador, Nave-Mãe, partículas, estrelas e auras.
+- As partículas e as estrelas passaram a ser criadas e desenhadas por funções no efeitos.py, que também ganhou uma função para desenhar círculos e uma para preparar a explosão do fim da partida.
+- O sorteio das Sentinelas foi para o inimigos.py.
+- A Nave-Mãe explodindo agora é desenhada pela própria função de desenho da Nave-Mãe.
+- As estrelas que saem por baixo da tela voltam em cima numa posição sorteada, e o jogo e a tela de carregamento passaram a usar o mesmo céu.
+- Dicas novas, organizadas por grupo, e textos corrigidos.
+
+### Corrigido
+
+- A Nave-Mãe continuava se movendo durante a explosão de vitória, e os ataques dela que estavam no ar ainda podiam causar dano.
+- A Nave-Mãe e a barra de vida dela eram desenhadas por cima dos avisos da tela.
+
+### Problemas conhecidos
+
+- A Zona de Conforto permanece ativada mesmo após a pontuação zerar.
+- O fundo com naves só aparece na tela de carregamento.
+- O estado REATIVANDO nunca acontece, então a mensagem "REATIVANDO SISTEMAS" nunca aparece.
+- A Sentinela desce com a ponta virada para cima.
+- A nave do jogador atravessa a Nave-Mãe sem levar dano.
+- A pontuação final pode mudar durante a explosão de vitória ou derrota.
+- Os itens de pontos fazem o jogador pular fases.
+- Cada acerto na Nave-Mãe cria o triplo de partículas de impacto.
+
 ## 26.1.2-beta (2026-12-10)
 
 Versão de documentação e organização do código. Nenhuma mudança de jogabilidade.

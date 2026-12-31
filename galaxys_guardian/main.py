@@ -45,7 +45,7 @@ while True:
     agora = time.time()
     delta_tempo = relogio.get_time() / 1000
 
-    # --- Eventos ---
+    # --- Evento ---
     for evento in pygame.event.get():
         if evento.type == pygame.QUIT:
             pygame.quit()
@@ -71,6 +71,7 @@ while True:
             elif estado_jogo in ['DERROTA', 'VITORIA']:
                 estado_jogo = 'INICIO'
 
+    # --- Atualização ---
     if estado_jogo in ['JOGANDO', 'VITORIA_ESPERA', 'DERROTA_ESPERA']:
         retangulo_jogador = pygame.Rect(
             dados["nave_x"] - PREDEFINICAO_JOGADOR["centro_jogador_colisao"],
